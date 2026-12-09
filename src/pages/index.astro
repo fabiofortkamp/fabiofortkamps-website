@@ -1,6 +1,7 @@
 ---
-// PROTOTYPE (issue #4): three visual directions for the home page on the
-// existing `/` route, switchable with ?variant=A|B|C and the floating bar.
+// PROTOTYPE (issue #4): visual directions for the home page on the
+// existing `/` route, switchable with ?variant=A…F and the floating bar.
+// D, E and F (PR #13 follow-up) add a Post page with ?page=post.
 // Throwaway: lives only on the prototype/visual-direction branch.
 import { Font } from "astro:assets";
 import "../components/prototype-home/prototype.css";
@@ -8,11 +9,18 @@ import PrototypeSwitcher from "../components/prototype-home/PrototypeSwitcher.as
 import VariantA from "../components/prototype-home/VariantA.astro";
 import VariantB from "../components/prototype-home/VariantB.astro";
 import VariantC from "../components/prototype-home/VariantC.astro";
+import VariantWide from "../components/prototype-home/VariantWide.astro";
+import "@fontsource-variable/fraunces/standard.css";
+import "@fontsource-variable/bodoni-moda/standard.css";
+import "@fontsource-variable/bricolage-grotesque/standard.css";
 
 const variants = [
   { key: "A", name: "Paper and figures" },
   { key: "B", name: "Data sheet" },
   { key: "C", name: "Field lines" },
+  { key: "D", name: "Wide · Fraunces" },
+  { key: "E", name: "Wide · Bodoni Moda" },
+  { key: "F", name: "Wide · Bricolage Grotesque" },
 ];
 ---
 
@@ -30,10 +38,12 @@ const variants = [
     <script is:inline>
       (() => {
         const html = document.documentElement;
-        const v = new URLSearchParams(location.search)
-          .get("variant")
-          ?.toUpperCase();
-        html.dataset.variant = ["A", "B", "C"].includes(v) ? v : "A";
+        const params = new URLSearchParams(location.search);
+        const v = params.get("variant")?.toUpperCase();
+        html.dataset.variant = ["A", "B", "C", "D", "E", "F"].includes(v)
+          ? v
+          : "A";
+        html.dataset.page = params.get("page") === "post" ? "post" : "home";
         let saved = null;
         try {
           saved = localStorage.getItem("theme");
@@ -50,6 +60,9 @@ const variants = [
     <div data-proto="A"><VariantA /></div>
     <div data-proto="B"><VariantB /></div>
     <div data-proto="C"><VariantC /></div>
+    <div data-proto="D"><VariantWide variantKey="D" /></div>
+    <div data-proto="E"><VariantWide variantKey="E" /></div>
+    <div data-proto="F"><VariantWide variantKey="F" /></div>
     <PrototypeSwitcher variants={variants} />
     <script>
       // Shared behaviour: theme toggle (saved in localStorage) and the
