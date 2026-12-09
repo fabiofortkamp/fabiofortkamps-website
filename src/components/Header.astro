@@ -4,12 +4,18 @@ import Navigation from "./Navigation.astro";
 import ThemeIcon from "./ThemeIcon.astro";
 ---
 
-<header class="py-4 border-b border-ctp-surface1">
-  <nav class="flex items-center justify-between">
-    <div class="flex items-center gap-2">
-      <ThemeIcon />
-      <Menu />
-    </div>
-    <Navigation />
-  </nav>
+<header
+  class="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b border-rule py-4"
+>
+  <a
+    href="/"
+    class="inline-flex items-center gap-2 font-semibold tracking-tight text-ink no-underline"
+  >
+    <span class="size-2.5 rounded-[2px] bg-accent" aria-hidden="true"></span>
+    Fábio Pinto Fortkamp
+  </a>
+  <Menu />
+  <Navigation>
+    <ThemeIcon />
+  </Navigation>
 </header>
