@@ -104,39 +104,55 @@ page, kept on the `prototype/visual-direction` branch:
   magnetic field lines, Featured Projects as a big-type index, a bar-magnet
   mark. Instrument Serif and Sans, off-white with a magnet-blue accent.
 
-**Decision:** A's structure with B's palette and type.
+**First decision (2026-11-27):** A's structure with B's palette and type.
 
-**Why A's structure:** its devices (captions, ruled tables, a reference
-list) come from Fabio's research background, so the signature touch is his
-own rather than decoration. They also carry over to the later pages:
-Outputs as captioned figures, the Projects list as a table, and the About
-page's publications as references. It was the most restrained of the three.
+**Revised decision (2026-12-09, PR #13 review): variant H**, B's
+"Data sheet" structure in a wide frame, with B's palette and Plex type.
 
-**Why B's palette and type:** Fabio's pick over A's warm serif look. Plex is
-an engineering typeface, and the cool palette keeps the paper conventions
-from feeling old-fashioned.
+How it got there, on the `prototype/wide-frame-plex` branch:
+
+1. On the PR #13 preview, Fabio found that the 46rem column left too much
+   empty space on a desktop screen.
+2. Variants D–F (and D2–D4) tried a 64rem frame with running text kept at a
+   44rem measure, each with a display face for headings (Fraunces, Bodoni
+   Moda, Bricolage Grotesque, Newsreader, Source Serif 4). Fabio liked the
+   wide frame but none of the faces.
+3. G kept the wide frame in Plex only, with A's structure.
+4. Looking at B again, Fabio liked it. H puts B's structure in the same wide
+   frame, so G and H compared like for like. Fabio chose H: "I like
+   everything about H".
+
+**What H keeps from the earlier reasoning:** Plex is an engineering
+typeface, and B's devices (spec-sheet key/value labels, status lights,
+axis-tick rules, a dated log) come from the same engineering world as
+Fabio's research and software work.
 
 ### Design rules
 
 - Colour tokens are defined once in `src/styles/global.css`: `:root` holds
   the light theme and `html.dark` the dark one. Backgrounds: `page`,
   `surface`. Text: `ink`, `muted`, `accent`, `ok` (for an Active status).
-  Lines: `rule` for hairlines, `ink` for the header and footer rules.
+  Lines: `rule` for hairlines, `ink` for the footer rule.
   Tailwind exposes them as `bg-page`, `text-ink`, `border-rule` and so on.
 - Every text colour reaches WCAG AA (4.5:1) on both backgrounds in both
   themes; `src/styles/palette.test.ts` fails the tests otherwise.
-- Type: IBM Plex Sans for text (`text-body`, 17px), IBM Plex Mono in small
-  uppercase (`mono-label`, `text-label`) for navigation, profile links and
-  labels such as "Fig. 1.". The type tokens sit in `global.css` beside the
-  colours.
-- Layout: one 46rem column. The header has the name on the left, the
-  navigation links and then the theme toggle on the right, and an ink rule
-  below. On narrow screens the links and the toggle sit behind the Menu
-  button. The footer has an ink rule above. Links in text are ink with an
-  accent underline; navigation and profile links are muted labels that turn
-  accent on hover.
-- Captioned figures, the table and the reference list arrive with the
-  pages in step 5.
+- Type: IBM Plex Sans for text (`text-body`, 17px) and headings (semibold,
+  tight tracking). IBM Plex Mono for the data-sheet parts: lowercase nav
+  links, the menu button, keys in `.spec` lists (uppercase), dates and
+  labels (`mono-label`). No separate display face.
+- Layout: a 64rem frame. The header, footer, cards, tables and figures use
+  its full width; running text stays at a 44rem measure (the `measure`
+  utility). The header has a teal square and the name on the left, the
+  nav links and a bordered theme toggle on the right, and a hairline
+  below. The current page is marked with `> ` in teal. On narrow screens
+  the links and the toggle sit behind a bordered `menu` button. The footer
+  has an ink rule above and the profile links as a `.spec` key/value list.
+- Links are teal without an underline, underlined on hover. Inside running
+  text (`.prose`) they keep an underline, so they don't rely on colour
+  alone.
+- Still to come with the pages in step 5: project cards with key/value
+  specs and status lights, axis-tick section rules with numbered labels
+  ("01 Featured projects"), the dated Post log, and wide figures.
 
 ## Agent setup
 
@@ -196,3 +212,12 @@ from feeling old-fashioned.
   (`contrast.ts`) and the token reader (`theme-colors.ts`), and a test that
   checks the palette in `src/styles/global.css` reaches AA in both
   themes.
+- 2026-12-09: Revised the visual direction during the PR #13 review (see
+  "Design"): B's data-sheet structure in a 64rem frame, with running text
+  at a 44rem measure. Restyled the header (teal mark, lowercase mono nav
+  with a `> ` current marker, bordered menu and theme buttons) and the
+  footer (profile links as a key/value list), widened the base layout and
+  added the `measure` utility, `.spec` lists and `.prose` link underlines.
+  Moved the nav's current-page match and the footer's short URLs into
+  `src/components/nav.ts`, with unit tests. Removed `Social.astro`. The
+  prototypes are on the `prototype/wide-frame-plex` branch.

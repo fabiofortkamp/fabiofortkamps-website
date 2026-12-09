@@ -1,8 +1,23 @@
 ---
-import Social from "./Social.astro";
+import { shortUrl } from "./nav";
+
+const profiles = [
+  { label: "github", url: "https://github.com/fabiofortkamp" },
+  { label: "linkedin", url: "https://www.linkedin.com/in/fpfortkamp" },
+];
 ---
 
-<footer class="mt-20 flex flex-wrap gap-x-5 gap-y-2 border-t border-ink pt-4">
-  <Social platform="github" username="fabiofortkamp" />
-  <Social platform="linkedin" username="in/fpfortkamp" />
+<footer class="mt-20 border-t border-ink pt-5">
+  <dl class="spec">
+    {
+      profiles.map(({ label, url }) => (
+        <>
+          <dt>{label}</dt>
+          <dd>
+            <a href={url}>{shortUrl(url)}</a>
+          </dd>
+        </>
+      ))
+    }
+  </dl>
 </footer>

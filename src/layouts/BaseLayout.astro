@@ -38,10 +38,12 @@ const { pageTitle } = Astro.props;
     </script>
   </head>
   <body
-    class="mx-auto w-full max-w-[46rem] px-5 pb-16 text-body leading-relaxed antialiased"
+    class="mx-auto w-full max-w-[64rem] px-5 pb-16 text-body leading-relaxed antialiased sm:px-8"
   >
     <Header />
-    <h1 class="mt-12 mb-6 text-4xl font-semibold tracking-tight">
+    <h1
+      class="mt-14 mb-6 text-[clamp(2.3rem,7vw,3.4rem)] leading-[1.05] font-semibold tracking-[-0.03em]"
+    >
       {pageTitle}
     </h1>
     <slot />

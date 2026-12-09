@@ -1,12 +1,12 @@
 ---
+import { isCurrentPage } from "./nav";
+
 const links = [
-  { href: "/", label: "Home" },
-  { href: "/about/", label: "About" },
-  { href: "/blog/", label: "Blog" },
-  { href: "/tags/", label: "Tags" },
+  { href: "/", label: "home" },
+  { href: "/about/", label: "about" },
+  { href: "/blog/", label: "blog" },
+  { href: "/tags/", label: "tags" },
 ];
-const withoutTrailingSlash = (path: string) => path.replace(/(.)\/$/, "$1");
-const current = withoutTrailingSlash(Astro.url.pathname);
 ---
 
 <nav id="main-menu" class="nav-links" aria-label="Main">
@@ -16,9 +16,8 @@ const current = withoutTrailingSlash(Astro.url.pathname);
         <li>
           <a
             href={href}
-            class="mono-label text-muted no-underline hover:text-accent"
             aria-current={
-              withoutTrailingSlash(href) === current ? "page" : undefined
+              isCurrentPage(href, Astro.url.pathname) ? "page" : undefined
             }
           >
             {label}
