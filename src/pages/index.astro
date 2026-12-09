@@ -1,6 +1,6 @@
 ---
 // PROTOTYPE (issue #4): visual directions for the home page on the
-// existing `/` route, switchable with ?variant=A…G and the floating bar.
+// existing `/` route, switchable with ?variant=A…H and the floating bar.
 // D, E and F (PR #13 follow-up) add a Post page with ?page=post.
 // Throwaway: lives only on the prototype/visual-direction branch.
 import { Font } from "astro:assets";
@@ -9,6 +9,7 @@ import PrototypeSwitcher from "../components/prototype-home/PrototypeSwitcher.as
 import VariantA from "../components/prototype-home/VariantA.astro";
 import VariantB from "../components/prototype-home/VariantB.astro";
 import VariantC from "../components/prototype-home/VariantC.astro";
+import VariantH from "../components/prototype-home/VariantH.astro";
 import VariantWide from "../components/prototype-home/VariantWide.astro";
 import "@fontsource-variable/fraunces/standard.css";
 import "@fontsource-variable/bodoni-moda/standard.css";
@@ -31,6 +32,7 @@ const variants = [
   { key: "E", name: "Wide · Bodoni Moda" },
   { key: "F", name: "Wide · Bricolage Grotesque" },
   { key: "G", name: "Wide · Plex only" },
+  { key: "H", name: "Wide · Data sheet" },
 ];
 ---
 
@@ -52,7 +54,7 @@ const variants = [
         const params = new URLSearchParams(location.search);
         const v = params.get("variant")?.toUpperCase();
         html.dataset.variant = [
-          "A", "B", "C", "D", "D2", "D3", "D4", "E", "F", "G",
+          "A", "B", "C", "D", "D2", "D3", "D4", "E", "F", "G", "H",
         ].includes(v)
           ? v
           : "A";
@@ -80,6 +82,7 @@ const variants = [
     <div data-proto="E"><VariantWide variantKey="E" /></div>
     <div data-proto="F"><VariantWide variantKey="F" /></div>
     <div data-proto="G"><VariantWide variantKey="G" /></div>
+    <div data-proto="H"><VariantH /></div>
     <PrototypeSwitcher variants={variants} />
     <script>
       // Shared behaviour: theme toggle (saved in localStorage) and the

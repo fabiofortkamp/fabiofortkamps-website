@@ -70,7 +70,8 @@ html[data-variant="D3"],
 html[data-variant="D4"],
 html[data-variant="E"],
 html[data-variant="F"],
-html[data-variant="G"] {
+html[data-variant="G"],
+html[data-variant="H"] {
   --bg: #f3f5f6;
   --surface: #ffffff;
   --fg: #14202b;
@@ -87,7 +88,8 @@ html.dark[data-variant="D3"],
 html.dark[data-variant="D4"],
 html.dark[data-variant="E"],
 html.dark[data-variant="F"],
-html.dark[data-variant="G"] {
+html.dark[data-variant="G"],
+html.dark[data-variant="H"] {
   --bg: #0e141a;
   --surface: #151d25;
   --fg: #dbe4ea;
@@ -160,7 +162,8 @@ html[data-variant="D3"] [data-proto="D3"],
 html[data-variant="D4"] [data-proto="D4"],
 html[data-variant="E"] [data-proto="E"],
 html[data-variant="F"] [data-proto="F"],
-html[data-variant="G"] [data-proto="G"] {
+html[data-variant="G"] [data-proto="G"],
+html[data-variant="H"] [data-proto="H"] {
   display: block;
 }
 
