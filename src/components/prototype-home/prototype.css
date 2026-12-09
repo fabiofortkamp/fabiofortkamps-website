@@ -65,6 +65,9 @@ html.dark[data-variant="C"] {
 /* D, E, F (PR #13 follow-up): the chosen look (B's palette and Plex type)
    in a wide frame, each with a different display face for headings. */
 html[data-variant="D"],
+html[data-variant="D2"],
+html[data-variant="D3"],
+html[data-variant="D4"],
 html[data-variant="E"],
 html[data-variant="F"] {
   --bg: #f3f5f6;
@@ -78,6 +81,9 @@ html[data-variant="F"] {
   --font-mono: var(--font-plex-mono);
 }
 html.dark[data-variant="D"],
+html.dark[data-variant="D2"],
+html.dark[data-variant="D3"],
+html.dark[data-variant="D4"],
 html.dark[data-variant="E"],
 html.dark[data-variant="F"] {
   --bg: #0e141a;
@@ -91,6 +97,22 @@ html.dark[data-variant="F"] {
 html[data-variant="D"] {
   --font-display: "Fraunces Variable", Georgia, serif;
   --display-weight: 420;
+  --display-tracking: -0.02em;
+}
+html[data-variant="D2"] {
+  --font-display: "Fraunces Full", Georgia, serif;
+  --display-weight: 300;
+  --display-tracking: -0.02em;
+  --display-variation: "SOFT" 0, "WONK" 0;
+}
+html[data-variant="D3"] {
+  --font-display: "Newsreader Variable", Georgia, serif;
+  --display-weight: 460;
+  --display-tracking: -0.02em;
+}
+html[data-variant="D4"] {
+  --font-display: "Source Serif 4 Variable", Georgia, serif;
+  --display-weight: 480;
   --display-tracking: -0.02em;
 }
 html[data-variant="E"] {
@@ -125,6 +147,9 @@ html[data-variant="A"] [data-proto="A"],
 html[data-variant="B"] [data-proto="B"],
 html[data-variant="C"] [data-proto="C"],
 html[data-variant="D"] [data-proto="D"],
+html[data-variant="D2"] [data-proto="D2"],
+html[data-variant="D3"] [data-proto="D3"],
+html[data-variant="D4"] [data-proto="D4"],
 html[data-variant="E"] [data-proto="E"],
 html[data-variant="F"] [data-proto="F"] {
   display: block;

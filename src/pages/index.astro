@@ -13,12 +13,21 @@ import VariantWide from "../components/prototype-home/VariantWide.astro";
 import "@fontsource-variable/fraunces/standard.css";
 import "@fontsource-variable/bodoni-moda/standard.css";
 import "@fontsource-variable/bricolage-grotesque/standard.css";
+import "@fontsource-variable/newsreader/standard.css";
+import "@fontsource-variable/source-serif-4/standard.css";
+// D2 needs Fraunces' SOFT and WONK axes, which only the "full" file has.
+// A separate family name keeps it from replacing D's standard file.
+import frauncesFull from "@fontsource-variable/fraunces/files/fraunces-latin-full-normal.woff2?url";
+const frauncesFullFace = `@font-face{font-family:"Fraunces Full";font-style:normal;font-display:swap;font-weight:100 900;src:url(${frauncesFull}) format("woff2-variations");}`;
 
 const variants = [
   { key: "A", name: "Paper and figures" },
   { key: "B", name: "Data sheet" },
   { key: "C", name: "Field lines" },
   { key: "D", name: "Wide · Fraunces" },
+  { key: "D2", name: "Wide · Fraunces Light" },
+  { key: "D3", name: "Wide · Newsreader" },
+  { key: "D4", name: "Wide · Source Serif 4" },
   { key: "E", name: "Wide · Bodoni Moda" },
   { key: "F", name: "Wide · Bricolage Grotesque" },
 ];
@@ -35,12 +44,15 @@ const variants = [
     <Font cssVariable="--font-plex-mono" />
     <Font cssVariable="--font-instrument-serif" />
     <Font cssVariable="--font-instrument-sans" />
+    <Fragment set:html={`<style>${frauncesFullFace}</style>`} />
     <script is:inline>
       (() => {
         const html = document.documentElement;
         const params = new URLSearchParams(location.search);
         const v = params.get("variant")?.toUpperCase();
-        html.dataset.variant = ["A", "B", "C", "D", "E", "F"].includes(v)
+        html.dataset.variant = [
+          "A", "B", "C", "D", "D2", "D3", "D4", "E", "F",
+        ].includes(v)
           ? v
           : "A";
         html.dataset.page = params.get("page") === "post" ? "post" : "home";
@@ -61,6 +73,9 @@ const variants = [
     <div data-proto="B"><VariantB /></div>
     <div data-proto="C"><VariantC /></div>
     <div data-proto="D"><VariantWide variantKey="D" /></div>
+    <div data-proto="D2"><VariantWide variantKey="D2" /></div>
+    <div data-proto="D3"><VariantWide variantKey="D3" /></div>
+    <div data-proto="D4"><VariantWide variantKey="D4" /></div>
     <div data-proto="E"><VariantWide variantKey="E" /></div>
     <div data-proto="F"><VariantWide variantKey="F" /></div>
     <PrototypeSwitcher variants={variants} />
