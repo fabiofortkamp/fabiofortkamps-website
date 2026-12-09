@@ -69,7 +69,8 @@ html[data-variant="D2"],
 html[data-variant="D3"],
 html[data-variant="D4"],
 html[data-variant="E"],
-html[data-variant="F"] {
+html[data-variant="F"],
+html[data-variant="G"] {
   --bg: #f3f5f6;
   --surface: #ffffff;
   --fg: #14202b;
@@ -85,7 +86,8 @@ html.dark[data-variant="D2"],
 html.dark[data-variant="D3"],
 html.dark[data-variant="D4"],
 html.dark[data-variant="E"],
-html.dark[data-variant="F"] {
+html.dark[data-variant="F"],
+html.dark[data-variant="G"] {
   --bg: #0e141a;
   --surface: #151d25;
   --fg: #dbe4ea;
@@ -126,6 +128,12 @@ html[data-variant="F"] {
   --display-tracking: -0.03em;
   --display-stretch: 92%;
 }
+/* G: no display face. Plex Sans semibold, as in PR #13. */
+html[data-variant="G"] {
+  --font-display: var(--font-plex-sans);
+  --display-weight: 600;
+  --display-tracking: -0.02em;
+}
 
 html {
   color-scheme: light;
@@ -151,7 +159,8 @@ html[data-variant="D2"] [data-proto="D2"],
 html[data-variant="D3"] [data-proto="D3"],
 html[data-variant="D4"] [data-proto="D4"],
 html[data-variant="E"] [data-proto="E"],
-html[data-variant="F"] [data-proto="F"] {
+html[data-variant="F"] [data-proto="F"],
+html[data-variant="G"] [data-proto="G"] {
   display: block;
 }
 
