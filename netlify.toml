@@ -1,0 +1,15 @@
+# Netlify reads this before the UI settings. The build runs the typecheck and
+# the tests before building, so a failing step aborts the deploy and the
+# previous version stays live.
+#
+# Production deploys come from `main` and deploy previews for pull requests are
+# on: both are set under Site configuration > Build & deploy > Branches and
+# deploy contexts, which netlify.toml cannot set.
+
+[build]
+  command = "npm run check && npm test && npm run build"
+  publish = "dist"
+
+[build.environment]
+  # Matches `engines.node` (>=22.12.0) in package.json.
+  NODE_VERSION = "22"

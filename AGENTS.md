@@ -24,13 +24,23 @@ Format code (Prettier with Astro plugin):
 npx prettier --write .
 ```
 
+Typecheck (`astro check`, covering `.astro` and `.ts` files):
+
+```
+npm run check
+```
+
 Run the tests (Vitest):
 
 ```
 npm test
 ```
 
-So far the only tests are for the colour palette's contrast, in `src/styles/`. The rest of the test setup (Container API render tests, `astro check`, CI) comes with issue #2.
+Run one test file with `npx vitest run src/lib/posts.test.ts`.
+
+Tests sit next to the code they test, as `*.test.ts`. Keep logic out of `.astro` files: put it in a small TypeScript module (like `src/lib/posts.ts` or `src/components/nav.ts`) and unit-test that. To test a component's markup, render it with Astro's Container API (`experimental_AstroContainer` from `astro/container`), as in `src/components/Footer.test.ts`. `vitest.config.ts` runs Vitest through `getViteConfig`, which is what lets tests import `.astro` files.
+
+CI (`.github/workflows/ci.yml`) runs `npm run check`, `npm test` and `npm run build` on every push and pull request. Netlify's build command in `netlify.toml` runs the same three steps, so a failing check or test stops the deploy and the previous version stays live.
 
 ## Architecture
 
@@ -42,7 +52,7 @@ Markdown blog posts use `MarkdownPostLayout.astro`, which wraps `BaseLayout` and
 
 ### Blog posts and routing
 
-Posts live in `src/pages/posts/*.md` as plain Markdown with frontmatter. There are none yet, so the folder doesn't exist until the first Post. Astro's file-based router turns each file into a route automatically. The `blog.astro` page and the tag pages collect all posts using `import.meta.glob("./posts/*.md", { eager: true })` — add a new `.md` file and it appears everywhere automatically.
+Posts live in `src/pages/posts/*.md` as plain Markdown with frontmatter. There are none yet, so the folder doesn't exist until the first Post. Astro's file-based router turns each file into a route automatically. The `blog.astro` page and the tag pages collect all posts using `import.meta.glob("./posts/*.md", { eager: true })` and sort and group them with the helpers in `src/lib/posts.ts` — add a new `.md` file and it appears everywhere automatically.
 
 Required frontmatter fields per post:
 ```
