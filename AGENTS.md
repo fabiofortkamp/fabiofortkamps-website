@@ -48,22 +48,27 @@ CI (`.github/workflows/ci.yml`) runs `npm run check`, `npm test` and `npm run bu
 
 Every page uses `BaseLayout.astro`, which provides the `<html>` shell, imports `global.css`, renders `Header` and `Footer`, and exposes a `<slot />` for page-specific content. The `pageTitle` prop drives the `<h1>` on every page.
 
-Markdown blog posts use `MarkdownPostLayout.astro`, which wraps `BaseLayout` and receives the post's `frontmatter` object (title, pubDate, description, author, image, tags). The layout renders post metadata above the `<slot />` where the Markdown body lands.
+### Content collections
 
-### Blog posts and routing
+Content lives in Astro content collections, defined with their schemas in `src/content.config.ts` (the vocabulary is in `GLOSSARY.md`):
 
-Posts live in `src/pages/posts/*.md` as plain Markdown with frontmatter. There are none yet, so the folder doesn't exist until the first Post. Astro's file-based router turns each file into a route automatically. The `blog.astro` page and the tag pages collect all posts using `import.meta.glob("./posts/*.md", { eager: true })` and sort and group them with the helpers in `src/lib/posts.ts` — add a new `.md` file and it appears everywhere automatically.
+- **projects**: `src/content/projects/<id>.md`. Outputs are a list inside each Project, not a collection.
+- **posts**: `src/content/posts/<id>.md`. A Post with `draft: true` shows in `astro dev` but never in a production build.
+- **series**: `src/content/series/<id>.yaml`.
+- **topics**: the fixed list, in `src/content/topics.yaml`.
 
-Required frontmatter fields per post:
-```
-title, pubDate, description, author, image (url + alt), tags (array)
-```
+The file name is the entry's id, and references (`parent`, `related`, `topics`, `projects`, `series`) name entries by id.
 
-### Tag system
+Pages read content only through `loadContent()` in `src/lib/content.ts`. It loads every collection, checks the rules in `src/lib/content-rules.ts` (every reference exists, no parent loops, no pair linked as both parent and related, a related link declared on one Project only, a Post has a Series and a position or neither, no two Posts at the same position in a Series, a Project that isn't active has an end date) and throws if any is broken, so bad content fails the build. Then it drops drafts from production builds. The rules work on plain facts (`factsFrom` turns entries into them) and each has a unit test. A related link is declared once and shown on both Projects through `relatedProjects`.
 
-Tags flow from post frontmatter through two pages:
-- `src/pages/tags/index.astro` — collects all unique tags across all posts and renders links
-- `src/pages/tags/[tag].astro` — uses `getStaticPaths()` to generate one page per tag at build time, filtering posts by that tag
+Each Post is published at `/writing/<id>/` by `src/pages/writing/[slug].astro`. `blog.astro`, the tag pages and the RSS feed list Posts with the helpers in `src/lib/posts.ts`.
+
+### Tag pages
+
+Topics replace the free-form tags. Until the pages step removes them, the tag pages list Topics:
+
+- `src/pages/tags/index.astro` lists the Topics that Posts are on
+- `src/pages/tags/[tag].astro` uses `getStaticPaths()` to make one page per such Topic, listing its Posts
 
 ### Client-side scripts (no UI framework)
 
@@ -94,7 +99,7 @@ The theme is a `dark` class on `<html>`. An inline script in the `<head>` of `Ba
 
 ### RSS feed
 
-`src/pages/rss.xml.js` exports a `GET` handler that uses `@astrojs/rss`. It globs all `.md` files under `src/pages/`. The feed `site` URL comes from `astro.config.mjs` → `site`.
+`src/pages/rss.xml.ts` exports a `GET` handler that uses `@astrojs/rss` to list the Posts from `loadContent()`, newest first. The feed `site` URL comes from `astro.config.mjs` → `site`.
 
 ## Documentation
 
