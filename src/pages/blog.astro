@@ -1,11 +1,10 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import BlogPost from "../components/BlogPost.astro";
-import { newestFirst, type Post } from "../lib/posts";
+import { loadContent, postUrl } from "../lib/content";
+import { newestFirst } from "../lib/posts";
 
-const allPosts = newestFirst(
-  Object.values(import.meta.glob<Post>("./posts/*.md", { eager: true })),
-);
+const allPosts = newestFirst((await loadContent()).posts);
 const pageTitle = "Blog";
 ---
 
@@ -13,7 +12,7 @@ const pageTitle = "Blog";
   <ul>
     {
       allPosts.map((post) => (
-        <BlogPost url={post.url} title={post.frontmatter.title} />
+        <BlogPost url={postUrl(post.id)} title={post.data.title} />
       ))
     }
   </ul>

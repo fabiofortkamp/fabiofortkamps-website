@@ -1,29 +1,28 @@
 ---
+// One page per Topic that Posts are on, until the pages step replaces the
+// tag pages with Topic pages.
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import BlogPost from "../../components/BlogPost.astro";
-import { allTags, newestFirst, taggedWith, type Post } from "../../lib/posts";
+import { loadContent, postUrl } from "../../lib/content";
+import { newestFirst, onTopic, topicsOf } from "../../lib/posts";
 
 export async function getStaticPaths() {
-  const allPosts = newestFirst(
-    Object.values(import.meta.glob<Post>("../posts/*.md", { eager: true })),
-  );
-
-  return allTags(allPosts).map((tag) => ({
-    params: { tag },
-    props: { posts: taggedWith(allPosts, tag) },
+  const { posts, topics } = await loadContent();
+  return topicsOf(topics, posts).map((topic) => ({
+    params: { tag: topic.id },
+    props: { topic, posts: newestFirst(onTopic(posts, topic.id)) },
   }));
 }
 
-const { tag } = Astro.params;
-const { posts } = Astro.props;
+const { topic, posts } = Astro.props;
 ---
 
-<BaseLayout pageTitle={tag}>
-  <p>Posts tagged with "{tag}"</p>
+<BaseLayout pageTitle={topic.data.title}>
+  <p>Posts on "{topic.data.title}"</p>
   <ul>
     {
       posts.map((post) => (
-        <BlogPost url={post.url} title={post.frontmatter.title} />
+        <BlogPost url={postUrl(post.id)} title={post.data.title} />
       ))
     }
   </ul>

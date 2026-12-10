@@ -1,13 +1,19 @@
 ---
 title: "Why I rebuilt my website"
-series: "Building this website"
-seriesPart: 1
+date: 2027-01-01
+description: ""
+topics: []
+projects: [this-website]
+series: building-this-website
+position: 1
+draft: true
 ---
 
 <!--
 Roughly 500–800 words, Part 1 of the Series "Building this website".
-The frontmatter above is a placeholder; it gets fixed once the content
-model (#3) exists.
+The frontmatter above follows the content model (#3). The date,
+description, Topics and ids are placeholders until the Post moves into
+src/content/posts/.
 
 Questions to get going:
 

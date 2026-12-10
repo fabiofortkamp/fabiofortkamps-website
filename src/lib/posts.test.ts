@@ -1,10 +1,20 @@
 import { describe, expect, it } from "vitest";
-import { allTags, newestFirst, taggedWith } from "./posts";
+import { newestFirst, onTopic, topicsOf, visiblePosts } from "./posts";
 
-const post = (title: string, pubDate: string, tags: string[] = []) => ({
-  url: `/posts/${title}/`,
-  frontmatter: { title, pubDate, tags },
+const post = (
+  id: string,
+  date: string,
+  { topics = [] as string[], draft = false } = {},
+) => ({
+  id,
+  data: {
+    date: new Date(date),
+    topics: topics.map((topic) => ({ collection: "topics", id: topic })),
+    draft,
+  },
 });
+
+const ids = (posts: { id: string }[]) => posts.map((p) => p.id);
 
 describe("newestFirst", () => {
   it("puts the most recent Post first", () => {
@@ -14,36 +24,50 @@ describe("newestFirst", () => {
       post("newest", "2025-01-15"),
     ];
 
-    expect(newestFirst(posts).map((p) => p.frontmatter.title)).toEqual([
-      "newest",
-      "middle",
-      "oldest",
+    expect(ids(newestFirst(posts))).toEqual(["newest", "middle", "oldest"]);
+  });
+});
+
+describe("visiblePosts", () => {
+  const posts = [
+    post("published", "2024-01-01"),
+    post("draft", "2024-02-01", { draft: true }),
+  ];
+
+  it("leaves drafts out of production builds", () => {
+    expect(ids(visiblePosts(posts, { includeDrafts: false }))).toEqual([
+      "published",
+    ]);
+  });
+
+  it("shows drafts in development", () => {
+    expect(ids(visiblePosts(posts, { includeDrafts: true }))).toEqual([
+      "published",
+      "draft",
     ]);
   });
 });
 
-describe("allTags", () => {
-  it("lists each tag once, in the order it first appears", () => {
+describe("topicsOf", () => {
+  it("keeps the Topics the Posts are on, in the Topic list's order", () => {
+    const topics = [{ id: "python" }, { id: "unused" }, { id: "astro" }];
     const posts = [
-      post("a", "2024-01-01", ["astro", "blogging"]),
-      post("b", "2024-02-01", ["blogging", "python"]),
+      post("a", "2024-01-01", { topics: ["astro", "writing"] }),
+      post("b", "2024-02-01", { topics: ["python"] }),
     ];
 
-    expect(allTags(posts)).toEqual(["astro", "blogging", "python"]);
+    expect(ids(topicsOf(topics, posts))).toEqual(["python", "astro"]);
   });
 });
 
-describe("taggedWith", () => {
-  it("keeps only the Posts with that tag", () => {
+describe("onTopic", () => {
+  it("keeps only the Posts on that Topic", () => {
     const posts = [
-      post("a", "2024-01-01", ["astro"]),
-      post("b", "2024-02-01", ["python"]),
-      post("c", "2024-03-01", ["python", "astro"]),
+      post("a", "2024-01-01", { topics: ["astro"] }),
+      post("b", "2024-02-01", { topics: ["python"] }),
+      post("c", "2024-03-01", { topics: ["python", "astro"] }),
     ];
 
-    expect(taggedWith(posts, "astro").map((p) => p.frontmatter.title)).toEqual([
-      "a",
-      "c",
-    ]);
+    expect(ids(onTopic(posts, "astro"))).toEqual(["a", "c"]);
   });
 });
