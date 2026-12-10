@@ -55,7 +55,7 @@ npx prettier --write .
 
 ## More docs
 
-- `spec.md`: what's built, the v1 launch plan and the changelog
-- `AGENTS.md`: code structure and notes for coding agents
+- `AGENTS.md`: code structure, design rules and notes for coding agents
 - `GLOSSARY.md`: the site's domain terms
 - `docs/adr/`: architecture decision records
+- The [v1 launch milestone](https://github.com/fabiofortkamp/fabiofortkamps-website/milestone/1): the launch plan and its issues

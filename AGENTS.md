@@ -61,11 +61,18 @@ The site has no UI framework integration. The only browser code is plain `<scrip
 
 ### Styling: colour and type tokens
 
-The design rules are in `spec.md` → "Design". Colours are tokens defined once in `global.css`: `:root` holds the light theme and `html.dark` the dark one. Tailwind exposes them through `@theme inline` as `bg-page`, `bg-surface`, `text-ink`, `text-muted`, `text-accent`, `text-ok` and `border-rule`; scoped `<style>` blocks use `var(--ink)` and the like. Use the tokens, never raw colours, so both themes keep working without dark-mode overrides.
+The site's look, and why it was chosen, is in `docs/adr/0002-data-sheet-look-in-a-wide-frame.md`. Colours are tokens defined once in `global.css`: `:root` holds the light theme and `html.dark` the dark one. Tailwind exposes them through `@theme inline` as `bg-page`, `bg-surface`, `text-ink`, `text-muted`, `text-accent`, `text-ok` and `border-rule`; scoped `<style>` blocks use `var(--ink)` and the like. Use the tokens, never raw colours, so both themes keep working without dark-mode overrides.
 
 `src/styles/palette.test.ts` reads `global.css` (through `theme-colors.ts`) and checks that every text colour (`ink`, `muted`, `accent`, `ok`) reaches WCAG AA on both backgrounds (`page`, `surface`) in both themes. If you add a text or background token, add it to that test.
 
 Fonts are IBM Plex Sans (`font-sans`, the default) and IBM Plex Mono (`font-mono`), configured in `astro.config.mjs` and loaded with `<Font>` in `BaseLayout.astro`. The type tokens `text-body` and `text-label` sit in `global.css` beside the colours, the `mono-label` utility is the small uppercase mono style for labels, and `.spec` is the key/value data-sheet list (used in the footer). Running text goes in a `measure` (44rem) element inside the 64rem frame; add `prose` to it so its links keep an underline. The nav's current-page match and the footer's short URLs live in `src/components/nav.ts`.
+
+Design rules for applying the look:
+
+- Token roles: `ok` is only for an Active status; `rule` draws hairlines and `ink` the footer rule.
+- Type: Plex Sans for text (`text-body`, 17px) and headings (semibold, tight tracking); Plex Mono for the data-sheet parts: lowercase nav links, the menu button, uppercase keys in `.spec` lists, dates and labels (`mono-label`). No separate display face.
+- Layout: the header, footer, cards, tables and figures use the full 64rem frame; running text stays at the 44rem measure. The header has a teal square and the name on the left, the nav links and a bordered theme toggle on the right, and a hairline below; the current page is marked with `> ` in teal. On narrow screens the links and toggle sit behind a bordered `menu` button. The footer has an ink rule above and the profile links as a `.spec` list.
+- Links are teal without an underline, underlined on hover. Inside running text (`.prose`) they keep an underline, so they don't rely on colour alone.
 
 ### Dark mode
 
