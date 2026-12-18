@@ -3,7 +3,7 @@ import {
   aboutProject,
   isoDay,
   newestFirst,
-  onTopic,
+  postsOnTopic,
   partsOf,
   seriesNeighbours,
   topicsOf,
@@ -69,7 +69,7 @@ describe("topicsOf", () => {
   });
 });
 
-describe("onTopic", () => {
+describe("postsOnTopic", () => {
   it("keeps only the Posts on that Topic", () => {
     const posts = [
       post("a", "2024-01-01", { topics: ["astro"] }),
@@ -77,7 +77,7 @@ describe("onTopic", () => {
       post("c", "2024-03-01", { topics: ["python", "astro"] }),
     ];
 
-    expect(ids(onTopic(posts, "astro"))).toEqual(["a", "c"]);
+    expect(ids(postsOnTopic(posts, "astro"))).toEqual(["a", "c"]);
   });
 });
 

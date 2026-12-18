@@ -2,11 +2,11 @@
 // hides entries whose pages would be empty, the footer the feed.
 import type { MenuSections } from "../components/nav";
 import { loadContent } from "./content";
-import { publications } from "./publications";
+import { publications, type ProjectWithOutputs } from "./publications";
 import { cvUrl, siteText } from "./text";
 
 /** Whether the About page has anything to show. */
-export const aboutHasContent = (projects: Parameters<typeof publications>[0]) =>
+export const aboutHasContent = (projects: ProjectWithOutputs[]) =>
   siteText("about-story") !== undefined ||
   siteText("experience") !== undefined ||
   cvUrl() !== undefined ||

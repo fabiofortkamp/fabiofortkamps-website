@@ -5,7 +5,7 @@ import {
   projectRelations,
   byStatus,
   childrenOf,
-  onTopic,
+  projectsOnTopic,
   yearSpan,
 } from "./projects";
 
@@ -98,7 +98,7 @@ describe("childrenOf", () => {
   });
 });
 
-describe("onTopic", () => {
+describe("projectsOnTopic", () => {
   it("keeps the Projects on that Topic", () => {
     const projects = [
       linked("a", { topics: ["magnets"] }),
@@ -106,7 +106,7 @@ describe("onTopic", () => {
       linked("c", { topics: ["web", "magnets"] }),
     ];
 
-    expect(ids(onTopic(projects, "magnets"))).toEqual(["a", "c"]);
+    expect(ids(projectsOnTopic(projects, "magnets"))).toEqual(["a", "c"]);
   });
 });
 

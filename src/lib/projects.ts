@@ -44,8 +44,10 @@ export const childrenOf = <P extends Linked>(projects: P[], id: string): P[] =>
   projects.filter((p) => p.data.parent?.id === id);
 
 /** The Projects on `topic`. */
-export const onTopic = <P extends Linked>(projects: P[], topic: string): P[] =>
-  projects.filter((p) => p.data.topics.some((t) => t.id === topic));
+export const projectsOnTopic = <P extends Linked>(
+  projects: P[],
+  topic: string,
+): P[] => projects.filter((p) => p.data.topics.some((t) => t.id === topic));
 
 /** Keep collection order for both the cards and the table. */
 export const partitionProjects = <P extends { data: { featured: boolean } }>(

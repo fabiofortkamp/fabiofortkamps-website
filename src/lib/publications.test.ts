@@ -1,7 +1,7 @@
 import { expect, it } from "vitest";
-import { publications } from "./publications";
+import { publications, type OutputType } from "./publications";
 
-const output = (type: string, title: string, date: string) => ({
+const output = (type: OutputType, title: string, date: string) => ({
   type,
   title,
   date: new Date(date),

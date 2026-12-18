@@ -16,7 +16,7 @@ const hasFeatured = featured.length > 0;
 const projectsId = hasFeatured ? "featured-projects" : "projects";
 const latest = newestFirst(posts).slice(0, 5);
 const Pitch = siteText("pitch");
-const n = numberSections({
+const section = numberSections({
   projects: projects.length > 0,
   writing: latest.length > 0,
 });
@@ -32,9 +32,9 @@ const n = numberSections({
   }
 
   {
-    n.projects && (
+    section.projects && (
       <section aria-labelledby={projectsId}>
-        <SectionHeading index={n.projects} id={projectsId}>
+        <SectionHeading index={section.projects} id={projectsId}>
           {hasFeatured ? "Featured projects" : "Projects"}
         </SectionHeading>
         {hasFeatured && (
@@ -55,9 +55,9 @@ const n = numberSections({
   }
 
   {
-    n.writing && (
+    section.writing && (
       <section aria-labelledby="latest-writing">
-        <SectionHeading index={n.writing} id="latest-writing">
+        <SectionHeading index={section.writing} id="latest-writing">
           Latest writing
         </SectionHeading>
         <PostLog posts={latest} series={series} />

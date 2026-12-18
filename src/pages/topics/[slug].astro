@@ -4,8 +4,8 @@ import PostLog from "../../components/PostLog.astro";
 import ProjectTable from "../../components/ProjectTable.astro";
 import SectionHeading from "../../components/SectionHeading.astro";
 import { loadContent } from "../../lib/content";
-import { newestFirst, onTopic as postsOnTopic } from "../../lib/posts";
-import { onTopic as projectsOnTopic } from "../../lib/projects";
+import { newestFirst, postsOnTopic } from "../../lib/posts";
+import { projectsOnTopic } from "../../lib/projects";
 import { numberSections } from "../../lib/sections";
 
 export async function getStaticPaths() {
@@ -24,7 +24,7 @@ export async function getStaticPaths() {
 }
 
 const { topic, series, projects, posts } = Astro.props;
-const n = numberSections({
+const section = numberSections({
   projects: projects.length > 0,
   writing: posts.length > 0,
 });
@@ -32,9 +32,9 @@ const n = numberSections({
 
 <BaseLayout pageTitle={topic.data.title}>
   {
-    n.projects && (
+    section.projects && (
       <section aria-labelledby="projects">
-        <SectionHeading index={n.projects} id="projects">
+        <SectionHeading index={section.projects} id="projects">
           Projects
         </SectionHeading>
         <ProjectTable projects={projects} summaries />
@@ -42,9 +42,9 @@ const n = numberSections({
     )
   }
   {
-    n.writing && (
+    section.writing && (
       <section aria-labelledby="writing">
-        <SectionHeading index={n.writing} id="writing">
+        <SectionHeading index={section.writing} id="writing">
           Writing
         </SectionHeading>
         <PostLog posts={posts} series={series} />

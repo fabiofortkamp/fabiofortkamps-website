@@ -12,7 +12,7 @@ const Story = siteText("about-story");
 const Experience = siteText("experience");
 const papers = publications(projects);
 const cv = cvUrl();
-const n = numberSections({
+const section = numberSections({
   experience: Experience !== undefined,
   publications: papers.length > 0,
 });
@@ -39,9 +39,9 @@ const n = numberSections({
   }
 
   {
-    n.experience && Experience && (
+    section.experience && Experience && (
       <section aria-labelledby="experience">
-        <SectionHeading index={n.experience} id="experience">
+        <SectionHeading index={section.experience} id="experience">
           Experience and education
         </SectionHeading>
         <div class="prose measure">
@@ -52,9 +52,9 @@ const n = numberSections({
   }
 
   {
-    n.publications && (
+    section.publications && (
       <section aria-labelledby="publications">
-        <SectionHeading index={n.publications} id="publications">
+        <SectionHeading index={section.publications} id="publications">
           Publications
         </SectionHeading>
         <ul class="publications">

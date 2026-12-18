@@ -44,7 +44,7 @@ const linkKeys = (["repo", "site", "docs"] as const).filter(
   (key) => links[key],
 );
 const { Content } = await render(project);
-const n = numberSections({
+const section = numberSections({
   outputs: outputs.length > 0,
   children: children.length > 0,
   related: related.length > 0,
@@ -98,9 +98,9 @@ const n = numberSections({
   </div>
 
   {
-    n.outputs && (
+    section.outputs && (
       <section aria-labelledby="outputs">
-        <SectionHeading index={n.outputs} id="outputs">
+        <SectionHeading index={section.outputs} id="outputs">
           Outputs
         </SectionHeading>
         <ul class="outputs">
@@ -122,9 +122,9 @@ const n = numberSections({
   }
 
   {
-    n.children && (
+    section.children && (
       <section aria-labelledby="child-projects">
-        <SectionHeading index={n.children} id="child-projects">
+        <SectionHeading index={section.children} id="child-projects">
           Child projects
         </SectionHeading>
         <ProjectTable projects={children} />
@@ -133,9 +133,9 @@ const n = numberSections({
   }
 
   {
-    n.related && (
+    section.related && (
       <section aria-labelledby="related-projects">
-        <SectionHeading index={n.related} id="related-projects">
+        <SectionHeading index={section.related} id="related-projects">
           Related projects
         </SectionHeading>
         <ProjectTable projects={related} />
@@ -144,9 +144,9 @@ const n = numberSections({
   }
 
   {
-    n.topics && (
+    section.topics && (
       <section aria-labelledby="topics">
-        <SectionHeading index={n.topics} id="topics">
+        <SectionHeading index={section.topics} id="topics">
           Topics
         </SectionHeading>
         <ul class="flex flex-wrap gap-x-6 gap-y-2">
@@ -161,9 +161,9 @@ const n = numberSections({
   }
 
   {
-    n.writing && (
+    section.writing && (
       <section aria-labelledby="writing-about-this">
-        <SectionHeading index={n.writing} id="writing-about-this">
+        <SectionHeading index={section.writing} id="writing-about-this">
           Writing about this
         </SectionHeading>
         <PostLog posts={posts} series={series} />
