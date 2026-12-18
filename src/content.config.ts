@@ -5,6 +5,7 @@
 import { defineCollection, reference } from "astro:content";
 import { file, glob } from "astro/loaders";
 import { z } from "astro/zod";
+import { contentDate } from "./lib/content-date";
 
 /** The fixed list of Topics, in `src/content/topics.yaml`. */
 const topics = defineCollection({
@@ -18,7 +19,7 @@ const topics = defineCollection({
 const output = z.object({
   type: z.enum(["thesis", "paper", "talk", "poster"]),
   title: z.string(),
-  date: z.coerce.date(),
+  date: contentDate,
   /** A DOI, PDF or video. */
   url: z.url(),
 });
@@ -31,9 +32,9 @@ const projects = defineCollection({
     summary: z.string(),
     role: z.string(),
     status: z.enum(["active", "finished", "archived"]),
-    startDate: z.coerce.date(),
+    startDate: contentDate,
     /** Required unless the status is active. */
-    endDate: z.coerce.date().optional(),
+    endDate: contentDate.optional(),
     stack: z.array(z.string()).default([]),
     links: z
       .object({
@@ -55,7 +56,7 @@ const posts = defineCollection({
   loader: glob({ pattern: "**/*.md", base: "src/content/posts" }),
   schema: z.object({
     title: z.string(),
-    date: z.coerce.date(),
+    date: contentDate,
     description: z.string(),
     topics: z.array(reference("topics")),
     projects: z.array(reference("projects")).default([]),
