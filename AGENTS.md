@@ -97,6 +97,10 @@ The theme is a `dark` class on `<html>`. An inline script in the `<head>` of `Ba
 
 `Menu.astro` renders a `<button aria-expanded="false">` that is hidden on wide screens. `Navigation.astro` holds the links, marks the current one with `aria-current="page"`, and renders the theme toggle that `Header.astro` passes through its slot, so the toggle follows the links in both the visual and the keyboard order. `src/scripts/menu.js` toggles `aria-expanded` on click. The CSS in `global.css` uses `:has(.menu[aria-expanded="true"]) .nav-links` to show/hide the nav links — no JavaScript class toggling needed. The script is imported in `BaseLayout.astro` via `<script>` (bundled by Vite).
 
+### Redirects and the domain
+
+The site lives at `https://www.fabiofortkamp.com` (`site` in `astro.config.mjs`). The old WordPress.com blog stays at `fabiofortkamp.wordpress.com` (`docs/adr/0001-old-blog-stays-on-wordpress-com.md`), and the `[[redirects]]` rules in `netlify.toml` send its old links there: one rule per year for the posts, so no rule can catch one of the new site's paths. `src/lib/redirects.test.ts` reads `netlify.toml` and checks the rules through `src/lib/redirects.ts`, which resolves a path the way Netlify does. `docs/switch-over-guide.md` is the step-by-step guide for moving the domain.
+
 ### RSS feed
 
 `src/pages/rss.xml.ts` exports a `GET` handler that uses `@astrojs/rss` to list the Posts from `loadContent()`, newest first. The feed `site` URL comes from `astro.config.mjs` → `site`.
