@@ -90,12 +90,15 @@ describe("contentProblems", () => {
         project("c", { parent: "a" }),
         project("d", { parent: "a" }),
         project("self", { parent: "self" }),
+        project("x", { parent: "y" }),
+        project("y", { parent: "x" }),
       ],
     });
 
     expect(contentProblems(facts)).toEqual([
       "Parent loop: a → b → c → a",
       "Parent loop: self → self",
+      "Parent loop: x → y → x",
     ]);
   });
 

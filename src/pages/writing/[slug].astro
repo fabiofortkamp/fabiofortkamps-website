@@ -2,7 +2,7 @@
 import { render } from "astro:content";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { loadContent, topicUrl } from "../../lib/content";
-import { topicsOf } from "../../lib/posts";
+import { isoDay, topicsOf } from "../../lib/posts";
 
 export async function getStaticPaths() {
   const { posts, topics } = await loadContent();
@@ -21,9 +21,7 @@ const { Content } = await render(post);
 
 <BaseLayout pageTitle={post.data.title}>
   <p class="mono-label text-muted">
-    <time datetime={post.data.date.toISOString()}
-      >{post.data.date.toISOString().slice(0, 10)}</time
-    >
+    <time datetime={isoDay(post.data.date)}>{isoDay(post.data.date)}</time>
     {post.data.draft && " · draft"}
   </p>
   <p class="italic text-muted my-1">{post.data.description}</p>

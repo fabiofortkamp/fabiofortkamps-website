@@ -35,3 +35,6 @@ export const topicsOf = <T extends { id: string }>(
 /** The Posts on `topic`. */
 export const onTopic = <P extends Post>(posts: P[], topic: string): P[] =>
   posts.filter((post) => post.data.topics.some((t) => t.id === topic));
+
+/** A date as year-month-day (`2025-03-07`), in UTC like the content dates. */
+export const isoDay = (date: Date): string => date.toISOString().slice(0, 10);

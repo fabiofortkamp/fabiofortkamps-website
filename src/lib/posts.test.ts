@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { newestFirst, onTopic, topicsOf, visiblePosts } from "./posts";
+import { isoDay, newestFirst, onTopic, topicsOf, visiblePosts } from "./posts";
 
 const post = (
   id: string,
@@ -69,5 +69,11 @@ describe("onTopic", () => {
     ];
 
     expect(ids(onTopic(posts, "astro"))).toEqual(["a", "c"]);
+  });
+});
+
+describe("isoDay", () => {
+  it("writes a date as year-month-day", () => {
+    expect(isoDay(new Date("2025-03-07"))).toBe("2025-03-07");
   });
 });

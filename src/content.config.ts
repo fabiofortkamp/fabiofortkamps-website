@@ -20,7 +20,7 @@ const output = z.object({
   type: z.enum(["thesis", "paper", "talk", "poster"]),
   title: z.string(),
   date: contentDate,
-  /** A DOI, PDF or video. */
+  /** A DOI, PDF or video, as a full URL: a DOI as `https://doi.org/…`. */
   url: z.url(),
 });
 
