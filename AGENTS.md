@@ -59,6 +59,8 @@ Content lives in Astro content collections, defined with their schemas in `src/c
 
 The file name is the entry's id, and references (`parent`, `related`, `topics`, `projects`, `series`) name entries by id.
 
+Vitest can't load the collections: under Vitest, `getCollection()` reads only the data store that `astro dev` writes, so it returns nothing in CI. The build checks the content through `loadContent()`; a test that pins real content, like `src/content/launch-content.test.ts` for the launch Projects, reads the Markdown frontmatter with `yaml`.
+
 Pages read content only through `loadContent()` in `src/lib/content.ts`. It loads every collection, checks the rules in `src/lib/content-rules.ts` (every reference exists, no parent loops, no pair linked as both parent and related, a related link declared on one Project only, a Post has a Series and a position or neither, no two Posts at the same position in a Series, a Project that isn't active has an end date) and throws if any is broken, so bad content fails the build. Then it drops drafts from production builds. The rules work on plain facts (`factsFrom` turns entries into them) and each has a unit test. A related link is declared once and shown on both Projects through `relatedProjects`.
 
 ### Pages
