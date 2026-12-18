@@ -1,49 +1,89 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-const pageTitle = "About me";
-const identity = {
-  firstName: "Fábio",
-  country: "Denmark",
-  occupation: "Scientific Software Developer",
-  hobbies: ["reading", "writing", "running", "cooking", "Lego"],
-};
+import SectionHeading from "../components/SectionHeading.astro";
+import { loadContent } from "../lib/content";
+import { isoDay } from "../lib/posts";
+import { publications } from "../lib/publications";
+import { numberSections } from "../lib/sections";
+import { cvUrl, siteText } from "../lib/text";
 
-const skills = ["Python", "MATLAB", "Julia", "Astro", "Ruby", "R"];
-
-const skillColor = "var(--accent)";
-const fontWeight = "bold";
-const textCase = "uppercase";
+const { projects } = await loadContent();
+const Story = siteText("about-story");
+const Experience = siteText("experience");
+const papers = publications(projects);
+const cv = cvUrl();
+const n = numberSections({
+  experience: Experience !== undefined,
+  publications: papers.length > 0,
+});
 ---
 
-<BaseLayout pageTitle={pageTitle}>
-  <style is:global define:vars={{ skillColor, fontWeight, textCase }}>
-    h1 {
-      color: var(--ink);
-      font-size: 4rem;
-    }
-    .skill {
-      color: var(--skillColor);
-      font-weight: var(--fontWeight);
-      text-transform: var(--textCase);
-    }
-  </style>
+<BaseLayout pageTitle="About">
+  {
+    Story && (
+      <div class="prose measure">
+        <Story />
+      </div>
+    )
+  }
 
-  <p>Here are a few facts about me:</p>
-  <ul>
-    <li>My name is {identity.firstName}.</li>
-    <li>
-      I live in {identity.country} and I work as a {identity.occupation}.
-    </li>
-    {
-      identity.hobbies.length >= 2 && (
-        <li>
-          Two of my hobbies are: {identity.hobbies[0]} and {identity.hobbies[1]}
-        </li>
-      )
-    }
-  </ul>
-  <p>My skills are:</p>
-  <ul>
-    {skills.map((skill) => <li class="skill">{skill}</li>)}
-  </ul>
+  {
+    cv && (
+      <dl class="spec mt-8">
+        <dt>cv</dt>
+        <dd>
+          <a href={cv}>cv.pdf</a>
+        </dd>
+      </dl>
+    )
+  }
+
+  {
+    n.experience && Experience && (
+      <section aria-labelledby="experience">
+        <SectionHeading index={n.experience} id="experience">
+          Experience and education
+        </SectionHeading>
+        <div class="prose measure">
+          <Experience />
+        </div>
+      </section>
+    )
+  }
+
+  {
+    n.publications && (
+      <section aria-labelledby="publications">
+        <SectionHeading index={n.publications} id="publications">
+          Publications
+        </SectionHeading>
+        <ul class="publications">
+          {papers.map((paper) => (
+            <li>
+              <span class="mono-label text-muted">{paper.type}</span>
+              <a href={paper.url}>{paper.title}</a>
+              <time class="mono-label text-muted" datetime={isoDay(paper.date)}>
+                {paper.date.getUTCFullYear()}
+              </time>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )
+  }
 </BaseLayout>
+
+<style>
+  .publications li {
+    display: grid;
+    gap: 0.25rem 1.25rem;
+    align-items: baseline;
+    padding: 0.6rem 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  @media (min-width: 40rem) {
+    .publications li {
+      grid-template-columns: 7rem 1fr auto;
+    }
+  }
+</style>

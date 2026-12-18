@@ -1,0 +1,103 @@
+import { describe, expect, it } from "vitest";
+import { byStatus, childrenOf, onTopic, yearSpan } from "./projects";
+
+const project = (
+  id: string,
+  status: "active" | "finished" | "archived",
+  { start = "2020-01-01", end = undefined as string | undefined } = {},
+) => ({
+  id,
+  data: {
+    status,
+    startDate: new Date(start),
+    endDate: end === undefined ? undefined : new Date(end),
+  },
+});
+
+const ids = (projects: { id: string }[]) => projects.map((p) => p.id);
+
+describe("byStatus", () => {
+  it("groups Projects as Active, then Finished, then Archived, leaving out empty groups", () => {
+    const projects = [
+      project("old", "archived", { end: "2019-01-01" }),
+      project("now", "active"),
+      project("done", "finished", { end: "2024-01-01" }),
+    ];
+
+    expect(
+      byStatus(projects).map(({ status, projects }) => [status, ids(projects)]),
+    ).toEqual([
+      ["active", ["now"]],
+      ["finished", ["done"]],
+      ["archived", ["old"]],
+    ]);
+    expect(byStatus([project("now", "active")]).map((g) => g.status)).toEqual([
+      "active",
+    ]);
+  });
+});
+
+describe("yearSpan", () => {
+  it("runs from the start year to the end year", () => {
+    expect(
+      yearSpan(
+        project("p", "finished", { start: "2022-03-01", end: "2025-06-30" }),
+      ),
+    ).toBe("2022–2025");
+  });
+
+  it("runs to now while the Project has no end", () => {
+    expect(yearSpan(project("p", "active", { start: "2026-01-10" }))).toBe(
+      "2026–now",
+    );
+  });
+
+  it("is a single year when it starts and ends in the same year", () => {
+    expect(
+      yearSpan(
+        project("p", "finished", { start: "2024-02-01", end: "2024-09-01" }),
+      ),
+    ).toBe("2024");
+  });
+});
+
+const linked = (
+  id: string,
+  { parent, topics = [] }: { parent?: string; topics?: string[] } = {},
+) => ({
+  id,
+  data: {
+    parent:
+      parent === undefined ? undefined : { collection: "projects", id: parent },
+    topics: topics.map((t) => ({ collection: "topics", id: t })),
+  },
+});
+
+describe("childrenOf", () => {
+  it("keeps the Projects whose Parent Project is the given one", () => {
+    const projects = [
+      linked("postdoc"),
+      linked("packgen", { parent: "postdoc" }),
+      linked("dotfiles"),
+      linked("stlextractor", { parent: "postdoc" }),
+    ];
+
+    expect(ids(childrenOf(projects, "postdoc"))).toEqual([
+      "packgen",
+      "stlextractor",
+    ]);
+    expect(childrenOf(projects, "dotfiles")).toEqual([]);
+  });
+});
+
+describe("onTopic", () => {
+  it("keeps the Projects on that Topic", () => {
+    const projects = [
+      linked("a", { topics: ["magnets"] }),
+      linked("b", { topics: ["web"] }),
+      linked("c", { topics: ["web", "magnets"] }),
+    ];
+
+    expect(ids(onTopic(projects, "magnets"))).toEqual(["a", "c"]);
+  });
+});

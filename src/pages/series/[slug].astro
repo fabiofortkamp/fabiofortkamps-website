@@ -1,0 +1,45 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import PostLog from "../../components/PostLog.astro";
+import { loadContent, projectUrl } from "../../lib/content";
+import { partsOf } from "../../lib/posts";
+
+export async function getStaticPaths() {
+  const { posts, projects, series } = await loadContent();
+  return series
+    .map((entry) => ({
+      params: { slug: entry.id },
+      props: {
+        entry,
+        series,
+        parts: partsOf(posts, entry.id),
+        projects: projects.filter((p) =>
+          entry.data.projects.some((ref) => ref.id === p.id),
+        ),
+      },
+    }))
+    .filter(({ props }) => props.parts.length > 0);
+}
+
+const { entry, series, parts, projects } = Astro.props;
+---
+
+<BaseLayout pageTitle={entry.data.title}>
+  <p class="measure text-lg text-muted">{entry.data.description}</p>
+  {
+    projects.length > 0 && (
+      <dl class="spec my-6">
+        <dt>projects</dt>
+        <dd>
+          {projects.map((project, i) => (
+            <>
+              {i > 0 && ", "}
+              <a href={projectUrl(project.id)}>{project.data.title}</a>
+            </>
+          ))}
+        </dd>
+      </dl>
+    )
+  }
+  <PostLog posts={parts} series={series} />
+</BaseLayout>

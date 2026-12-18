@@ -1,6 +1,72 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-const pageTitle = "Fábio Pinto Fortkamp";
+import PostLog from "../components/PostLog.astro";
+import ProjectCard from "../components/ProjectCard.astro";
+import ProjectTable from "../components/ProjectTable.astro";
+import SectionHeading from "../components/SectionHeading.astro";
+import { loadContent } from "../lib/content";
+import { newestFirst } from "../lib/posts";
+import { numberSections } from "../lib/sections";
+import { siteText } from "../lib/text";
+
+const { projects, posts, series } = await loadContent();
+const featured = projects.filter((p) => p.data.featured);
+const others = projects.filter((p) => !p.data.featured);
+const latest = newestFirst(posts).slice(0, 5);
+const Pitch = siteText("pitch");
+const n = numberSections({
+  projects: projects.length > 0,
+  writing: latest.length > 0,
+});
 ---
 
-<BaseLayout pageTitle={pageTitle} />
+<BaseLayout pageTitle="Fábio Pinto Fortkamp">
+  {
+    Pitch && (
+      <div class="pitch prose measure">
+        <Pitch />
+      </div>
+    )
+  }
+
+  {
+    n.projects && (
+      <section aria-labelledby="featured-projects">
+        <SectionHeading index={n.projects} id="featured-projects">
+          Featured projects
+        </SectionHeading>
+        {featured.length > 0 && (
+          <div class="grid gap-4 sm:grid-cols-2">
+            {featured.map((project) => (
+              <ProjectCard project={project} />
+            ))}
+          </div>
+        )}
+        {others.length > 0 && (
+          <ProjectTable projects={others} caption="more projects" />
+        )}
+      </section>
+    )
+  }
+
+  {
+    n.writing && (
+      <section aria-labelledby="latest-writing">
+        <SectionHeading index={n.writing} id="latest-writing">
+          Latest writing
+        </SectionHeading>
+        <PostLog posts={latest} series={series} />
+        <p class="mt-4 font-mono text-sm">
+          <a href="/writing/">all writing →</a>
+        </p>
+      </section>
+    )
+  }
+</BaseLayout>
+
+<style>
+  .pitch {
+    font-size: 1.2rem;
+    text-wrap: pretty;
+  }
+</style>

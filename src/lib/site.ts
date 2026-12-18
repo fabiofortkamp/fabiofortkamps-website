@@ -1,0 +1,23 @@
+// What the site has to show, for the parts on every page: the top menu
+// hides entries whose pages would be empty, the footer the feed.
+import type { MenuSections } from "../components/nav";
+import { loadContent } from "./content";
+import { publications } from "./publications";
+import { cvUrl, siteText } from "./text";
+
+/** Whether the About page has anything to show. */
+export const aboutHasContent = (projects: Parameters<typeof publications>[0]) =>
+  siteText("about-story") !== undefined ||
+  siteText("experience") !== undefined ||
+  cvUrl() !== undefined ||
+  publications(projects).length > 0;
+
+/** Which of the menu's pages have something to show. */
+export async function siteSections(): Promise<MenuSections> {
+  const { projects, posts } = await loadContent();
+  return {
+    projects: projects.length > 0,
+    writing: posts.length > 0,
+    about: aboutHasContent(projects),
+  };
+}

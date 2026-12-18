@@ -1,0 +1,72 @@
+---
+// A factual page drafted by an agent; Fabio approves it before it ships.
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const repo = "https://github.com/fabiofortkamp/fabiofortkamps-website";
+---
+
+<BaseLayout pageTitle="Colophon">
+  <div class="prose measure colophon">
+    <p>How this site is built.</p>
+
+    <h2>Stack</h2>
+    <p>
+      The site is static, built with <a href="https://astro.build">Astro</a>
+      and styled with <a href="https://tailwindcss.com">Tailwind CSS</a>.
+      Projects and Posts are Markdown files, and Series and Topics are YAML, all
+      in Astro content collections, and the build fails if a reference between
+      them is broken. Type is set in IBM Plex Sans and IBM Plex Mono. The only
+      browser code is the theme toggle, the mobile menu and the email link.
+    </p>
+
+    <h2>Tests</h2>
+    <p>
+      Logic lives in small TypeScript modules with Vitest unit tests. Every page
+      type has a render test, using Astro's Container API with fixture content. <code
+        >astro check</code
+      > checks the types, and a test checks that every text colour meets WCAG AA contrast
+      in both themes.
+    </p>
+
+    <h2>CI and hosting</h2>
+    <p>
+      GitHub Actions runs the type check, the tests and the build on every push
+      and pull request. The site is hosted on Netlify, which runs the same three
+      steps before each deploy, so a failing test leaves the previous version
+      live. Every pull request gets a deploy preview.
+    </p>
+
+    <h2>An AI-assisted workflow</h2>
+    <p>
+      The work is planned as GitHub issues. Most of the code is written with
+      Claude Code, an AI coding agent, on short-lived branches that are reviewed
+      and merged through pull requests.
+    </p>
+
+    <h2>Authorship</h2>
+    <p>
+      The Posts, the pitch on the home page and the story on the About page are
+      Fabio's own words. Factual pages, such as the Project pages and this
+      colophon, are drafted by an AI agent from checkable sources, and Fabio
+      approves them before they ship.
+    </p>
+
+    <h2>Source</h2>
+    <p>
+      The source is on GitHub: <a href={repo}>{repo.replace("https://", "")}</a
+      >.
+    </p>
+  </div>
+</BaseLayout>
+
+<style>
+  .colophon > * + * {
+    margin-top: 1em;
+  }
+  .colophon h2 {
+    margin-top: 2rem;
+    font-size: 1.25rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+</style>

@@ -1,0 +1,70 @@
+---
+// Posts as a dated log: the date in mono beside the title, its Series part
+// and its description.
+import type { CollectionEntry } from "astro:content";
+import { postUrl } from "../lib/content";
+import { isoDay } from "../lib/posts";
+
+interface Props {
+  posts: CollectionEntry<"posts">[];
+  /** The Series, to name the one each Post is part of. */
+  series: CollectionEntry<"series">[];
+}
+
+const { posts, series } = Astro.props;
+const seriesTitle = (id: string) =>
+  series.find((s) => s.id === id)?.data.title ?? id;
+---
+
+<ul class="log">
+  {
+    posts.map((post) => (
+      <li>
+        <time datetime={isoDay(post.data.date)}>{isoDay(post.data.date)}</time>
+        <div>
+          <a href={postUrl(post.id)}>{post.data.title}</a>
+          {post.data.series && (
+            <span class="series">
+              {seriesTitle(post.data.series.id)} · part {post.data.position}
+            </span>
+          )}
+          <p>{post.data.description}</p>
+        </div>
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  li {
+    display: grid;
+    gap: 0.25rem 1.25rem;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  @media (min-width: 40rem) {
+    li {
+      grid-template-columns: 7rem 1fr;
+    }
+  }
+  time {
+    padding-top: 0.15rem;
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+  a {
+    font-size: 1.1rem;
+    font-weight: 600;
+  }
+  .series {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--muted);
+  }
+  p {
+    margin-top: 0.25rem;
+    color: var(--muted);
+  }
+</style>
