@@ -93,6 +93,8 @@ The site's look, and why it was chosen, is in `docs/adr/0002-data-sheet-look-in-
 
 Fonts are IBM Plex Sans (`font-sans`, the default) and IBM Plex Mono (`font-mono`), configured in `astro.config.mjs` and loaded with `<Font>` in `BaseLayout.astro`. The type tokens `text-body` and `text-label` sit in `global.css` beside the colours, the `mono-label` utility is the small uppercase mono style for labels, and `.spec` is the key/value data-sheet list (used in the footer). Running text goes in a `measure` (44rem) element inside the 64rem frame; add `prose` to it so its links keep an underline. The nav's current-page match and the footer's short URLs live in `src/components/nav.ts`.
 
+Wrap rendered Post and Project Markdown in `prose article-body`. Its direct children use the text measure except for top-level figures and tables, which can span the frame. Use a top-level `<figure>` for a wide image.
+
 Design rules for applying the look:
 
 - Token roles: `ok` is only for an Active status; `rule` draws hairlines and `ink` the footer rule.

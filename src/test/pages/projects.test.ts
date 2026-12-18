@@ -69,6 +69,9 @@ describe("a Project's page", () => {
     expect(html).toMatch(/<dt>stack<\/dt>\s*<dd>Python · MATLAB<\/dd>/);
     expect(html).toContain("finished");
     expect(html).toContain("Fixture body");
+    expect(html).toMatch(
+      /class="prose article-body[^"]*">\s*<p>Fixture body<\/p>\s*<figure>.*?<\/figure>\s*<table>/s,
+    );
     const outputs = sectionOf(html, "outputs");
     expect(outputs).toContain('href="https://doi.org/10.1000/packings"');
     expect(outputs).toContain("A conference talk");

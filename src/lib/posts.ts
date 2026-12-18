@@ -23,13 +23,13 @@ export const visiblePosts = <P extends Post>(
   { includeDrafts }: { includeDrafts: boolean },
 ): P[] => posts.filter((post) => includeDrafts || !post.data.draft);
 
-/** The Topics any of the Posts is on, in the order of `topics`. */
+/** The Topics any of the entries is on, in the order of `topics`. */
 export const topicsOf = <T extends { id: string }>(
   topics: T[],
-  posts: Post[],
+  entries: { data: Pick<Post["data"], "topics"> }[],
 ): T[] =>
   topics.filter((topic) =>
-    posts.some((post) => post.data.topics.some((t) => t.id === topic.id)),
+    entries.some((entry) => entry.data.topics.some((t) => t.id === topic.id)),
   );
 
 /** The Posts on `topic`. */

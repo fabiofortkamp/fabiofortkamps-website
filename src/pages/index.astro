@@ -5,13 +5,15 @@ import ProjectCard from "../components/ProjectCard.astro";
 import ProjectTable from "../components/ProjectTable.astro";
 import SectionHeading from "../components/SectionHeading.astro";
 import { loadContent } from "../lib/content";
+import { partitionProjects } from "../lib/projects";
 import { newestFirst } from "../lib/posts";
 import { numberSections } from "../lib/sections";
 import { siteText } from "../lib/text";
 
 const { projects, posts, series } = await loadContent();
-const featured = projects.filter((p) => p.data.featured);
-const others = projects.filter((p) => !p.data.featured);
+const { featured, others } = partitionProjects(projects);
+const hasFeatured = featured.length > 0;
+const projectsId = hasFeatured ? "featured-projects" : "projects";
 const latest = newestFirst(posts).slice(0, 5);
 const Pitch = siteText("pitch");
 const n = numberSections({
@@ -31,11 +33,11 @@ const n = numberSections({
 
   {
     n.projects && (
-      <section aria-labelledby="featured-projects">
-        <SectionHeading index={n.projects} id="featured-projects">
-          Featured projects
+      <section aria-labelledby={projectsId}>
+        <SectionHeading index={n.projects} id={projectsId}>
+          {hasFeatured ? "Featured projects" : "Projects"}
         </SectionHeading>
-        {featured.length > 0 && (
+        {hasFeatured && (
           <div class="grid gap-4 sm:grid-cols-2">
             {featured.map((project) => (
               <ProjectCard project={project} />
@@ -43,7 +45,10 @@ const n = numberSections({
           </div>
         )}
         {others.length > 0 && (
-          <ProjectTable projects={others} caption="more projects" />
+          <ProjectTable
+            projects={others}
+            caption={hasFeatured ? "more projects" : undefined}
+          />
         )}
       </section>
     )

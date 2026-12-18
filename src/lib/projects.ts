@@ -1,4 +1,5 @@
 // Helpers over the entries of the `projects` content collection.
+import { relatedProjects } from "./content-rules";
 import type { Status } from "./content-rules";
 
 /** The parts of a Project entry these helpers read. */
@@ -45,3 +46,34 @@ export const childrenOf = <P extends Linked>(projects: P[], id: string): P[] =>
 /** The Projects on `topic`. */
 export const onTopic = <P extends Linked>(projects: P[], topic: string): P[] =>
   projects.filter((p) => p.data.topics.some((t) => t.id === topic));
+
+/** Keep collection order for both the cards and the table. */
+export const partitionProjects = <P extends { data: { featured: boolean } }>(
+  projects: P[],
+) => ({
+  featured: projects.filter((p) => p.data.featured),
+  others: projects.filter((p) => !p.data.featured),
+});
+
+/** Resolve a Post or Series' Projects in collection order. */
+export const referencedProjects = <P extends { id: string }>(
+  projects: P[],
+  references: { id: string }[],
+) => projects.filter((p) => references.some((ref) => ref.id === p.id));
+
+/** Resolve links after loadContent has checked every reference. */
+export function projectRelations<
+  P extends Linked & { data: { related: { id: string }[] } },
+>(projects: P[]) {
+  const links = projects.map(({ id, data }) => ({
+    id,
+    related: data.related.map((r) => r.id),
+  }));
+  const entries = new Map(projects.map((p) => [p.id, p]));
+  const byId = (id: string) => entries.get(id)!;
+  return (project: P) => ({
+    parent: project.data.parent && byId(project.data.parent.id),
+    children: childrenOf(projects, project.id),
+    related: relatedProjects(links, project.id).map(byId),
+  });
+}

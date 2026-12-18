@@ -1,5 +1,13 @@
 import { describe, expect, it } from "vitest";
-import { byStatus, childrenOf, onTopic, yearSpan } from "./projects";
+import {
+  partitionProjects,
+  referencedProjects,
+  projectRelations,
+  byStatus,
+  childrenOf,
+  onTopic,
+  yearSpan,
+} from "./projects";
 
 const project = (
   id: string,
@@ -100,4 +108,43 @@ describe("onTopic", () => {
 
     expect(ids(onTopic(projects, "magnets"))).toEqual(["a", "c"]);
   });
+});
+
+it("partitions cards and table rows in collection order", () => {
+  const [a, b, c, d] = [true, false, true, false].map((featured, id) => ({
+    id,
+    data: { featured },
+  }));
+  expect(partitionProjects([a, b, c, d])).toEqual({
+    featured: [a, c],
+    others: [b, d],
+  });
+  expect(partitionProjects([])).toEqual({ featured: [], others: [] });
+});
+
+it("resolves references once in collection order", () => {
+  const projects = [linked("a"), linked("b"), linked("c")];
+  expect(
+    referencedProjects(projects, [{ id: "c" }, { id: "a" }, { id: "a" }]),
+  ).toEqual([projects[0], projects[2]]);
+  expect(referencedProjects(projects, [])).toEqual([]);
+  expect(referencedProjects([], [])).toEqual([]);
+});
+
+it("resolves parents, children and both directions of related links", () => {
+  const projects = [linked("a"), linked("b", { parent: "a" }), linked("c")].map(
+    (p) => ({
+      ...p,
+      data: { ...p.data, related: p.id === "a" ? [{ id: "c" }] : [] },
+    }),
+  );
+  const [a, b, c] = projects;
+  const relations = projectRelations(projects);
+  expect(relations(a)).toEqual({
+    parent: undefined,
+    children: [b],
+    related: [c],
+  });
+  expect(relations(b).parent).toBe(a);
+  expect(relations(c).related).toEqual([a]);
 });

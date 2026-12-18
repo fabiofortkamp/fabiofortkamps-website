@@ -1,5 +1,6 @@
 ---
 // A factual page drafted by an agent; Fabio approves it before it ships.
+import { shortUrl } from "../components/nav";
 import BaseLayout from "../layouts/BaseLayout.astro";
 
 const repo = "https://github.com/fabiofortkamp/fabiofortkamps-website";
@@ -53,8 +54,7 @@ const repo = "https://github.com/fabiofortkamp/fabiofortkamps-website";
 
     <h2>Source</h2>
     <p>
-      The source is on GitHub: <a href={repo}>{repo.replace("https://", "")}</a
-      >.
+      The source is on GitHub: <a href={repo}>{shortUrl(repo)}</a>.
     </p>
   </div>
 </BaseLayout>

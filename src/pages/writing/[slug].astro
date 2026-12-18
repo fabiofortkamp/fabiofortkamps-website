@@ -1,5 +1,6 @@
 ---
 import { render } from "astro:content";
+import { referencedProjects } from "../../lib/projects";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import {
   loadContent,
@@ -17,9 +18,7 @@ export async function getStaticPaths() {
     props: {
       post,
       topics: topicsOf(topics, [post]),
-      projects: projects.filter((p) =>
-        post.data.projects.some((ref) => ref.id === p.id),
-      ),
+      projects: referencedProjects(projects, post.data.projects),
       series: series.find((s) => s.id === post.data.series?.id),
       ...seriesNeighbours(posts, post.id),
     },
@@ -77,11 +76,11 @@ const { Content } = await render(post);
       )
     }
   </dl>
-  <div class="prose measure">
+  <div class="prose article-body">
     <Content />
   </div>
   {
-    series && (
+    (previous || next) && (
       <nav class="series-nav" aria-label="Series">
         {previous ? (
           <a href={postUrl(previous.id)} rel="prev">
@@ -118,7 +117,7 @@ const { Content } = await render(post);
     gap: 1rem;
     margin-top: 4.5rem;
     padding-top: 1rem;
-    border-top: 1px solid var(--ink);
+    border-top: 1px solid var(--rule);
     font-family: var(--font-mono);
     font-size: 0.9rem;
   }

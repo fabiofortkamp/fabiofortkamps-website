@@ -6,30 +6,21 @@ import ProjectTable from "../../components/ProjectTable.astro";
 import SectionHeading from "../../components/SectionHeading.astro";
 import StatusLight from "../../components/StatusLight.astro";
 import { loadContent, projectUrl, topicUrl } from "../../lib/content";
-import { relatedProjects } from "../../lib/content-rules";
-import { aboutProject, isoDay, newestFirst } from "../../lib/posts";
-import { childrenOf } from "../../lib/projects";
+import { aboutProject, isoDay, newestFirst, topicsOf } from "../../lib/posts";
+import { projectRelations } from "../../lib/projects";
 import { shortUrl } from "../../components/nav";
 import { numberSections } from "../../lib/sections";
 
 export async function getStaticPaths() {
   const { projects, posts, series, topics } = await loadContent();
-  const links = projects.map(({ id, data }) => ({
-    id,
-    related: data.related.map((r) => r.id),
-  }));
-  const byId = (id: string) => projects.find((p) => p.id === id)!;
+  const relations = projectRelations(projects);
 
   return projects.map((project) => ({
     params: { slug: project.id },
     props: {
       project,
-      parent: project.data.parent && byId(project.data.parent.id),
-      children: childrenOf(projects, project.id),
-      related: relatedProjects(links, project.id).map(byId),
-      topics: topics.filter((t) =>
-        project.data.topics.some((ref) => ref.id === t.id),
-      ),
+      ...relations(project),
+      topics: topicsOf(topics, [project]),
       posts: newestFirst(aboutProject(posts, project.id)),
       series,
     },
@@ -102,7 +93,7 @@ const n = numberSections({
     }
   </dl>
 
-  <div class="prose measure mt-10">
+  <div class="prose article-body mt-10">
     <Content />
   </div>
 

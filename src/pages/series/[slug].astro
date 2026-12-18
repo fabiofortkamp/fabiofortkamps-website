@@ -1,4 +1,5 @@
 ---
+import { referencedProjects } from "../../lib/projects";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import PostLog from "../../components/PostLog.astro";
 import { loadContent, projectUrl } from "../../lib/content";
@@ -13,9 +14,7 @@ export async function getStaticPaths() {
         entry,
         series,
         parts: partsOf(posts, entry.id),
-        projects: projects.filter((p) =>
-          entry.data.projects.some((ref) => ref.id === p.id),
-        ),
+        projects: referencedProjects(projects, entry.data.projects),
       },
     }))
     .filter(({ props }) => props.parts.length > 0);

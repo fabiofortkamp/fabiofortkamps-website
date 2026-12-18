@@ -40,6 +40,9 @@ describe("a Post's page", () => {
     expect(html).toContain("What Notes on packing particles is about.");
     expect(html).toContain('<time datetime="2025-03-07">');
     expect(html).toContain("Fixture body");
+    expect(html).toMatch(
+      /class="prose article-body[^"]*">\s*<p>Fixture body<\/p>\s*<figure>.*?<\/figure>\s*<table>/s,
+    );
     expect(html).toContain('href="/projects/postdoc/"');
     expect(html).toContain('href="/topics/magnetism/"');
     expect(html).not.toContain("Part ");
@@ -62,3 +65,23 @@ describe("a Post's page", () => {
     expect(second).not.toContain('rel="next"');
   });
 });
+
+it.each(["absent", "draft"])(
+  "omits Series navigation when the other part is %s",
+  async (state) => {
+    const content = fullContent();
+    if (state === "draft") content.posts[1].data.draft = true;
+    else content.posts.splice(1, 1);
+    useContent(content);
+    if (state === "draft") vi.stubEnv("DEV", false);
+    try {
+      const html = await renderPage(postPage, "/writing/why-rebuild/", {
+        slug: "why-rebuild",
+      });
+      expect(html).toContain('Part 1 of <a href="/series/building/">');
+      expect(html).not.toContain('aria-label="Series"');
+    } finally {
+      vi.unstubAllEnvs();
+    }
+  },
+);

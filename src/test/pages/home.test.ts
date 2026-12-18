@@ -67,3 +67,25 @@ describe("the home page", () => {
     }
   });
 });
+
+it("labels an unfeatured-only table as Projects", async () => {
+  const content = fullContent();
+  for (const project of content.projects) project.data.featured = false;
+  useContent(content);
+  const html = await renderPage(home, "/");
+  expect(html).toMatch(/01<\/span>\s*Projects/);
+  expect(html).not.toContain("Featured projects");
+  expect(html).not.toContain("more projects");
+  expect(html).toContain('href="/projects/packgen/"');
+  expect(html).toMatch(/02<\/span>\s*Latest writing/);
+});
+
+it("shows only cards when all projects are featured", async () => {
+  const content = fullContent();
+  for (const project of content.projects) project.data.featured = true;
+  useContent(content);
+  const html = await renderPage(home, "/");
+  expect(html).toContain("Featured projects");
+  expect(html).toContain('href="/projects/packgen/"');
+  expect(html).not.toContain("<table");
+});
