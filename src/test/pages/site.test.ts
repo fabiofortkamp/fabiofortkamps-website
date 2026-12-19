@@ -4,29 +4,29 @@ import * as notFoundPage from "../../pages/404.astro";
 import { GET } from "../../pages/rss.xml";
 import { fullContent, useContent } from "../content-fixture";
 import { renderPage } from "../render-page";
+import { useText } from "../text-mock";
 
 vi.mock("astro:content", () => import("../astro-content-mock"));
 vi.mock("../../lib/text", () => import("../text-mock"));
 
-afterEach(() => useContent(fullContent()));
+afterEach(() => {
+  useContent(fullContent());
+  useText({ text: true, cv: true });
+});
 
 describe("the Colophon", () => {
-  it("says how the site is built and links its repo", async () => {
+  it("shows the text in src/text/colophon.md", async () => {
     const html = await renderPage(colophonPage, "/colophon/");
 
     expect(html).toContain("Colophon</h1>");
-    expect(html).toContain(
-      'href="https://github.com/fabiofortkamp/fabiofortkamps-website"',
-    );
-    for (const words of [
-      "Astro",
-      "Vitest",
-      "GitHub Actions",
-      "Netlify",
-      "Claude",
-    ]) {
-      expect(html).toContain(words);
-    }
+    expect(html).toContain("Fixture text");
+  });
+
+  it("shows no text until that file exists", async () => {
+    useText({ text: false, cv: false });
+    const html = await renderPage(colophonPage, "/colophon/");
+
+    expect(html).not.toContain("Fixture text");
   });
 });
 

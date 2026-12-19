@@ -5,7 +5,7 @@ import { existsSync } from "node:fs";
 import type { AstroComponentFactory } from "astro/runtime/server/index.js";
 
 /** The text files a page can show. */
-export type TextName = "pitch" | "about-story" | "experience";
+export type TextName = "pitch" | "about-story" | "experience" | "colophon";
 
 const files = import.meta.glob<{ Content: AstroComponentFactory }>(
   "../text/*.md",

@@ -1,5 +1,6 @@
 // What the site has to show, for the parts on every page: the top menu
-// hides entries whose pages would be empty, the footer the feed.
+// hides entries whose pages would be empty, the footer the feed and the
+// colophon.
 import type { MenuSections } from "../components/nav";
 import { loadContent } from "./content";
 import { publications, type ProjectWithOutputs } from "./publications";
@@ -21,3 +22,6 @@ export async function siteSections(): Promise<MenuSections> {
     about: aboutHasContent(projects),
   };
 }
+
+/** Whether the Colophon has text: once `src/text/colophon.md` exists. */
+export const colophonHasContent = () => siteText("colophon") !== undefined;

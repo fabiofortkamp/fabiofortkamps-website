@@ -31,11 +31,15 @@ it("has an email link without the address in the HTML", async () => {
   expect(html).not.toContain("fabio@");
 });
 
-it("links the colophon", async () => {
+it("links the colophon unless told it has no text", async () => {
   const container = await AstroContainer.create();
-  const html = await container.renderToString(Footer);
+  const withColophon = await container.renderToString(Footer);
+  const withoutColophon = await container.renderToString(Footer, {
+    props: { colophon: false },
+  });
 
-  expect(html).toMatch(/<a href="\/colophon\/"[^>]*>colophon<\/a>/);
+  expect(withColophon).toMatch(/<a href="\/colophon\/"[^>]*>colophon<\/a>/);
+  expect(withoutColophon).not.toContain('href="/colophon/"');
 });
 
 it("links the RSS feed unless told there are no Posts", async () => {

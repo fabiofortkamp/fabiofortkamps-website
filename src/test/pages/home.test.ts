@@ -62,7 +62,13 @@ describe("the home page", () => {
     expect(html).not.toContain("Featured projects");
     expect(html).not.toContain("Latest writing");
     expect(html).not.toContain("Fixture text");
-    for (const href of ["/projects/", "/writing/", "/about/", "/rss.xml"]) {
+    for (const href of [
+      "/projects/",
+      "/writing/",
+      "/about/",
+      "/rss.xml",
+      "/colophon/",
+    ]) {
       expect(html).not.toContain(`href="${href}"`);
     }
   });

@@ -5,9 +5,11 @@ import { shortUrl } from "./nav";
 interface Props {
   /** Whether to link the RSS feed: only when there are Posts. */
   rss?: boolean;
+  /** Whether to link the Colophon: only once it has text. */
+  colophon?: boolean;
 }
 
-const { rss = true } = Astro.props;
+const { rss = true, colophon = true } = Astro.props;
 
 const profiles = [
   { label: "github", url: "https://github.com/fabiofortkamp" },
@@ -41,5 +43,11 @@ const profiles = [
       )
     }
   </dl>
-  <p class="mt-5 font-mono text-sm"><a href="/colophon/">colophon</a></p>
+  {
+    colophon && (
+      <p class="mt-5 font-mono text-sm">
+        <a href="/colophon/">colophon</a>
+      </p>
+    )
+  }
 </footer>
