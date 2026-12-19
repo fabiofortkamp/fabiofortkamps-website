@@ -1,0 +1,52 @@
+---
+// A section heading drawn as an axis-tick rule, with a numbered mono label:
+// "01 Featured projects".
+interface Props {
+  /** The section's number on the page, from 1. */
+  index: number;
+  id: string;
+}
+
+const { index, id } = Astro.props;
+---
+
+<h2 class="axis" id={id}>
+  <span class="idx">{String(index).padStart(2, "0")}</span>
+  <slot />
+</h2>
+
+<style>
+  .axis {
+    position: relative;
+    display: flex;
+    gap: 0.75rem;
+    align-items: baseline;
+    margin: 3.5rem 0 1.25rem;
+    padding-bottom: 0.6rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+  .axis::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 6px;
+    border-bottom: 1px solid var(--rule);
+    background: repeating-linear-gradient(
+      to right,
+      var(--muted) 0 1px,
+      transparent 1px 2.5rem
+    );
+    background-size: 100% 6px;
+    opacity: 0.8;
+  }
+  .idx {
+    font-family: var(--font-mono);
+    font-weight: 500;
+    color: var(--accent);
+  }
+</style>

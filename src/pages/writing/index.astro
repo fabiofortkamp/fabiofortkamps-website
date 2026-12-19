@@ -1,0 +1,12 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import PostLog from "../../components/PostLog.astro";
+import { loadContent } from "../../lib/content";
+import { newestFirst } from "../../lib/posts";
+
+const { posts, series } = await loadContent();
+---
+
+<BaseLayout pageTitle="Writing">
+  <PostLog posts={newestFirst(posts)} series={series} />
+</BaseLayout>

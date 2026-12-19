@@ -1,6 +1,77 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-const pageTitle = "Fábio Pinto Fortkamp";
+import PostLog from "../components/PostLog.astro";
+import ProjectCard from "../components/ProjectCard.astro";
+import ProjectTable from "../components/ProjectTable.astro";
+import SectionHeading from "../components/SectionHeading.astro";
+import { loadContent } from "../lib/content";
+import { partitionProjects } from "../lib/projects";
+import { newestFirst } from "../lib/posts";
+import { numberSections } from "../lib/sections";
+import { siteText } from "../lib/text";
+
+const { projects, posts, series } = await loadContent();
+const { featured, others } = partitionProjects(projects);
+const hasFeatured = featured.length > 0;
+const projectsId = hasFeatured ? "featured-projects" : "projects";
+const latest = newestFirst(posts).slice(0, 5);
+const Pitch = siteText("pitch");
+const section = numberSections({
+  projects: projects.length > 0,
+  writing: latest.length > 0,
+});
 ---
 
-<BaseLayout pageTitle={pageTitle} />
+<BaseLayout pageTitle="Fábio Pinto Fortkamp">
+  {
+    Pitch && (
+      <div class="pitch prose measure">
+        <Pitch />
+      </div>
+    )
+  }
+
+  {
+    section.projects && (
+      <section aria-labelledby={projectsId}>
+        <SectionHeading index={section.projects} id={projectsId}>
+          {hasFeatured ? "Featured projects" : "Projects"}
+        </SectionHeading>
+        {hasFeatured && (
+          <div class="grid gap-4 sm:grid-cols-2">
+            {featured.map((project) => (
+              <ProjectCard project={project} />
+            ))}
+          </div>
+        )}
+        {others.length > 0 && (
+          <ProjectTable
+            projects={others}
+            caption={hasFeatured ? "more projects" : undefined}
+          />
+        )}
+      </section>
+    )
+  }
+
+  {
+    section.writing && (
+      <section aria-labelledby="latest-writing">
+        <SectionHeading index={section.writing} id="latest-writing">
+          Latest writing
+        </SectionHeading>
+        <PostLog posts={latest} series={series} />
+        <p class="mt-4 font-mono text-sm">
+          <a href="/writing/">all writing →</a>
+        </p>
+      </section>
+    )
+  }
+</BaseLayout>
+
+<style>
+  .pitch {
+    font-size: 1.2rem;
+    text-wrap: pretty;
+  }
+</style>

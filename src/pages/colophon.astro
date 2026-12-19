@@ -1,0 +1,30 @@
+---
+// How the site is built, in Fabio's words from src/text/colophon.md. The
+// footer links this page only once that file exists.
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { siteText } from "../lib/text";
+
+const Colophon = siteText("colophon");
+---
+
+<BaseLayout pageTitle="Colophon">
+  {
+    Colophon && (
+      <div class="prose measure colophon">
+        <Colophon />
+      </div>
+    )
+  }
+</BaseLayout>
+
+<style>
+  .colophon > :global(* + *) {
+    margin-top: 1em;
+  }
+  .colophon :global(h2) {
+    margin-top: 2rem;
+    font-size: 1.25rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+</style>

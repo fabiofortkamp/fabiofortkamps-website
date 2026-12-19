@@ -1,0 +1,198 @@
+---
+import { render } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import PostLog from "../../components/PostLog.astro";
+import ProjectTable from "../../components/ProjectTable.astro";
+import SectionHeading from "../../components/SectionHeading.astro";
+import StatusLight from "../../components/StatusLight.astro";
+import { loadContent, projectUrl, topicUrl } from "../../lib/content";
+import { aboutProject, isoDay, newestFirst, topicsOf } from "../../lib/posts";
+import { projectRelations } from "../../lib/projects";
+import { shortUrl } from "../../components/nav";
+import { numberSections } from "../../lib/sections";
+
+export async function getStaticPaths() {
+  const { projects, posts, series, topics } = await loadContent();
+  const relations = projectRelations(projects);
+
+  return projects.map((project) => ({
+    params: { slug: project.id },
+    props: {
+      project,
+      ...relations(project),
+      topics: topicsOf(topics, [project]),
+      posts: newestFirst(aboutProject(posts, project.id)),
+      series,
+    },
+  }));
+}
+
+const { project, parent, children, related, topics, posts, series } =
+  Astro.props;
+const {
+  title,
+  summary,
+  role,
+  status,
+  startDate,
+  endDate,
+  stack,
+  links,
+  outputs,
+} = project.data;
+const linkKeys = (["repo", "site", "docs"] as const).filter(
+  (key) => links[key],
+);
+const { Content } = await render(project);
+const section = numberSections({
+  outputs: outputs.length > 0,
+  children: children.length > 0,
+  related: related.length > 0,
+  topics: topics.length > 0,
+  writing: posts.length > 0,
+});
+---
+
+<BaseLayout pageTitle={title}>
+  <p class="lead measure">{summary}</p>
+
+  <dl class="spec project-spec">
+    <dt>status</dt>
+    <dd><StatusLight status={status} /></dd>
+    <dt>role</dt>
+    <dd>{role}</dd>
+    <dt>dates</dt>
+    <dd>{isoDay(startDate)} – {endDate ? isoDay(endDate) : "now"}</dd>
+    {
+      stack.length > 0 && (
+        <>
+          <dt>stack</dt>
+          <dd>{stack.join(" · ")}</dd>
+        </>
+      )
+    }
+    {
+      parent && (
+        <>
+          <dt>part of</dt>
+          <dd>
+            <a href={projectUrl(parent.id)}>{parent.data.title}</a>
+          </dd>
+        </>
+      )
+    }
+    {
+      linkKeys.map((key) => (
+        <>
+          <dt>{key}</dt>
+          <dd>
+            <a href={links[key]}>{shortUrl(links[key]!)}</a>
+          </dd>
+        </>
+      ))
+    }
+  </dl>
+
+  <div class="prose article-body mt-10">
+    <Content />
+  </div>
+
+  {
+    section.outputs && (
+      <section aria-labelledby="outputs">
+        <SectionHeading index={section.outputs} id="outputs">
+          Outputs
+        </SectionHeading>
+        <ul class="outputs">
+          {outputs.map((output) => (
+            <li>
+              <span class="mono-label text-muted">{output.type}</span>
+              <a href={output.url}>{output.title}</a>
+              <time
+                class="mono-label text-muted"
+                datetime={isoDay(output.date)}
+              >
+                {output.date.getUTCFullYear()}
+              </time>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )
+  }
+
+  {
+    section.children && (
+      <section aria-labelledby="child-projects">
+        <SectionHeading index={section.children} id="child-projects">
+          Child projects
+        </SectionHeading>
+        <ProjectTable projects={children} />
+      </section>
+    )
+  }
+
+  {
+    section.related && (
+      <section aria-labelledby="related-projects">
+        <SectionHeading index={section.related} id="related-projects">
+          Related projects
+        </SectionHeading>
+        <ProjectTable projects={related} />
+      </section>
+    )
+  }
+
+  {
+    section.topics && (
+      <section aria-labelledby="topics">
+        <SectionHeading index={section.topics} id="topics">
+          Topics
+        </SectionHeading>
+        <ul class="flex flex-wrap gap-x-6 gap-y-2">
+          {topics.map((topic) => (
+            <li>
+              <a href={topicUrl(topic.id)}>{topic.data.title}</a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )
+  }
+
+  {
+    section.writing && (
+      <section aria-labelledby="writing-about-this">
+        <SectionHeading index={section.writing} id="writing-about-this">
+          Writing about this
+        </SectionHeading>
+        <PostLog posts={posts} series={series} />
+      </section>
+    )
+  }
+</BaseLayout>
+
+<style>
+  .lead {
+    font-size: 1.2rem;
+    text-wrap: pretty;
+  }
+  .project-spec {
+    margin-top: 1.75rem;
+    padding: 0.9rem 0;
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+  }
+  .outputs li {
+    display: grid;
+    gap: 0.25rem 1.25rem;
+    align-items: baseline;
+    padding: 0.6rem 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  @media (min-width: 40rem) {
+    .outputs li {
+      grid-template-columns: 7rem 1fr auto;
+    }
+  }
+</style>

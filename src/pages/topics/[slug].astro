@@ -1,0 +1,54 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import PostLog from "../../components/PostLog.astro";
+import ProjectTable from "../../components/ProjectTable.astro";
+import SectionHeading from "../../components/SectionHeading.astro";
+import { loadContent } from "../../lib/content";
+import { newestFirst, postsOnTopic } from "../../lib/posts";
+import { projectsOnTopic } from "../../lib/projects";
+import { numberSections } from "../../lib/sections";
+
+export async function getStaticPaths() {
+  const { posts, projects, series, topics } = await loadContent();
+  return topics
+    .map((topic) => ({
+      params: { slug: topic.id },
+      props: {
+        topic,
+        series,
+        projects: projectsOnTopic(projects, topic.id),
+        posts: newestFirst(postsOnTopic(posts, topic.id)),
+      },
+    }))
+    .filter(({ props }) => props.projects.length + props.posts.length > 0);
+}
+
+const { topic, series, projects, posts } = Astro.props;
+const section = numberSections({
+  projects: projects.length > 0,
+  writing: posts.length > 0,
+});
+---
+
+<BaseLayout pageTitle={topic.data.title}>
+  {
+    section.projects && (
+      <section aria-labelledby="projects">
+        <SectionHeading index={section.projects} id="projects">
+          Projects
+        </SectionHeading>
+        <ProjectTable projects={projects} summaries />
+      </section>
+    )
+  }
+  {
+    section.writing && (
+      <section aria-labelledby="writing">
+        <SectionHeading index={section.writing} id="writing">
+          Writing
+        </SectionHeading>
+        <PostLog posts={posts} series={series} />
+      </section>
+    )
+  }
+</BaseLayout>

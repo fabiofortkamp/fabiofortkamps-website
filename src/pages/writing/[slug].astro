@@ -1,44 +1,124 @@
 ---
 import { render } from "astro:content";
+import { referencedProjects } from "../../lib/projects";
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import { loadContent, topicUrl } from "../../lib/content";
-import { isoDay, topicsOf } from "../../lib/posts";
+import {
+  loadContent,
+  postUrl,
+  projectUrl,
+  seriesUrl,
+  topicUrl,
+} from "../../lib/content";
+import { isoDay, seriesNeighbours, topicsOf } from "../../lib/posts";
 
 export async function getStaticPaths() {
-  const { posts, topics } = await loadContent();
+  const { posts, projects, series, topics } = await loadContent();
   return posts.map((post) => ({
     params: { slug: post.id },
     props: {
       post,
       topics: topicsOf(topics, [post]),
+      projects: referencedProjects(projects, post.data.projects),
+      series: series.find((s) => s.id === post.data.series?.id),
+      ...seriesNeighbours(posts, post.id),
     },
   }));
 }
 
-const { post, topics } = Astro.props;
+const { post, topics, projects, series, previous, next } = Astro.props;
 const { Content } = await render(post);
 ---
 
 <BaseLayout pageTitle={post.data.title}>
-  <p class="mono-label text-muted">
-    <time datetime={isoDay(post.data.date)}>{isoDay(post.data.date)}</time>
-    {post.data.draft && " · draft"}
-  </p>
-  <p class="italic text-muted my-1">{post.data.description}</p>
   {
-    topics.length > 0 && (
-      <ul class="flex flex-wrap gap-2 my-4">
-        {topics.map((topic) => (
-          <li>
-            <a href={topicUrl(topic.id)} class="mono-label">
-              {topic.data.title}
-            </a>
-          </li>
-        ))}
-      </ul>
+    series && (
+      <p class="mono-label text-muted">
+        Part {post.data.position} of{" "}
+        <a href={seriesUrl(series.id)}>{series.data.title}</a>
+      </p>
     )
   }
-  <div class="prose measure">
+  <p class="dek measure">{post.data.description}</p>
+  <dl class="spec post-meta">
+    <dt>date</dt>
+    <dd>
+      <time datetime={isoDay(post.data.date)}>{isoDay(post.data.date)}</time>
+      {post.data.draft && " · draft"}
+    </dd>
+    {
+      projects.length > 0 && (
+        <>
+          <dt>projects</dt>
+          <dd>
+            {projects.map((project, i) => (
+              <>
+                {i > 0 && ", "}
+                <a href={projectUrl(project.id)}>{project.data.title}</a>
+              </>
+            ))}
+          </dd>
+        </>
+      )
+    }
+    {
+      topics.length > 0 && (
+        <>
+          <dt>topics</dt>
+          <dd>
+            {topics.map((topic, i) => (
+              <>
+                {i > 0 && ", "}
+                <a href={topicUrl(topic.id)}>{topic.data.title}</a>
+              </>
+            ))}
+          </dd>
+        </>
+      )
+    }
+  </dl>
+  <div class="prose article-body">
     <Content />
   </div>
+  {
+    (previous || next) && (
+      <nav class="series-nav" aria-label="Series">
+        {previous ? (
+          <a href={postUrl(previous.id)} rel="prev">
+            ← {previous.data.title}
+          </a>
+        ) : (
+          <span />
+        )}
+        {next && (
+          <a href={postUrl(next.id)} rel="next">
+            {next.data.title} →
+          </a>
+        )}
+      </nav>
+    )
+  }
 </BaseLayout>
+
+<style>
+  .dek {
+    font-size: 1.3rem;
+    line-height: 1.45;
+    color: var(--muted);
+  }
+  .post-meta {
+    margin: 2rem 0 2.5rem;
+    padding: 0.8rem 0;
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+  }
+  .series-nav {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 4.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--rule);
+    font-family: var(--font-mono);
+    font-size: 0.9rem;
+  }
+</style>
