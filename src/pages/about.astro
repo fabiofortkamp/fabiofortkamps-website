@@ -1,8 +1,8 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import OutputList from "../components/OutputList.astro";
 import SectionHeading from "../components/SectionHeading.astro";
 import { loadContent } from "../lib/content";
-import { isoDay } from "../lib/posts";
 import { publications } from "../lib/publications";
 import { numberSections } from "../lib/sections";
 import { cvUrl, siteText } from "../lib/text";
@@ -57,36 +57,8 @@ const section = numberSections({
         <SectionHeading index={section.publications} id="publications">
           Publications
         </SectionHeading>
-        <ul class="publications">
-          {publicationList.map((publication) => (
-            <li>
-              <span class="mono-label text-muted">{publication.type}</span>
-              <a href={publication.url}>{publication.title}</a>
-              <time
-                class="mono-label text-muted"
-                datetime={isoDay(publication.date)}
-              >
-                {publication.date.getUTCFullYear()}
-              </time>
-            </li>
-          ))}
-        </ul>
+        <OutputList outputs={publicationList} />
       </section>
     )
   }
 </BaseLayout>
-
-<style>
-  .publications li {
-    display: grid;
-    gap: 0.25rem 1.25rem;
-    align-items: baseline;
-    padding: 0.6rem 0;
-    border-bottom: 1px solid var(--rule);
-  }
-  @media (min-width: 40rem) {
-    .publications li {
-      grid-template-columns: 7rem 1fr auto;
-    }
-  }
-</style>

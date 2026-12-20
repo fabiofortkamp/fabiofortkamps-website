@@ -25,6 +25,15 @@ export const byStatus = <P extends Project>(
     }))
     .filter((group) => group.projects.length > 0);
 
+const statusHeadings: Record<Status, string> = {
+  active: "Active",
+  finished: "Finished",
+  archived: "Archived",
+};
+
+/** The heading of a Status group on the Projects page. */
+export const statusHeading = (status: Status): string => statusHeadings[status];
+
 /** The years a Project ran, such as `2022–2025`, `2024` or `2026–now`. */
 export const yearSpan = ({ data }: Project): string => {
   const start = data.startDate.getUTCFullYear();
@@ -79,3 +88,15 @@ export function projectRelations<
     related: relatedProjects(links, project.id).map(byId),
   });
 }
+
+/** The kinds of link a Project can have, in the order its page lists them. */
+const linkKinds = ["repo", "site", "docs"] as const;
+
+/** A Project's links, in the order its page lists them. */
+export const projectLinks = (
+  links: Partial<Record<(typeof linkKinds)[number], string>>,
+) =>
+  linkKinds.flatMap((kind) => {
+    const url = links[kind];
+    return url === undefined ? [] : [{ kind, url }];
+  });

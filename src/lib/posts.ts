@@ -40,7 +40,7 @@ export const postsOnTopic = <P extends Post>(posts: P[], topic: string): P[] =>
 export const isoDay = (date: Date): string => date.toISOString().slice(0, 10);
 
 /** The Posts about the Project `project`. */
-export const aboutProject = <
+export const postsAboutProject = <
   P extends { data: { projects: { id: string }[] } },
 >(
   posts: P[],
@@ -71,3 +71,9 @@ export const seriesNeighbours = <P extends Part>(
   const at = parts.findIndex((post) => post.id === id);
   return { previous: parts[at - 1], next: parts[at + 1] };
 };
+
+/** The Series a Post is part of, if any. */
+export const seriesOf = <S extends { id: string }>(
+  series: S[],
+  post: Part,
+): S | undefined => series.find((s) => s.id === post.data.series?.id);

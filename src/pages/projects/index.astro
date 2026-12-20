@@ -3,15 +3,10 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import ProjectTable from "../../components/ProjectTable.astro";
 import SectionHeading from "../../components/SectionHeading.astro";
 import { loadContent } from "../../lib/content";
-import { byStatus } from "../../lib/projects";
+import { byStatus, statusHeading } from "../../lib/projects";
 
 const { projects } = await loadContent();
 const groups = byStatus(projects);
-const headings = {
-  active: "Active",
-  finished: "Finished",
-  archived: "Archived",
-};
 ---
 
 <BaseLayout pageTitle="Projects">
@@ -19,7 +14,7 @@ const headings = {
     groups.map(({ status, projects }, i) => (
       <section aria-labelledby={status}>
         <SectionHeading index={i + 1} id={status}>
-          {headings[status]}
+          {statusHeading(status)}
         </SectionHeading>
         <ProjectTable projects={projects} summaries />
       </section>

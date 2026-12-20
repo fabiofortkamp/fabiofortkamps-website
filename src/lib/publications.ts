@@ -5,7 +5,7 @@
 export type OutputType = "thesis" | "paper" | "talk" | "poster";
 
 /** The parts of an Output the Publication list reads. */
-interface Output {
+export interface Output {
   type: OutputType;
   title: string;
   date: Date;
