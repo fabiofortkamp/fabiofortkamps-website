@@ -1,4 +1,5 @@
-// The launch Projects from issue #6, read from their Markdown frontmatter.
+// The launch Projects from issue #6, plus My Master's and My UFSC Postdoc,
+// read from their Markdown frontmatter.
 // The schema and the content rules are checked by the build, through
 // `loadContent()`: under Vitest, Astro only reads the content data store that
 // `astro dev` writes, so the collections can't be loaded here.
@@ -32,10 +33,25 @@ const launchProjects = [
     role: "Contributor: build system and CI",
   },
   { id: "dotfiles", role: "Author" },
+  { id: "masters", role: "Master's researcher" },
+  { id: "ufsc-postdoc", role: "Postdoc researcher" },
+];
+
+/** Each paper with a DOI, as an Output of the Project it came from. */
+const papers = [
+  { project: "masters", doi: "10.1016/j.ijrefrig.2015.01.015" },
+  { project: "phd", doi: "10.18462/iir.thermag.2016.0125" },
+  { project: "phd", doi: "10.1016/j.jmmm.2017.07.072" },
+  { project: "phd", doi: "10.1016/j.ijrefrig.2018.04.019" },
+  { project: "phd", doi: "10.18462/iir.thermag.2018.0028" },
+  { project: "phd", doi: "10.1016/j.applthermaleng.2019.114467" },
+  { project: "ufsc-postdoc", doi: "10.1007/s40430-020-02453-9" },
+  { project: "ufsc-postdoc", doi: "10.1016/j.jmmm.2023.170429" },
+  { project: "dtu-postdoc", doi: "10.1016/j.jmmm.2026.174670" },
 ];
 
 describe("the launch Projects", () => {
-  it("are exactly the eight from the launch plan", () => {
+  it("are the eight from the launch plan, plus My Master's and My UFSC Postdoc", () => {
     expect([...projects.keys()].sort()).toEqual(
       launchProjects.map((project) => project.id).sort(),
     );
@@ -51,13 +67,23 @@ describe("the launch Projects", () => {
     },
   );
 
-  it("list the paper as an Output of My DTU Postdoc", () => {
-    expect(projects.get("dtu-postdoc")?.outputs).toContainEqual(
-      expect.objectContaining({
-        type: "paper",
-        url: "https://doi.org/10.1016/j.jmmm.2026.174670",
-      }),
+  it.each(papers)(
+    "list the paper $doi as an Output of $project",
+    ({ project, doi }) => {
+      expect(projects.get(project)?.outputs).toContainEqual(
+        expect.objectContaining({
+          type: "paper",
+          url: `https://doi.org/${doi}`,
+        }),
+      );
+    },
+  );
+
+  it("list each paper with a DOI once", () => {
+    const urls = [...projects.values()].flatMap((project) =>
+      (project.outputs ?? []).map((output: { url: string }) => output.url),
     );
+    expect(new Set(urls).size).toBe(urls.length);
   });
 
   it("list the thesis as an Output of My PhD", () => {

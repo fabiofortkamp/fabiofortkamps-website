@@ -1,0 +1,22 @@
+---
+title: My Master's
+summary: Master's research at UFSC on the foam that forms when a refrigerant-oil mixture is suddenly depressurized, as in a refrigeration compressor's oil sump.
+role: Master's researcher
+status: finished
+startDate: "2012"
+endDate: "2014"
+outputs:
+  - type: paper
+    title: Refrigerant desorption and foaming in mixtures of HFC-134a and HFO-1234yf and a polyol ester lubricating oil
+    date: "2015"
+    url: https://doi.org/10.1016/j.ijrefrig.2015.01.015
+---
+
+A Master's in Mechanical Engineering at the Federal University of Santa
+Catarina (UFSC), Brazil, in the POLO laboratories.
+
+When a refrigeration compressor starts, the pressure in its crankcase drops
+fast, and refrigerant dissolved in the oil comes out of solution as foam. An
+experimental apparatus measured the depressurization rate, the foam height and
+the refrigerant gas flux, filmed at high speed, for mixtures of a polyol ester
+oil with HFC-134a and HFO-1234yf.
