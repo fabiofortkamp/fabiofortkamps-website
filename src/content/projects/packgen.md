@@ -12,6 +12,12 @@ parent: dtu-postdoc
 topics: [scientific-computing]
 ---
 
-packgen reads a parameter file, runs the packing in Blender, and saves the
-result as a `.blend` file, an STL mesh of the particles and a JSON copy of
-the parameters with the random seed used, so a packing can be reproduced.
+`packgen` is a [Python](https://www.python.org) tool that reads a parameter
+file, runs a packing simulation in [Blender](https://www.blender.org), and
+saves the result as a `.blend` file, an STL mesh of the particles and a JSON
+copy of the parameters with the random seed used, so a packing can be
+reproduced.
+
+It was the first software-engineering task I took on in my DTU postdoc: I
+turned the scripts my collaborators had into a complete, working program,
+tested with [pytest](https://docs.pytest.org).

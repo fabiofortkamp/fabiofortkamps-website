@@ -32,8 +32,8 @@ through pull requests.
 ## Authorship
 
 The Posts, the pitch on the home page and the story on the About page are
-Fabio's own words. Factual pages, such as the Project pages and this colophon,
-are drafted by an AI agent from checkable sources, and Fabio approves them
+Fábio's own words. Factual pages, such as the Project pages and this colophon,
+are drafted by an AI agent from checkable sources, and Fábio approves them
 before they ship.
 
 ## Source

@@ -22,11 +22,17 @@ outputs:
     date: "2015-03"
 ---
 
-A Master's in Mechanical Engineering at the Federal University of Santa
+I did my Master's in Mechanical Engineering at the Federal University of Santa
 Catarina (UFSC), Brazil, in the POLO laboratories.
 
 When a refrigeration compressor starts, the pressure in its crankcase drops
-fast, and refrigerant dissolved in the oil comes out of solution as foam. An
-experimental apparatus measured the depressurization rate, the foam height and
-the refrigerant gas flux, filmed at high speed, for mixtures of a polyol ester
-oil with HFC-134a and HFO-1234yf.
+fast, and refrigerant dissolved in the oil can come out of solution as foam. To
+investigate this, I built an experimental apparatus that measured the
+depressurization rate, the foam height and the refrigerant gas flux, filmed at
+high speed, for mixtures of a polyol ester oil with HFC-134a and HFO-1234yf.
+
+The numerical part of this project was one of my first experiences with real
+programming, outside of university courses. I used
+[MATLAB](https://www.mathworks.com/products/matlab.html) for auxiliary
+simulations and for fitting the experimental results to a mathematical model,
+and [Python](https://www.python.org) to generate the figures.

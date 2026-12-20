@@ -92,14 +92,14 @@ const talks = [
   },
 ];
 
-/** The dates Fabio gave for the Projects whose sources had only years. */
+/** The dates Fábio gave for the Projects whose sources had only years. */
 const dates = [
   { id: "masters", startDate: "2012-02", endDate: "2014-06" },
   { id: "ufsc-postdoc", startDate: "2019-02", endDate: "2020-01" },
   { id: "dtu-postdoc", startDate: "2024-11-01" },
 ];
 
-/** The Topics Fabio picked, and the Projects on each. */
+/** The Topics Fábio picked, and the Projects on each. */
 const topics = {
   "ai-assisted-engineering": ["nereid", "website"],
   "scientific-computing": [
@@ -215,7 +215,7 @@ describe("the launch Projects", () => {
   });
 
   it.each(dates)(
-    "give $id the dates Fabio gave",
+    "give $id the dates Fábio gave",
     ({ id, startDate, endDate }) => {
       expect(projects.get(id)?.startDate).toBe(startDate);
       if (endDate) expect(projects.get(id)?.endDate).toBe(endDate);
@@ -238,7 +238,7 @@ describe("the launch Projects", () => {
     );
   });
 
-  it("are on the Topics Fabio picked", () => {
+  it("are on the Topics Fábio picked", () => {
     const topicIds = parse(
       readFileSync(new URL("./topics.yaml", import.meta.url), "utf-8"),
     ).map((topic: { id: string }) => topic.id);

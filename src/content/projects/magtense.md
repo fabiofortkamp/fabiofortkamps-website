@@ -13,9 +13,14 @@ parent: dtu-postdoc
 topics: [scientific-computing, tooling]
 ---
 
-MagTense has a Fortran and CUDA core with Python and MATLAB interfaces. Its
-Python interface used to take a multi-step manual install. A single
-`make python-interface` target now builds the Conda environment and
-everything else from scratch on Linux, with a GitHub Actions workflow to
-match. A one-shot Windows installer and Windows CI were handed over as an
-open pull request.
+MagTense is a micromagnetism and magnetostatics framework, with a Fortran and
+[CUDA](https://developer.nvidia.com/cuda-toolkit) core and
+[Python](https://www.python.org) and
+[MATLAB](https://www.mathworks.com/products/matlab.html) interfaces.
+
+My main contribution was its developer tooling. Its Python interface used to
+take a multi-step manual install. A single `make python-interface` target now
+builds the [Conda](https://docs.conda.io) environment and everything else from
+scratch on Linux, with a [GitHub Actions](https://github.com/features/actions)
+workflow to match. A one-shot Windows installer and Windows CI were handed over
+as an open pull request.

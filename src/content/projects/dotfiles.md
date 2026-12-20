@@ -10,6 +10,15 @@ links:
 topics: [tooling]
 ---
 
-The configuration sets Fish as the shell, with fzf, atuin, zoxide and a
-Starship prompt, and Neovim, based on LazyVim, as the editor, set up for
-Python, MATLAB and Markdown. dotbot links everything into place.
+My dotfiles are structured around [dotbot](https://github.com/anishathalye/dotbot),
+which I got to know from MIT's [_Missing Semester_](https://missing.csail.mit.edu/)
+course.
+
+The configuration sets [Fish](https://fishshell.com) as the shell, with
+[Homebrew](https://brew.sh), [fzf](https://github.com/junegunn/fzf),
+[atuin](https://atuin.sh), [zoxide](https://github.com/ajeetdsouza/zoxide) and a
+[Starship](https://starship.rs) prompt. My editor of choice is
+[Neovim](https://neovim.io), with a configuration based on
+[LazyVim](https://www.lazyvim.org) and customized mainly for working with
+[Python](https://www.python.org), [MATLAB](https://www.mathworks.com/products/matlab.html)
+and Markdown.

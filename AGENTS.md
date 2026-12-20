@@ -81,7 +81,7 @@ The URLs come from `postUrl`, `projectUrl`, `seriesUrl` and `topicUrl` in `src/l
 
 A page leaves out any section that would be empty, and its numbered section headings (`SectionHeading.astro`, numbers from `numberSections` in `src/lib/sections.ts`) count only the ones shown. The top menu leaves out Projects, Writing or About while their pages would be empty (`siteSections` in `src/lib/site.ts`), and the footer leaves out the RSS feed while there are no Posts.
 
-Fabio's own words that aren't Posts live in `src/text/`: `pitch.md` (home), `about-story.md` and `experience.md` (About), and `colophon.md` (Colophon). The CV is `public/cv.pdf`. `src/lib/text.ts` finds them, and each section is hidden until its file exists, so nothing ships with placeholder words.
+Fábio's own words that aren't Posts live in `src/text/`: `pitch.md` (home), `about-story.md` and `experience.md` (About), and `colophon.md` (Colophon). The CV is `public/cv.pdf`. `src/lib/text.ts` finds them, and each section is hidden until its file exists, so nothing ships with placeholder words.
 
 An Output's `url` is a full URL, or a path from the site root to a file in `public/`, like the thesis PDFs in `public/theses/`; `src/content/launch-content.test.ts` checks each such file exists. An Output without a `url` is listed as plain text.
 

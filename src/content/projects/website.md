@@ -11,6 +11,34 @@ featured: true
 topics: [ai-assisted-engineering, tooling]
 ---
 
-The site's content is Markdown in Astro content collections, checked by the
-build. Typechecks, unit tests and render tests run in GitHub Actions on every
-push and in the Netlify build, so a failing check stops a deploy.
+This website started as an excuse to learn web development in more depth, and
+[Astro](https://astro.build) in particular.
+
+All content is written in Markdown. With the help of AI, I developed a data
+model for the Projects, their Outputs and the Posts, so that everything is
+linked and displayed consistently. The build checks every link between them,
+so a broken reference never reaches the site.
+
+## Tooling
+
+The site is written in [TypeScript](https://www.typescriptlang.org) and
+styled with [Tailwind CSS](https://tailwindcss.com). Logic lives in small
+modules with unit tests in [Vitest](https://vitest.dev), and every page has a
+render test, using Astro's Container API with fixture content. `astro check`
+checks the types, [Prettier](https://prettier.io) formats the code, and a test
+checks that every text colour meets WCAG AA contrast in both the light and the
+dark theme.
+
+Most of the code is written with [Claude Code](https://claude.com/claude-code),
+an AI coding agent. I plan the work as GitHub issues, and the agent works on a
+short-lived branch per issue, test-first, with one tested commit per request.
+I review each pull request before it's merged.
+
+## Deployment
+
+The site is static, hosted on [Netlify](https://www.netlify.com). On every
+push and pull request, [GitHub Actions](https://github.com/features/actions)
+runs the type check, the tests and the build. Netlify runs the same three
+steps before each deploy, so a failing test leaves the previous version live.
+Every pull request also gets its own preview deploy, which is where I review
+new content, such as these Project pages, before it ships.

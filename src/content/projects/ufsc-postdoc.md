@@ -12,12 +12,13 @@ outputs:
     date: "2021-06"
 ---
 
-Postdoctoral research in the POLO laboratories at the Federal University of
-Santa Catarina (UFSC), Brazil, continuing the PhD work on magnetic cooling.
+I did my postdoctoral research in the POLO laboratories at the Federal
+University of Santa Catarina (UFSC), Brazil, continuing my PhD work on
+magnetic cooling.
 
 Designing a magnetic cooling device in the kilowatt range means simulating
 its magnetic circuit many times, and a finite-element run is too slow to sit
-inside every step of an optimization. The work automated thousands of those
+inside every step of an optimization. I automated thousands of those
 simulations and trained regression models on their results, so the magnetic
 circuit could be treated as a fast function in the design of the rest of the
-device. It was presented at Thermag IX in 2021.
+device. I presented the work at Thermag IX in 2021.

@@ -22,11 +22,17 @@ outputs:
     url: https://doi.org/10.1016/j.jmmm.2026.174670
 ---
 
-The research compared packings of mixed types of hexagonal magnetic
-nanoparticles with their single-particle counterparts. Packings were
-generated with Blender rigid-body simulations (packgen), split into
-individual particles (stlextractor), and then simulated magnetically, in
-thousands of stochastic runs.
+My research compared packings of hexagonal magnetic nanoparticles. Different
+particle geometries have different properties and different trade-offs, and I
+investigated whether mixing them can reach a better combination than any
+single geometry.
+
+Even in a research project, I kept to a proper stack and workflow. I generated
+the packings with [Blender](https://www.blender.org) rigid-body simulations
+(packgen), split them into individual particles (stlextractor), and then
+simulated them magnetically, in thousands of stochastic runs, in
+[Python](https://www.python.org) and
+[MATLAB](https://www.mathworks.com/products/matlab.html).
 
 The analysis code and the full simulation data behind the paper are public in
 DTU Data, listed below as a dataset.

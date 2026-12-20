@@ -48,10 +48,21 @@ outputs:
     url: https://doi.org/10.1016/j.jmmm.2023.170429
 ---
 
-A PhD in Mechanical Engineering at the Federal University of Santa Catarina
-(UFSC), Brazil, in the POLO laboratories, with a guest stay at DTU Energy's
-Risø campus from May to October 2017.
+I did my PhD in Mechanical Engineering at the Federal University of Santa
+Catarina (UFSC), Brazil, in the POLO laboratories, with a guest stay at DTU
+Energy's Risø campus from May to October 2017.
 
-The thesis couples models of an active magnetic regenerator and of a
+My thesis coupled models of an active magnetic regenerator and of a
 permanent-magnet circuit, to design the two together rather than one at a
 time.
+
+The major software work of this period was automating
+[COMSOL](https://www.comsol.com) to simulate the magnetic circuit. I developed
+a model of the circuit that could be described by a handful of parameters, and
+an algorithm to generate its geometry. COMSOL's Java API let me implement that
+logic by reading parameter files and writing tables of results, so I never
+had to touch the graphical interface.
+
+The high-level interface was a [Python](https://www.python.org) package that
+wrote and read all the files and ran the Java class in the middle. For the
+programming skills of 2016-Fábio, it was pretty sweet.

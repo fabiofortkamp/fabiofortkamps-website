@@ -4,12 +4,12 @@ The site uses the "Data sheet" look: IBM Plex Sans and Mono, cool greys with
 a teal accent, spec-sheet key/value labels, status lights, axis-tick section
 rules and a dated Post log, laid out in a 64rem frame with running text kept
 at a 44rem measure. Plex is an engineering typeface, and these devices come
-from the same engineering world as Fabio's research and software work, so
+from the same engineering world as Fábio's research and software work, so
 the look says what the site is about before any text is read.
 
 It was chosen from throwaway prototypes of the home page (issue #4). On
 2026-11-27, out of three directions, the first pick was A's structure with
-B's palette and type. On 2026-12-09, during the PR #13 review, Fabio found
+B's palette and type. On 2026-12-09, during the PR #13 review, Fábio found
 the 46rem column left too much empty space on a desktop screen. Wider
 variants followed; he liked the wide frame but none of the display faces
 tried, and then chose H, B's own structure in the wide frame: "I like

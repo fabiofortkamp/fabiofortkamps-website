@@ -12,7 +12,10 @@ parent: dtu-postdoc
 topics: [scientific-computing]
 ---
 
-stlextractor identifies each prism's radius, axis, volume and other
-parameters, so other programs can give particles different properties. It can
-save each prism to its own STL file or write the whole packing to JSON from
-the command line. It has a test suite and follows semantic versioning.
+`stlextractor` is a [MATLAB](https://www.mathworks.com/products/matlab.html)
+package that reads an STL file of a packing of hexagonal particles, such as
+the ones packgen generates, and identifies each particle's radius, axis,
+volume and other parameters.
+
+While developing it in my DTU postdoc, I was amazed by how well MATLAB's
+object-oriented system works.
