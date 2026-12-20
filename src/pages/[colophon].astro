@@ -1,8 +1,12 @@
 ---
-// How the site is built, in Fabio's words from src/text/colophon.md. The
-// footer links this page only once that file exists.
+// How the site is built, in Fabio's words from src/text/colophon.md, at
+// /colophon/. A dynamic route so that, until that file exists, no page is
+// built and the footer doesn't link it.
 import BaseLayout from "../layouts/BaseLayout.astro";
+import { colophonPaths } from "../lib/site";
 import { siteText } from "../lib/text";
+
+export const getStaticPaths = colophonPaths;
 
 const Colophon = siteText("colophon");
 ---

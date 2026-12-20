@@ -3,11 +3,14 @@
 import { experimental_AstroContainer as AstroContainer } from "astro/container";
 import type { AstroComponentFactory } from "astro/runtime/server/index.js";
 
+type Paths = {
+  params: Record<string, string>;
+  props: Record<string, unknown>;
+}[];
+
 interface Route {
   default: AstroComponentFactory;
-  getStaticPaths?: () => Promise<
-    { params: Record<string, string>; props: Record<string, unknown> }[]
-  >;
+  getStaticPaths?: () => Paths | Promise<Paths>;
 }
 
 /** The paths a dynamic route builds, as their params. */

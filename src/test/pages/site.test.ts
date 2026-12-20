@@ -1,9 +1,9 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import * as colophonPage from "../../pages/colophon.astro";
+import * as colophonPage from "../../pages/[colophon].astro";
 import * as notFoundPage from "../../pages/404.astro";
 import { GET } from "../../pages/rss.xml";
 import { fullContent, useContent } from "../content-fixture";
-import { renderPage } from "../render-page";
+import { builtParams, renderPage } from "../render-page";
 import { useText } from "../text-mock";
 
 vi.mock("astro:content", () => import("../astro-content-mock"));
@@ -16,17 +16,18 @@ afterEach(() => {
 
 describe("the Colophon", () => {
   it("shows the text in src/text/colophon.md", async () => {
-    const html = await renderPage(colophonPage, "/colophon/");
+    const html = await renderPage(colophonPage, "/colophon/", {
+      colophon: "colophon",
+    });
 
     expect(html).toContain("Colophon</h1>");
     expect(html).toContain("Fixture text");
   });
 
-  it("shows no text until that file exists", async () => {
+  it("isn't built until that file exists", async () => {
     useText({ text: false, cv: false });
-    const html = await renderPage(colophonPage, "/colophon/");
 
-    expect(html).not.toContain("Fixture text");
+    expect(await builtParams(colophonPage)).toEqual([]);
   });
 });
 

@@ -73,13 +73,13 @@ Pages read content only through `loadContent()` in `src/lib/content.ts`. It load
 | `/series/<id>/`   | `pages/series/[slug].astro`   | a Series' parts, in order                                                                   |
 | `/topics/<id>/`   | `pages/topics/[slug].astro`   | the Projects and Posts on a Topic (built only for Topics something is on)                   |
 | `/about/`         | `pages/about.astro`           | the story, the experience list, publications from paper and thesis Outputs, the CV link     |
-| `/colophon/`      | `pages/colophon.astro`        | how the site is built, from `src/text/colophon.md`; linked from the footer once it exists   |
+| `/colophon/`      | `pages/[colophon].astro`      | how the site is built, from `src/text/colophon.md` (built and linked only once it exists)   |
 
 The URLs come from `postUrl`, `projectUrl`, `seriesUrl` and `topicUrl` in `src/lib/content.ts`. The relations and groupings pages show live in `src/lib/projects.ts`, `src/lib/posts.ts` and `src/lib/publications.ts`.
 
 A page leaves out any section that would be empty, and its numbered section headings (`SectionHeading.astro`, numbers from `numberSections` in `src/lib/sections.ts`) count only the ones shown. The top menu leaves out Projects, Writing or About while their pages would be empty (`siteSections` in `src/lib/site.ts`), and the footer leaves out the RSS feed while there are no Posts.
 
-Fabio's own words that aren't Posts live in `src/text/`: `pitch.md` (home), `about-story.md` and `experience.md` (About), and `colophon.md` (Colophon). `docs/drafts/colophon.md` holds an agent's notes for the Colophon, not its text. The CV is `public/cv.pdf`. `src/lib/text.ts` finds them, and each section is hidden until its file exists, so nothing ships with placeholder words.
+Fabio's own words that aren't Posts live in `src/text/`: `pitch.md` (home), `about-story.md` and `experience.md` (About), and `colophon.md` (Colophon). The CV is `public/cv.pdf`. `src/lib/text.ts` finds them, and each section is hidden until its file exists, so nothing ships with placeholder words.
 
 ### Client-side scripts (no UI framework)
 

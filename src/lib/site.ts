@@ -25,3 +25,7 @@ export async function siteSections(): Promise<MenuSections> {
 
 /** Whether the Colophon has text: once `src/text/colophon.md` exists. */
 export const colophonHasContent = () => siteText("colophon") !== undefined;
+
+/** The Colophon's one path, built only once it has text. */
+export const colophonPaths = () =>
+  colophonHasContent() ? [{ params: { colophon: "colophon" }, props: {} }] : [];

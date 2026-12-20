@@ -1,7 +1,12 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { emptyContent, fullContent, useContent } from "../test/content-fixture";
 import { useText } from "../test/text-mock";
-import { aboutHasContent, colophonHasContent, siteSections } from "./site";
+import {
+  aboutHasContent,
+  colophonHasContent,
+  colophonPaths,
+  siteSections,
+} from "./site";
 
 vi.mock("astro:content", () => import("../test/astro-content-mock"));
 vi.mock("./text", () => import("../test/text-mock"));
@@ -78,5 +83,19 @@ describe("colophonHasContent", () => {
     useText({ text: false, cv: false });
 
     expect(colophonHasContent()).toBe(false);
+  });
+});
+
+describe("colophonPaths", () => {
+  it("builds /colophon/ once src/text/colophon.md exists", () => {
+    expect(colophonPaths()).toEqual([
+      { params: { colophon: "colophon" }, props: {} },
+    ]);
+  });
+
+  it("builds nothing until then", () => {
+    useText({ text: false, cv: false });
+
+    expect(colophonPaths()).toEqual([]);
   });
 });
