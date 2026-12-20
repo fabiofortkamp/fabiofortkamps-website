@@ -118,6 +118,12 @@ describe("the launch Projects", () => {
     });
   });
 
+  it("ship the CV, which the About page links", () => {
+    expect(existsSync(new URL("../../public/cv.pdf", import.meta.url))).toBe(
+      true,
+    );
+  });
+
   it("list the thesis as an Output of My PhD", () => {
     expect(projects.get("phd")?.outputs).toContainEqual(
       expect.objectContaining({
