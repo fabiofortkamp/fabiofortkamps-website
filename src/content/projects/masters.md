@@ -7,6 +7,13 @@ startDate: "2012"
 endDate: "2014"
 outputs:
   - type: paper
+    title: An experimental study of refrigerant desorption from a refrigerant-oil mixture subjected to rapid depressurization
+    date: "2012-07"
+  - type: thesis
+    title: Análise experimental e teórica da formação de espuma em misturas óleo-refrigerante
+    date: "2014"
+    url: /theses/masters-dissertation.pdf
+  - type: paper
     title: Refrigerant desorption and foaming in mixtures of HFC-134a and HFO-1234yf and a polyol ester lubricating oil
     date: "2015"
     url: https://doi.org/10.1016/j.ijrefrig.2015.01.015

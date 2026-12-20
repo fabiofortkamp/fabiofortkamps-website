@@ -3,7 +3,7 @@
 // The schema and the content rules are checked by the build, through
 // `loadContent()`: under Vitest, Astro only reads the content data store that
 // `astro dev` writes, so the collections can't be loaded here.
-import { readdirSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { parse } from "yaml";
 
@@ -81,9 +81,41 @@ describe("the launch Projects", () => {
 
   it("list each paper with a DOI once", () => {
     const urls = [...projects.values()].flatMap((project) =>
-      (project.outputs ?? []).map((output: { url: string }) => output.url),
+      (project.outputs ?? [])
+        .map((output: { url?: string }) => output.url)
+        .filter(Boolean),
     );
     expect(new Set(urls).size).toBe(urls.length);
+  });
+
+  it("serve the Master's dissertation from the site", () => {
+    expect(projects.get("masters")?.outputs).toContainEqual(
+      expect.objectContaining({
+        type: "thesis",
+        url: "/theses/masters-dissertation.pdf",
+      }),
+    );
+  });
+
+  it("serve every Output given as a site path from public/", () => {
+    const paths = [...projects.values()]
+      .flatMap((project) => project.outputs ?? [])
+      .map((output: { url?: string }) => output.url)
+      .filter((url?: string) => url?.startsWith("/"));
+    for (const path of paths) {
+      expect(existsSync(new URL(`../../public${path}`, import.meta.url))).toBe(
+        true,
+      );
+    }
+  });
+
+  it("list the Purdue paper, which has no public copy, without a URL", () => {
+    expect(projects.get("masters")?.outputs).toContainEqual({
+      type: "paper",
+      title:
+        "An experimental study of refrigerant desorption from a refrigerant-oil mixture subjected to rapid depressurization",
+      date: "2012-07",
+    });
   });
 
   it("list the thesis as an Output of My PhD", () => {

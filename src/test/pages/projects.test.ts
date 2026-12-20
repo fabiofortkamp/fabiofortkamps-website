@@ -77,6 +77,16 @@ describe("a Project's page", () => {
     expect(outputs).toContain("A conference talk");
   });
 
+  it("lists an Output with no public copy as plain text", async () => {
+    const html = await renderPage(projectPage, "/projects/postdoc/", {
+      slug: "postdoc",
+    });
+
+    const outputs = sectionOf(html, "outputs");
+    expect(outputs).toMatch(/<span>A paper with no public copy<\/span>/);
+    expect(outputs).not.toMatch(/<a\b[^>]*>A paper with no public copy/);
+  });
+
   it("links its child Projects, its Topics and the Posts about it", async () => {
     const html = await renderPage(projectPage, "/projects/postdoc/", {
       slug: "postdoc",

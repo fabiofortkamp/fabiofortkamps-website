@@ -9,7 +9,7 @@ export interface Output {
   type: OutputType;
   title: string;
   date: Date;
-  url: string;
+  url?: string;
 }
 
 /** The parts of a Project entry the Publication list reads. */

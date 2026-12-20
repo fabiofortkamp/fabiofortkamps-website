@@ -25,6 +25,13 @@ describe("the About page", () => {
     expect(html).toMatch(/<a href="\/about\/"[^>]*aria-current="page"/);
   });
 
+  it("lists a publication with no public copy as plain text", async () => {
+    const html = await renderPage(aboutPage, "/about/");
+
+    expect(html).toMatch(/<span>A paper with no public copy<\/span>/);
+    expect(html).not.toMatch(/<a\b[^>]*>A paper with no public copy/);
+  });
+
   it("leaves out what doesn't exist yet", async () => {
     useContent(emptyContent());
     useText({ text: false, cv: false });

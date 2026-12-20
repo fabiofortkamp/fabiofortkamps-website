@@ -83,6 +83,8 @@ A page leaves out any section that would be empty, and its numbered section head
 
 Fabio's own words that aren't Posts live in `src/text/`: `pitch.md` (home), `about-story.md` and `experience.md` (About), and `colophon.md` (Colophon). The CV is `public/cv.pdf`. `src/lib/text.ts` finds them, and each section is hidden until its file exists, so nothing ships with placeholder words.
 
+An Output's `url` is a full URL, or a path from the site root to a file in `public/`, like the thesis PDFs in `public/theses/`; `src/content/launch-content.test.ts` checks each such file exists. An Output without a `url` is listed as plain text.
+
 ### Client-side scripts (no UI framework)
 
 The site has no UI framework integration. The only browser code is plain `<script>` tags: the inline theme script in the `<head>` of `BaseLayout.astro`, the toggle's click handler in `ThemeIcon.astro`, `src/scripts/menu.js`, and `src/scripts/email.ts`, which puts together the email address that `EmailLink.astro` renders in two data attributes, so the address never appears in the HTML. If a future component needs framework-level interactivity, add an integration with `npx astro add` and hydrate the component with a `client:*` directive; without one, it renders as static HTML only.
