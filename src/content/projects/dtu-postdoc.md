@@ -27,12 +27,13 @@ particle geometries have different properties and different trade-offs, and I
 investigated whether mixing them can reach a better combination than any
 single geometry.
 
-Even in a research project, I kept to a proper stack and workflow. I generated
-the packings with [Blender](https://www.blender.org) rigid-body simulations
+I treated the research pipeline as software, with each step its own tool. I
+generated the packings with [Blender](https://www.blender.org) rigid-body simulations
 (packgen), split them into individual particles (stlextractor), and then
 simulated them magnetically, in thousands of stochastic runs, in
 [Python](https://www.python.org) and
-[MATLAB](https://www.mathworks.com/products/matlab.html).
+[MATLAB](https://www.mathworks.com/products/matlab.html). The first two tools
+are tested and versioned on GitHub.
 
 The analysis code and the full simulation data behind the paper are public in
 DTU Data, listed below as a dataset.
