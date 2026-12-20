@@ -1,0 +1,20 @@
+---
+// Entries as a comma-separated run of links, each labelled by its title,
+// for the Projects and Topics in a `.spec` list.
+interface Props {
+  entries: { id: string; data: { title: string } }[];
+  /** Where an entry is published, from its id. */
+  url: (id: string) => string;
+}
+
+const { entries, url } = Astro.props;
+---
+
+{
+  entries.map((entry, i) => (
+    <>
+      {i > 0 && ", "}
+      <a href={url(entry.id)}>{entry.data.title}</a>
+    </>
+  ))
+}

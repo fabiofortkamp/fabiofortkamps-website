@@ -2,6 +2,7 @@
 import { render } from "astro:content";
 import { referencedProjects } from "../../lib/projects";
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import LinkList from "../../components/LinkList.astro";
 import {
   loadContent,
   postUrl,
@@ -9,7 +10,7 @@ import {
   seriesUrl,
   topicUrl,
 } from "../../lib/content";
-import { isoDay, seriesNeighbours, topicsOf } from "../../lib/posts";
+import { isoDay, seriesNeighbours, seriesOf, topicsOf } from "../../lib/posts";
 
 export async function getStaticPaths() {
   const { posts, projects, series, topics } = await loadContent();
@@ -19,7 +20,7 @@ export async function getStaticPaths() {
       post,
       topics: topicsOf(topics, [post]),
       projects: referencedProjects(projects, post.data.projects),
-      series: series.find((s) => s.id === post.data.series?.id),
+      series: seriesOf(series, post),
       ...seriesNeighbours(posts, post.id),
     },
   }));
@@ -50,12 +51,7 @@ const { Content } = await render(post);
         <>
           <dt>projects</dt>
           <dd>
-            {projects.map((project, i) => (
-              <>
-                {i > 0 && ", "}
-                <a href={projectUrl(project.id)}>{project.data.title}</a>
-              </>
-            ))}
+            <LinkList entries={projects} url={projectUrl} />
           </dd>
         </>
       )
@@ -65,12 +61,7 @@ const { Content } = await render(post);
         <>
           <dt>topics</dt>
           <dd>
-            {topics.map((topic, i) => (
-              <>
-                {i > 0 && ", "}
-                <a href={topicUrl(topic.id)}>{topic.data.title}</a>
-              </>
-            ))}
+            <LinkList entries={topics} url={topicUrl} />
           </dd>
         </>
       )

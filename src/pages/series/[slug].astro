@@ -1,6 +1,7 @@
 ---
 import { referencedProjects } from "../../lib/projects";
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import LinkList from "../../components/LinkList.astro";
 import PostLog from "../../components/PostLog.astro";
 import { loadContent, projectUrl } from "../../lib/content";
 import { partsOf } from "../../lib/posts";
@@ -30,12 +31,7 @@ const { entry, series, parts, projects } = Astro.props;
       <dl class="spec my-6">
         <dt>projects</dt>
         <dd>
-          {projects.map((project, i) => (
-            <>
-              {i > 0 && ", "}
-              <a href={projectUrl(project.id)}>{project.data.title}</a>
-            </>
-          ))}
+          <LinkList entries={projects} url={projectUrl} />
         </dd>
       </dl>
     )

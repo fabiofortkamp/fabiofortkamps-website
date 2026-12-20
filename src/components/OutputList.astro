@@ -1,0 +1,41 @@
+---
+// Outputs as rows of type, linked title and year: a Project's Outputs and
+// the About page's Publications.
+import { isoDay } from "../lib/posts";
+import type { Output } from "../lib/publications";
+
+interface Props {
+  outputs: Output[];
+}
+
+const { outputs } = Astro.props;
+---
+
+<ul class="outputs">
+  {
+    outputs.map((output) => (
+      <li>
+        <span class="mono-label text-muted">{output.type}</span>
+        <a href={output.url}>{output.title}</a>
+        <time class="mono-label text-muted" datetime={isoDay(output.date)}>
+          {output.date.getUTCFullYear()}
+        </time>
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  .outputs li {
+    display: grid;
+    gap: 0.25rem 1.25rem;
+    align-items: baseline;
+    padding: 0.6rem 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  @media (min-width: 40rem) {
+    .outputs li {
+      grid-template-columns: 7rem 1fr auto;
+    }
+  }
+</style>

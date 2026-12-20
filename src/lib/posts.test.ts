@@ -1,11 +1,12 @@
 import { describe, expect, it } from "vitest";
 import {
-  aboutProject,
   isoDay,
   newestFirst,
+  postsAboutProject,
   postsOnTopic,
   partsOf,
   seriesNeighbours,
+  seriesOf,
   topicsOf,
   visiblePosts,
 } from "./posts";
@@ -87,7 +88,7 @@ describe("isoDay", () => {
   });
 });
 
-describe("aboutProject", () => {
+describe("postsAboutProject", () => {
   it("keeps the Posts about that Project", () => {
     const about = (id: string, projects: string[]) => ({
       id,
@@ -101,7 +102,7 @@ describe("aboutProject", () => {
       about("c", ["website", "nereid"]),
     ];
 
-    expect(ids(aboutProject(posts, "nereid"))).toEqual(["a", "c"]);
+    expect(ids(postsAboutProject(posts, "nereid"))).toEqual(["a", "c"]);
   });
 });
 
@@ -148,5 +149,19 @@ describe("seriesNeighbours", () => {
 
   it("has neither for a Post outside any Series", () => {
     expect(seriesNeighbours([...posts, part("loose")], "loose")).toEqual({});
+  });
+});
+
+describe("seriesOf", () => {
+  const series = [{ id: "building-this-site" }, { id: "packing" }];
+
+  it("finds the Series a Post is part of", () => {
+    expect(seriesOf(series, part("a", "packing", 1))).toEqual({
+      id: "packing",
+    });
+  });
+
+  it("is undefined for a Post in no Series", () => {
+    expect(seriesOf(series, part("a"))).toBeUndefined();
   });
 });

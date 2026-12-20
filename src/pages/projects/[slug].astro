@@ -1,13 +1,19 @@
 ---
 import { render } from "astro:content";
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import OutputList from "../../components/OutputList.astro";
 import PostLog from "../../components/PostLog.astro";
 import ProjectTable from "../../components/ProjectTable.astro";
 import SectionHeading from "../../components/SectionHeading.astro";
 import StatusLight from "../../components/StatusLight.astro";
 import { loadContent, projectUrl, topicUrl } from "../../lib/content";
-import { aboutProject, isoDay, newestFirst, topicsOf } from "../../lib/posts";
-import { projectRelations } from "../../lib/projects";
+import {
+  isoDay,
+  newestFirst,
+  postsAboutProject,
+  topicsOf,
+} from "../../lib/posts";
+import { projectLinks, projectRelations } from "../../lib/projects";
 import { shortUrl } from "../../components/nav";
 import { numberSections } from "../../lib/sections";
 
@@ -21,7 +27,7 @@ export async function getStaticPaths() {
       project,
       ...relations(project),
       topics: topicsOf(topics, [project]),
-      posts: newestFirst(aboutProject(posts, project.id)),
+      posts: newestFirst(postsAboutProject(posts, project.id)),
       series,
     },
   }));
@@ -40,9 +46,6 @@ const {
   links,
   outputs,
 } = project.data;
-const linkKeys = (["repo", "site", "docs"] as const).filter(
-  (key) => links[key],
-);
 const { Content } = await render(project);
 const section = numberSections({
   outputs: outputs.length > 0,
@@ -82,11 +85,11 @@ const section = numberSections({
       )
     }
     {
-      linkKeys.map((key) => (
+      projectLinks(links).map(({ kind, url }) => (
         <>
-          <dt>{key}</dt>
+          <dt>{kind}</dt>
           <dd>
-            <a href={links[key]}>{shortUrl(links[key]!)}</a>
+            <a href={url}>{shortUrl(url)}</a>
           </dd>
         </>
       ))
@@ -103,20 +106,7 @@ const section = numberSections({
         <SectionHeading index={section.outputs} id="outputs">
           Outputs
         </SectionHeading>
-        <ul class="outputs">
-          {outputs.map((output) => (
-            <li>
-              <span class="mono-label text-muted">{output.type}</span>
-              <a href={output.url}>{output.title}</a>
-              <time
-                class="mono-label text-muted"
-                datetime={isoDay(output.date)}
-              >
-                {output.date.getUTCFullYear()}
-              </time>
-            </li>
-          ))}
-        </ul>
+        <OutputList outputs={outputs} />
       </section>
     )
   }
@@ -182,17 +172,5 @@ const section = numberSections({
     padding: 0.9rem 0;
     border-top: 1px solid var(--rule);
     border-bottom: 1px solid var(--rule);
-  }
-  .outputs li {
-    display: grid;
-    gap: 0.25rem 1.25rem;
-    align-items: baseline;
-    padding: 0.6rem 0;
-    border-bottom: 1px solid var(--rule);
-  }
-  @media (min-width: 40rem) {
-    .outputs li {
-      grid-template-columns: 7rem 1fr auto;
-    }
   }
 </style>

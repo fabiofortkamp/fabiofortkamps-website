@@ -5,7 +5,9 @@ import {
   projectRelations,
   byStatus,
   childrenOf,
+  projectLinks,
   projectsOnTopic,
+  statusHeading,
   yearSpan,
 } from "./projects";
 
@@ -147,4 +149,30 @@ it("resolves parents, children and both directions of related links", () => {
   });
   expect(relations(b).parent).toBe(a);
   expect(relations(c).related).toEqual([a]);
+});
+
+describe("statusHeading", () => {
+  it("names each Status group", () => {
+    expect(statusHeading("active")).toBe("Active");
+    expect(statusHeading("finished")).toBe("Finished");
+    expect(statusHeading("archived")).toBe("Archived");
+  });
+});
+
+describe("projectLinks", () => {
+  it("lists the links a Project has, as repo, site, docs", () => {
+    expect(
+      projectLinks({
+        docs: "https://docs.example.com",
+        repo: "https://github.com/example/repo",
+      }),
+    ).toEqual([
+      { kind: "repo", url: "https://github.com/example/repo" },
+      { kind: "docs", url: "https://docs.example.com" },
+    ]);
+  });
+
+  it("is empty for a Project with no links", () => {
+    expect(projectLinks({})).toEqual([]);
+  });
 });

@@ -3,7 +3,7 @@
 // and its description.
 import type { CollectionEntry } from "astro:content";
 import { postUrl } from "../lib/content";
-import { isoDay } from "../lib/posts";
+import { isoDay, seriesOf } from "../lib/posts";
 
 interface Props {
   posts: CollectionEntry<"posts">[];
@@ -12,8 +12,6 @@ interface Props {
 }
 
 const { posts, series } = Astro.props;
-const seriesTitle = (id: string) =>
-  series.find((s) => s.id === id)?.data.title ?? id;
 ---
 
 <ul class="log">
@@ -25,7 +23,7 @@ const seriesTitle = (id: string) =>
           <a href={postUrl(post.id)}>{post.data.title}</a>
           {post.data.series && (
             <span class="series">
-              {seriesTitle(post.data.series.id)} · part {post.data.position}
+              {seriesOf(series, post)?.data.title} · part {post.data.position}
             </span>
           )}
           <p>{post.data.description}</p>
