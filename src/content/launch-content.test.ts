@@ -95,9 +95,24 @@ const talks = [
 /** The dates Fabio gave for the Projects whose sources had only years. */
 const dates = [
   { id: "masters", startDate: "2012-02", endDate: "2014-06" },
-  { id: "ufsc-postdoc", startDate: "2019-02", endDate: "2022-01" },
+  { id: "ufsc-postdoc", startDate: "2019-02", endDate: "2020-01" },
   { id: "dtu-postdoc", startDate: "2024-11-01" },
 ];
+
+/** The Topics Fabio picked, and the Projects on each. */
+const topics = {
+  "ai-assisted-engineering": ["nereid", "website"],
+  "scientific-computing": [
+    "dtu-postdoc",
+    "magtense",
+    "packgen",
+    "phd",
+    "stlextractor",
+    "ufsc-postdoc",
+  ],
+  tooling: ["dotfiles", "magtense", "website"],
+  productivity: ["nereid"],
+};
 
 describe("the launch Projects", () => {
   it("are the eight from the launch plan, plus My Master's and My UFSC Postdoc", () => {
@@ -221,5 +236,19 @@ describe("the launch Projects", () => {
           "Integrated Design of the Magnet-Regenerator Assembly for a Magnetic Refrigerator",
       }),
     );
+  });
+
+  it("are on the Topics Fabio picked", () => {
+    const topicIds = parse(
+      readFileSync(new URL("./topics.yaml", import.meta.url), "utf-8"),
+    ).map((topic: { id: string }) => topic.id);
+    expect(topicIds).toEqual(Object.keys(topics));
+    for (const [topic, ids] of Object.entries(topics)) {
+      const on = [...projects.entries()]
+        .filter(([, project]) => (project.topics ?? []).includes(topic))
+        .map(([id]) => id)
+        .sort();
+      expect(on, topic).toEqual(ids);
+    }
   });
 });

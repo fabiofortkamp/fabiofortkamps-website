@@ -8,6 +8,7 @@ stack: [Astro, TypeScript, Tailwind CSS, Vitest, Netlify]
 links:
   repo: https://github.com/fabiofortkamp/fabiofortkamps-website
 featured: true
+topics: [ai-assisted-engineering, tooling]
 ---
 
 The site's content is Markdown in Astro content collections, checked by the

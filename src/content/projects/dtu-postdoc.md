@@ -7,6 +7,7 @@ startDate: "2024-11-01"
 endDate: 2026-10-31
 stack: [Python, MATLAB, Blender]
 featured: true
+topics: [scientific-computing]
 outputs:
   - type: talk
     title: Hysteresis curve computation on packings of multiple particles

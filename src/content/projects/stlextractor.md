@@ -9,6 +9,7 @@ stack: [MATLAB]
 links:
   repo: https://github.com/cmt-dtu-energy/stlextractor
 parent: dtu-postdoc
+topics: [scientific-computing]
 ---
 
 stlextractor identifies each prism's radius, axis, volume and other

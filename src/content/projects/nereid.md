@@ -9,6 +9,7 @@ links:
   repo: https://github.com/fabiofortkamp/neptuno-nereid
 featured: true
 related: [website]
+topics: [ai-assisted-engineering, productivity]
 ---
 
 Nereid follows OmniFocus's model of folders, sequential and parallel projects,

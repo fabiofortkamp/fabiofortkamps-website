@@ -9,6 +9,7 @@ stack: [Python, Blender, pytest]
 links:
   repo: https://github.com/cmt-dtu-energy/packgen
 parent: dtu-postdoc
+topics: [scientific-computing]
 ---
 
 packgen reads a parameter file, runs the packing in Blender, and saves the

@@ -1,5 +1,9 @@
-# The fixed list of Topics. Placeholders until the list is picked in #7.
-- id: placeholder-one
-  title: Placeholder one
-- id: placeholder-two
-  title: Placeholder two
+# The fixed list of Topics, picked by Fabio in #7.
+- id: ai-assisted-engineering
+  title: AI-assisted engineering
+- id: scientific-computing
+  title: Scientific computing
+- id: tooling
+  title: Tooling
+- id: productivity
+  title: Productivity

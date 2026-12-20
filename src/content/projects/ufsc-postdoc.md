@@ -4,7 +4,8 @@ summary: Postdoctoral research at UFSC on magnetic cooling, designing the perman
 role: Postdoc researcher
 status: finished
 startDate: "2019-02"
-endDate: "2022-01"
+endDate: "2020-01"
+topics: [scientific-computing]
 outputs:
   - type: talk
     title: Using machine learning to design a large-scale magnetic circuit

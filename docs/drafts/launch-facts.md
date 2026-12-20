@@ -18,18 +18,13 @@ Private and client work is described without names.
 
 Newest first. Dates from the CV unless marked.
 
-| Years     | Role               | Where                                                                  | What, in one line                                                                                                                                                                      |
-| --------- | ------------------ | ---------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 2024–2026 | Postdoc researcher | DTU Energy, Kgs. Lyngby, Denmark                                       | Simulated packings of magnetic nanoparticles; wrote packgen and stlextractor; modernised the build and CI of MagTense. 1 November 2024 to 31 October 2026 (Fabio).                     |
-| 2022–2024 | Research engineer  | POLO laboratories, Federal University of Santa Catarina (UFSC), Brazil | Developed and maintained simulation software for fluid flow and heat transfer, and a thermophysical property library, for an industrial partner. Started October 2022 (Fabio's notes). |
-| 2020–2022 | Adjunct Professor  | State University of Santa Catarina (Udesc), Joinville, Brazil          | Sole lecturer for five undergraduate courses: Refrigeration, Heat and Mass Transfer, Power Plants, Heat Engines, and Internal Combustion Engines.                                      |
-| 2019–2022 | Postdoc researcher | POLO laboratories, UFSC                                                | Magnetic cooling: trained regression models on magnetic-circuit simulations, to design kilowatt-range devices. February 2019 to January 2022 (Fabio). Now the Project My UFSC Postdoc. |
-
-Also in the CV, not in the issue's list (include it?):
-
-| Years | Role                      | Where                                      | What                                                                                         |
-| ----- | ------------------------- | ------------------------------------------ | -------------------------------------------------------------------------------------------- |
-| 2011  | Research assistant intern | Karlsruhe Institute of Technology, Germany | Built a domestic refrigeration system model, used as a design tool by an industrial partner. |
+| Years     | Role                      | Where                                                                  | What, in one line                                                                                                                                                                      |
+| --------- | ------------------------- | ---------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 2024–2026 | Postdoc researcher        | DTU Energy, Kgs. Lyngby, Denmark                                       | Simulated packings of magnetic nanoparticles; wrote packgen and stlextractor; modernised the build and CI of MagTense. 1 November 2024 to 31 October 2026 (Fabio).                     |
+| 2022–2024 | Research engineer         | POLO laboratories, Federal University of Santa Catarina (UFSC), Brazil | Developed and maintained simulation software for fluid flow and heat transfer, and a thermophysical property library, for an industrial partner. Started October 2022 (Fabio's notes). |
+| 2020–2022 | Adjunct Professor         | State University of Santa Catarina (Udesc), Joinville, Brazil          | Sole lecturer for five undergraduate courses: Refrigeration, Heat and Mass Transfer, Power Plants, Heat Engines, and Internal Combustion Engines.                                      |
+| 2019–2020 | Postdoc researcher        | POLO laboratories, UFSC                                                | Magnetic cooling: trained regression models on magnetic-circuit simulations, to design kilowatt-range devices. February 2019 to January 2020 (Fabio). Now the Project My UFSC Postdoc. |
+| 2011      | Research assistant intern | Karlsruhe Institute of Technology, Germany                             | Built a domestic refrigeration system model, used as a design tool by an industrial partner.                                                                                           |
 
 ## About page: education
 
@@ -91,20 +86,15 @@ Engineering_ paper, the three theses, the 2012, 2015, 2016 (ENCIT) and 2017
 conference papers, the Thermag IX talk, the two 2024 CREA-PR papers and
 the 2025 COBEM paper by Peixer et al.
 
-## Topic proposal
+## Topics
 
-Pick a short list (four to six) in #7. Each line says what it would cover at
-launch.
+Fabio's pick, in `src/content/topics.yaml`, and the Projects on each:
 
-- **AI-assisted engineering**: this website, Nereid, the agent workflow.
-- **Research software**: packgen, stlextractor, MagTense, the postdoc.
-- **Scientific computing**: simulation and modelling, the PhD, the postdoc.
-- **Magnetism**: the PhD (magnetic refrigeration) and the postdoc
-  (nanoparticle packings).
-- **Developer tools**: dotfiles, the command line, editors, build and CI.
-- **Testing and CI**: MagTense, this website, packgen's tests.
-- **Local-first software**: Nereid.
-- **Productivity**: task management, Nereid, personal systems.
+- **AI-assisted engineering**: this website, Nereid.
+- **Scientific computing**: My PhD, My UFSC Postdoc, My DTU Postdoc, packgen,
+  stlextractor, MagTense.
+- **Tooling**: dotfiles, MagTense (build and CI), this website.
+- **Productivity**: Nereid.
 
 ## Settled
 
@@ -112,10 +102,7 @@ launch.
   work on them ended with his contract, not the repositories themselves,
   which the team keeps.
 - **Nereid's stack** stays the planned one.
+- **The KIT internship** (2011) is in the experience list.
+- **The UFSC postdoc** ran February 2019 to January 2020, as the CV says.
 
-## Open questions for Fabio
-
-1. **The KIT internship** (2011): include it in the experience list?
-2. **Topics**: pick four to six from the proposal above.
-3. **The CV** gives the UFSC postdoc as 2019–2020; the site now says
-   February 2019 to January 2022. Update the CV to match?
+No open questions remain.

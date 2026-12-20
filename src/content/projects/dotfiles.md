@@ -7,6 +7,7 @@ startDate: 2022-11-28
 stack: [Fish, Neovim, Lua, Shell, dotbot]
 links:
   repo: https://github.com/fabiofortkamp/dotfiles
+topics: [tooling]
 ---
 
 The configuration sets Fish as the shell, with fzf, atuin, zoxide and a

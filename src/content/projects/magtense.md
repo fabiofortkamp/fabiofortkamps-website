@@ -10,6 +10,7 @@ links:
   repo: https://github.com/cmt-dtu-energy/MagTense
   site: https://www.magtense.org
 parent: dtu-postdoc
+topics: [scientific-computing, tooling]
 ---
 
 MagTense has a Fortran and CUDA core with Python and MATLAB interfaces. Its
