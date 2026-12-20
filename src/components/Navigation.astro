@@ -1,12 +1,11 @@
 ---
-import { isCurrentPage } from "./nav";
+import { isCurrentPage, menuLinks, type MenuSections } from "./nav";
 
-const links = [
-  { href: "/", label: "home" },
-  { href: "/about/", label: "about" },
-  { href: "/blog/", label: "blog" },
-  { href: "/tags/", label: "tags" },
-];
+interface Props {
+  sections: MenuSections;
+}
+
+const links = menuLinks(Astro.props.sections);
 ---
 
 <nav id="main-menu" class="nav-links" aria-label="Main">

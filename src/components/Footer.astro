@@ -1,14 +1,27 @@
 ---
+import EmailLink from "./EmailLink.astro";
 import { shortUrl } from "./nav";
+
+interface Props {
+  /** Whether to link the RSS feed: only when there are Posts. */
+  rss?: boolean;
+  /** Whether to link the Colophon: only once it has text. */
+  colophon?: boolean;
+}
+
+const { rss = true, colophon = true } = Astro.props;
 
 const profiles = [
   { label: "github", url: "https://github.com/fabiofortkamp" },
   { label: "linkedin", url: "https://www.linkedin.com/in/fpfortkamp" },
+  { label: "orcid", url: "https://orcid.org/0000-0002-3161-7201" },
 ];
 ---
 
 <footer class="mt-20 border-t border-ink pt-5">
   <dl class="spec">
+    <dt>email</dt>
+    <dd><EmailLink /></dd>
     {
       profiles.map(({ label, url }) => (
         <>
@@ -19,5 +32,22 @@ const profiles = [
         </>
       ))
     }
+    {
+      rss && (
+        <>
+          <dt>rss</dt>
+          <dd>
+            <a href="/rss.xml">/rss.xml</a>
+          </dd>
+        </>
+      )
+    }
   </dl>
+  {
+    colophon && (
+      <p class="mt-5 font-mono text-sm">
+        <a href="/colophon/">colophon</a>
+      </p>
+    )
+  }
 </footer>

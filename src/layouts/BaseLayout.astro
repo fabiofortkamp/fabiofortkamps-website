@@ -2,8 +2,15 @@
 import { Font } from "astro:assets";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
+import { colophonHasContent, siteSections } from "../lib/site";
 import "../styles/global.css";
+
+interface Props {
+  pageTitle: string;
+}
+
 const { pageTitle } = Astro.props;
+const sections = await siteSections();
 ---
 
 <html lang="en" class="bg-page text-ink font-sans">
@@ -40,14 +47,16 @@ const { pageTitle } = Astro.props;
   <body
     class="mx-auto w-full max-w-[64rem] px-5 pb-16 text-body leading-relaxed antialiased sm:px-8"
   >
-    <Header />
-    <h1
-      class="mt-14 mb-6 text-[clamp(2.3rem,7vw,3.4rem)] leading-[1.05] font-semibold tracking-[-0.03em]"
-    >
-      {pageTitle}
-    </h1>
-    <slot />
-    <Footer />
+    <Header sections={sections} />
+    <main>
+      <h1
+        class="mt-14 mb-6 text-[clamp(2.3rem,7vw,3.4rem)] leading-[1.05] font-semibold tracking-[-0.03em]"
+      >
+        {pageTitle}
+      </h1>
+      <slot />
+    </main>
+    <Footer rss={sections.writing} colophon={colophonHasContent()} />
     <script>
       import "../scripts/menu.js";
     </script>

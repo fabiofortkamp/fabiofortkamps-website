@@ -1,0 +1,39 @@
+---
+// A Project's Status as a small light: filled and green only when Active.
+import type { Status } from "../lib/content-rules";
+
+interface Props {
+  status: Status;
+}
+
+const { status } = Astro.props;
+---
+
+<span class:list={["status", status]}>
+  <span class="led" aria-hidden="true"></span>
+  {status}
+</span>
+
+<style>
+  .status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  .led {
+    width: 0.45rem;
+    height: 0.45rem;
+    border-radius: 50%;
+    border: 1px solid currentColor;
+  }
+  .active {
+    color: var(--ok);
+  }
+  .active .led {
+    background: currentColor;
+  }
+</style>

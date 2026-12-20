@@ -23,18 +23,51 @@ export const visiblePosts = <P extends Post>(
   { includeDrafts }: { includeDrafts: boolean },
 ): P[] => posts.filter((post) => includeDrafts || !post.data.draft);
 
-/** The Topics any of the Posts is on, in the order of `topics`. */
+/** The Topics any of the entries is on, in the order of `topics`. */
 export const topicsOf = <T extends { id: string }>(
   topics: T[],
-  posts: Post[],
+  entries: { data: Pick<Post["data"], "topics"> }[],
 ): T[] =>
   topics.filter((topic) =>
-    posts.some((post) => post.data.topics.some((t) => t.id === topic.id)),
+    entries.some((entry) => entry.data.topics.some((t) => t.id === topic.id)),
   );
 
 /** The Posts on `topic`. */
-export const onTopic = <P extends Post>(posts: P[], topic: string): P[] =>
+export const postsOnTopic = <P extends Post>(posts: P[], topic: string): P[] =>
   posts.filter((post) => post.data.topics.some((t) => t.id === topic));
 
 /** A date as year-month-day (`2025-03-07`), in UTC like the content dates. */
 export const isoDay = (date: Date): string => date.toISOString().slice(0, 10);
+
+/** The Posts about the Project `project`. */
+export const aboutProject = <
+  P extends { data: { projects: { id: string }[] } },
+>(
+  posts: P[],
+  project: string,
+): P[] =>
+  posts.filter((post) => post.data.projects.some((p) => p.id === project));
+
+/** The parts of a Post entry the Series helpers read. */
+interface Part {
+  id: string;
+  data: { series?: { id: string }; position?: number };
+}
+
+/** The Posts in the Series `series`, in their set order. */
+export const partsOf = <P extends Part>(posts: P[], series: string): P[] =>
+  posts
+    .filter((post) => post.data.series?.id === series)
+    .sort((a, b) => (a.data.position ?? 0) - (b.data.position ?? 0));
+
+/** The parts of a Post's Series just before and after it, if any. */
+export const seriesNeighbours = <P extends Part>(
+  posts: P[],
+  id: string,
+): { previous?: P; next?: P } => {
+  const series = posts.find((post) => post.id === id)?.data.series?.id;
+  if (series === undefined) return {};
+  const parts = partsOf(posts, series);
+  const at = parts.findIndex((post) => post.id === id);
+  return { previous: parts[at - 1], next: parts[at + 1] };
+};

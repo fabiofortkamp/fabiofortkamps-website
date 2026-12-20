@@ -48,6 +48,12 @@ poster. A repository or live site is where a **Project** lives, not an
 **Output**.
 _Avoid_: Deliverable, result, publication
 
+**Publication**:
+A paper or thesis **Output**, in the scientific sense. The About page lists the
+**Publications** of all **Projects**. Talks and posters are **Outputs** but not
+**Publications**, so "publication" never names **Outputs** as a whole.
+_Avoid_: Papers (for the whole list: a thesis is a **Publication** too)
+
 **Post**:
 A dated piece of Fabio's writing published on the site. A **Post** can be
 about one or more **Projects**. Anything published on the site is a **Post**,
