@@ -3,24 +3,20 @@ title: My UFSC Postdoc
 summary: Postdoctoral research at UFSC on magnetic cooling, designing the permanent-magnet circuits of magnetic refrigeration and air-conditioning devices.
 role: Postdoc researcher
 status: finished
-startDate: "2019"
-endDate: "2020"
+startDate: "2019-02"
+endDate: "2022-01"
 outputs:
-  - type: paper
-    title: Numerical analysis of the influence of magnetic field waveforms on the performance of active magnetic regenerators
-    date: "2020"
-    url: https://doi.org/10.1007/s40430-020-02453-9
-  - type: paper
-    title: Computationally-efficient optimization of the remanence angles of permanent magnet circuits for magnetic refrigeration
-    date: "2023"
-    url: https://doi.org/10.1016/j.jmmm.2023.170429
+  - type: talk
+    title: Using machine learning to design a large-scale magnetic circuit
+    date: "2021-06"
 ---
 
 Postdoctoral research in the POLO laboratories at the Federal University of
 Santa Catarina (UFSC), Brazil, continuing the PhD work on magnetic cooling.
 
-The work coupled models of the magnetic circuit with models of the active
-magnetic regenerators, to study how the shape of the magnetic field over a
-cycle affects performance, and to optimize the magnetization directions of a
-magnet circuit so that it produces a target field profile with less magnet
-material.
+Designing a magnetic cooling device in the kilowatt range means simulating
+its magnetic circuit many times, and a finite-element run is too slow to sit
+inside every step of an optimization. The work automated thousands of those
+simulations and trained regression models on their results, so the magnetic
+circuit could be treated as a fast function in the design of the rest of the
+device. It was presented at Thermag IX in 2021.

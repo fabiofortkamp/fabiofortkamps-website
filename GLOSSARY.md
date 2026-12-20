@@ -43,14 +43,14 @@ A **Project** shown on the home page.
 _Avoid_: Highlight, pinned project
 
 **Output**:
-A finished artifact a **Project** produced, such as a thesis, paper, talk or
-poster. A repository or live site is where a **Project** lives, not an
+A finished artifact a **Project** produced, such as a thesis, paper, talk,
+poster or dataset. A repository or live site is where a **Project** lives, not an
 **Output**.
 _Avoid_: Deliverable, result, publication
 
 **Publication**:
 A paper or thesis **Output**, in the scientific sense. The About page lists the
-**Publications** of all **Projects**. Talks and posters are **Outputs** but not
+**Publications** of all **Projects**. Talks, posters and datasets are **Outputs** but not
 **Publications**, so "publication" never names **Outputs** as a whole.
 _Avoid_: Papers (for the whole list: a thesis is a **Publication** too)
 

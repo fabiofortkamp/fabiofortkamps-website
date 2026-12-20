@@ -17,7 +17,7 @@ const topics = defineCollection({
 
 /** A finished artifact a Project produced. Outputs have no pages of their own. */
 const output = z.object({
-  type: z.enum(["thesis", "paper", "talk", "poster"]),
+  type: z.enum(["thesis", "paper", "talk", "poster", "dataset"]),
   title: z.string(),
   date: contentDate,
   /**

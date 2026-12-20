@@ -2,7 +2,7 @@
 // Projects.
 
 /** The kinds of Output, as in the `projects` schema. */
-export type OutputType = "thesis" | "paper" | "talk" | "poster";
+export type OutputType = "thesis" | "paper" | "talk" | "poster" | "dataset";
 
 /** The parts of an Output the Publication list reads. */
 export interface Output {

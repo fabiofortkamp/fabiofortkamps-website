@@ -3,8 +3,8 @@ title: My Master's
 summary: Master's research at UFSC on the foam that forms when a refrigerant-oil mixture is suddenly depressurized, as in a refrigeration compressor's oil sump.
 role: Master's researcher
 status: finished
-startDate: "2012"
-endDate: "2014"
+startDate: "2012-02"
+endDate: "2014-06"
 outputs:
   - type: paper
     title: An experimental study of refrigerant desorption from a refrigerant-oil mixture subjected to rapid depressurization
@@ -17,6 +17,9 @@ outputs:
     title: Refrigerant desorption and foaming in mixtures of HFC-134a and HFO-1234yf and a polyol ester lubricating oil
     date: "2015"
     url: https://doi.org/10.1016/j.ijrefrig.2015.01.015
+  - type: paper
+    title: Analysis of foam growth and decay following the sudden expansion of a saturated liquid mixture
+    date: "2015-03"
 ---
 
 A Master's in Mechanical Engineering at the Federal University of Santa

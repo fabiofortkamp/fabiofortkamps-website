@@ -16,6 +16,7 @@ it("lists the papers and theses of every Project, newest first", () => {
         outputs: [
           output("thesis", "Thesis", "2019-03-01"),
           output("talk", "A talk", "2018-05-01"),
+          output("dataset", "A dataset", "2019-04-01"),
         ],
       },
     },
