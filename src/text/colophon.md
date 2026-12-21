@@ -1,18 +1,18 @@
-This page will show some more details about the decisions that went into making
-this website. For the stack, tests and deployment, see [the website's Project
+This page shows the decisions that went into making this website. For the
+stack, tests and deployment, see [the website's Project
 page](/projects/website/).
 
 ## Authorship
 
-This site started as an experiment combining learning Astro and diving with
+This site started as an experiment combining learning Astro with diving into
 AI-assisted development. To put it simply: _fabiofortkamp.com_ is made _with
 AI_, not _by AI_. Every piece of prose that goes live is reviewed thoroughly by
 me, Fábio Pinto Fortkamp, a real human being. Sometimes I draft and let the
 robots review it, sometimes it is the other way around. Sometimes what the AI
-wrote is good enough and I don't have any corrections. I still checked every
+wrote is good enough and I don't have any corrections. I still check every
 sentence.
 
-Every opinion, error, idea, thought is mine, and I take full responsibility.
+Every opinion, idea and error here is mine, and I take full responsibility.
 
 ## Type
 
