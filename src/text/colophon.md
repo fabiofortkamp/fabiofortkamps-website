@@ -12,8 +12,8 @@ The site is laid out like an engineering data sheet: key/value specs, status
 lights, numbered section rules and a dated log of Posts, in cool greys with a
 teal accent. I picked this look from a set of throwaway prototypes, because it
 comes from the same engineering world as my research and software work. It
-has a light and a dark theme, and every text colour meets WCAG AA contrast in
-both.
+has a light and a dark theme, and every text colour is checked to be easy to
+read against its background in both.
 
 ## Authorship
 

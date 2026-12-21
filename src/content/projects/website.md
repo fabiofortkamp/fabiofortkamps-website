@@ -32,8 +32,9 @@ styled with [Tailwind CSS](https://tailwindcss.com). Logic lives in small
 modules with unit tests in [Vitest](https://vitest.dev), and every page has a
 render test, using Astro's Container API with fixture content. `astro check`
 checks the types, [Prettier](https://prettier.io) formats the code, and a test
-checks that every text colour meets WCAG AA contrast in both the light and the
-dark theme.
+checks that every text colour meets
+[WCAG AA contrast](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html)
+in both the light and the dark theme.
 
 Most of the code is written with [Claude Code](https://claude.com/claude-code),
 an AI coding agent. I plan the work as GitHub issues, and the agent works on a

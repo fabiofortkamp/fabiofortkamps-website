@@ -268,4 +268,11 @@ describe("the Colophon and the website's Project page", () => {
   it("leave the stack to the Project page", () => {
     expect(colophon).not.toMatch(/^## (Stack|Tests|CI)/m);
   });
+
+  it("name the contrast standard only on the Project page, with a link", () => {
+    expect(colophon).not.toContain("WCAG");
+    expect(website).toContain(
+      "[WCAG AA contrast](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html)",
+    );
+  });
 });
