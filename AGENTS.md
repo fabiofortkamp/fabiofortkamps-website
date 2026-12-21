@@ -65,17 +65,17 @@ Pages read content only through `loadContent()` in `src/lib/content.ts`. It load
 
 ### Pages
 
-| Route             | File                          | Shows                                                                                       |
-| ----------------- | ----------------------------- | ------------------------------------------------------------------------------------------- |
-| `/`               | `pages/index.astro`           | the pitch, Featured Projects as cards, the other Projects as a table, the latest Posts      |
-| `/projects/`      | `pages/projects/index.astro`  | every Project, grouped Active, Finished, Archived                                           |
-| `/projects/<id>/` | `pages/projects/[slug].astro` | a Project's spec, body, Outputs, child and Related Projects, Topics, and the Posts about it |
-| `/writing/`       | `pages/writing/index.astro`   | every Post, newest first                                                                    |
-| `/writing/<id>/`  | `pages/writing/[slug].astro`  | a Post, its Projects and Topics, and its Series part with previous/next links               |
-| `/series/<id>/`   | `pages/series/[slug].astro`   | a Series' parts, in order                                                                   |
-| `/topics/<id>/`   | `pages/topics/[slug].astro`   | the Projects and Posts on a Topic (built only for Topics something is on)                   |
-| `/about/`         | `pages/about.astro`           | the story, the experience list, publications from paper and thesis Outputs, the CV link     |
-| `/colophon/`      | `pages/[colophon].astro`      | how the site is built, from `src/text/colophon.md` (built and linked only once it exists)   |
+| Route             | File                          | Shows                                                                                          |
+| ----------------- | ----------------------------- | ---------------------------------------------------------------------------------------------- |
+| `/`               | `pages/index.astro`           | the pitch, Featured Projects as cards, the other Projects as a table, the latest Posts         |
+| `/projects/`      | `pages/projects/index.astro`  | every Project, grouped Active, Finished, Archived                                              |
+| `/projects/<id>/` | `pages/projects/[slug].astro` | a Project's spec, body, Outputs, child and Related Projects, Topics, and the Posts about it    |
+| `/writing/`       | `pages/writing/index.astro`   | every Post, newest first                                                                       |
+| `/writing/<id>/`  | `pages/writing/[slug].astro`  | a Post, its Projects and Topics, and its Series part with previous/next links                  |
+| `/series/<id>/`   | `pages/series/[slug].astro`   | a Series' parts, in order                                                                      |
+| `/topics/<id>/`   | `pages/topics/[slug].astro`   | the Projects and Posts on a Topic (built only for Topics something is on)                      |
+| `/about/`         | `pages/about.astro`           | the story, the experience list, publications from paper and thesis Outputs, the CV link        |
+| `/colophon/`      | `pages/[colophon].astro`      | the type, design and authorship, from `src/text/colophon.md` (built and linked once it exists) |
 
 The URLs come from `postUrl`, `projectUrl`, `seriesUrl` and `topicUrl` in `src/lib/content.ts`. The relations and groupings pages show live in `src/lib/projects.ts`, `src/lib/posts.ts` and `src/lib/publications.ts`.
 

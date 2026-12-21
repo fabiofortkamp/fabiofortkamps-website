@@ -252,3 +252,20 @@ describe("the launch Projects", () => {
     }
   });
 });
+
+describe("the Colophon and the website's Project page", () => {
+  const colophon = readFileSync(
+    new URL("../text/colophon.md", import.meta.url),
+    "utf-8",
+  );
+  const website = readFileSync(new URL("website.md", projectsDir), "utf-8");
+
+  it("link each other, so the stack is described in one place", () => {
+    expect(colophon).toContain("](/projects/website/)");
+    expect(website).toContain("](/colophon/)");
+  });
+
+  it("leave the stack to the Project page", () => {
+    expect(colophon).not.toMatch(/^## (Stack|Tests|CI)/m);
+  });
+});

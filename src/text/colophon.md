@@ -1,40 +1,27 @@
-How this site is built.
+How this site is made. For the stack, the tests and the deployment, see
+[the website's Project page](/projects/website/).
 
-## Stack
+## Type
 
-The site is static, built with [Astro](https://astro.build) and styled with
-[Tailwind CSS](https://tailwindcss.com). Projects and Posts are Markdown files,
-and Series and Topics are YAML, all in Astro content collections, and the
-build fails if a reference between them is broken. Type is set in IBM Plex Sans
-and IBM Plex Mono. The only browser code is the theme toggle, the mobile menu
-and the email link.
+Text and headings are set in [IBM Plex Sans](https://www.ibm.com/plex/), and
+the data-sheet parts, such as labels, dates and the menu, in IBM Plex Mono.
 
-## Tests
+## Design
 
-Logic lives in small TypeScript modules with Vitest unit tests. Every page type
-has a render test, using Astro's Container API with fixture content.
-`astro check` checks the types, and a test checks that every text colour meets
-WCAG AA contrast in both themes.
-
-## CI and hosting
-
-GitHub Actions runs the type check, the tests and the build on every push and
-pull request. The site is hosted on Netlify, which runs the same three steps
-before each deploy, so a failing test leaves the previous version live. Every
-pull request gets a deploy preview.
-
-## An AI-assisted workflow
-
-The work is planned as GitHub issues. Most of the code is written with Claude
-Code, an AI coding agent, on short-lived branches that are reviewed and merged
-through pull requests.
+The site is laid out like an engineering data sheet: key/value specs, status
+lights, numbered section rules and a dated log of Posts, in cool greys with a
+teal accent. I picked this look from a set of throwaway prototypes, because it
+comes from the same engineering world as my research and software work. It
+has a light and a dark theme, and every text colour meets WCAG AA contrast in
+both.
 
 ## Authorship
 
-The Posts, the pitch on the home page and the story on the About page are
-Fábio's own words. Factual pages, such as the Project pages and this colophon,
-are drafted by an AI agent from checkable sources, and Fábio approves them
-before they ship.
+The Posts, the pitch on the home page, the story on the About page and this
+colophon are my own words. The Project pages started as drafts that an AI
+agent wrote from checkable sources, such as my papers and repositories; I
+rewrote them and approved every one before it shipped. Most of the code is
+written with an AI coding agent, and I review every change.
 
 ## Source
 
