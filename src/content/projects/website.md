@@ -28,9 +28,17 @@ and who wrote what, is in the [colophon](/colophon/).
 ## Tooling
 
 The site is written in [TypeScript](https://www.typescriptlang.org) and
-styled with [Tailwind CSS](https://tailwindcss.com). Logic lives in small
-modules with unit tests in [Vitest](https://vitest.dev), and every page has a
-render test, using Astro's Container API with fixture content. `astro check`
+styled with [Tailwind CSS](https://tailwindcss.com). The pages themselves only
+lay things out; every decision about the content lives in small TypeScript
+modules. They check the content rules, such as that every reference names a
+real Project and that no Project is its own ancestor. They work out the
+relations: which Projects are related, which Posts are about a Project, and
+which Outputs make up the publications list on the About page. And they decide
+what to show, such as grouping Projects by status and hiding any section that
+would be empty.
+
+Each module has unit tests in [Vitest](https://vitest.dev), and every page has
+a render test, using Astro's Container API with fixture content. `astro check`
 checks the types, [Prettier](https://prettier.io) formats the code, and a test
 checks that every text colour meets
 [WCAG AA contrast](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html)
