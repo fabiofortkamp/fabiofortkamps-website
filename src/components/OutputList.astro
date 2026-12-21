@@ -1,5 +1,6 @@
 ---
-// Outputs as rows of type, linked title and year: a Project's Outputs and
+// Outputs as rows of type, title and year, the title linked when the
+// Output has a URL: a Project's Outputs and
 // the About page's Publications.
 import { isoDay } from "../lib/posts";
 import type { Output } from "../lib/publications";
@@ -16,7 +17,11 @@ const { outputs } = Astro.props;
     outputs.map((output) => (
       <li>
         <span class="mono-label text-muted">{output.type}</span>
-        <a href={output.url}>{output.title}</a>
+        {output.url ? (
+          <a href={output.url}>{output.title}</a>
+        ) : (
+          <span>{output.title}</span>
+        )}
         <time class="mono-label text-muted" datetime={isoDay(output.date)}>
           {output.date.getUTCFullYear()}
         </time>

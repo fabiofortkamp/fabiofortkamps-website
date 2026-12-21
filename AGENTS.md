@@ -59,27 +59,31 @@ Content lives in Astro content collections, defined with their schemas in `src/c
 
 The file name is the entry's id, and references (`parent`, `related`, `topics`, `projects`, `series`) name entries by id.
 
+Vitest can't load the collections: under Vitest, `getCollection()` reads only the data store that `astro dev` writes, so it returns nothing in CI. The build checks the content through `loadContent()`; a test that pins real content, like `src/content/launch-content.test.ts` for the launch Projects, reads the Markdown frontmatter with `yaml`.
+
 Pages read content only through `loadContent()` in `src/lib/content.ts`. It loads every collection, checks the rules in `src/lib/content-rules.ts` (every reference exists, no parent loops, no pair linked as both parent and related, a related link declared on one Project only, a Post has a Series and a position or neither, no two Posts at the same position in a Series, a Project that isn't active has an end date) and throws if any is broken, so bad content fails the build. Then it drops drafts from production builds. The rules work on plain facts (`factsFrom` turns entries into them) and each has a unit test. A related link is declared once and shown on both Projects through `relatedProjects`.
 
 ### Pages
 
-| Route             | File                          | Shows                                                                                       |
-| ----------------- | ----------------------------- | ------------------------------------------------------------------------------------------- |
-| `/`               | `pages/index.astro`           | the pitch, Featured Projects as cards, the other Projects as a table, the latest Posts      |
-| `/projects/`      | `pages/projects/index.astro`  | every Project, grouped Active, Finished, Archived                                           |
-| `/projects/<id>/` | `pages/projects/[slug].astro` | a Project's spec, body, Outputs, child and Related Projects, Topics, and the Posts about it |
-| `/writing/`       | `pages/writing/index.astro`   | every Post, newest first                                                                    |
-| `/writing/<id>/`  | `pages/writing/[slug].astro`  | a Post, its Projects and Topics, and its Series part with previous/next links               |
-| `/series/<id>/`   | `pages/series/[slug].astro`   | a Series' parts, in order                                                                   |
-| `/topics/<id>/`   | `pages/topics/[slug].astro`   | the Projects and Posts on a Topic (built only for Topics something is on)                   |
-| `/about/`         | `pages/about.astro`           | the story, the experience list, publications from paper and thesis Outputs, the CV link     |
-| `/colophon/`      | `pages/[colophon].astro`      | how the site is built, from `src/text/colophon.md` (built and linked only once it exists)   |
+| Route             | File                          | Shows                                                                                          |
+| ----------------- | ----------------------------- | ---------------------------------------------------------------------------------------------- |
+| `/`               | `pages/index.astro`           | the pitch, Featured Projects as cards, the other Projects as a table, the latest Posts         |
+| `/projects/`      | `pages/projects/index.astro`  | every Project, grouped Active, Finished, Archived                                              |
+| `/projects/<id>/` | `pages/projects/[slug].astro` | a Project's spec, body, Outputs, child and Related Projects, Topics, and the Posts about it    |
+| `/writing/`       | `pages/writing/index.astro`   | every Post, newest first                                                                       |
+| `/writing/<id>/`  | `pages/writing/[slug].astro`  | a Post, its Projects and Topics, and its Series part with previous/next links                  |
+| `/series/<id>/`   | `pages/series/[slug].astro`   | a Series' parts, in order                                                                      |
+| `/topics/<id>/`   | `pages/topics/[slug].astro`   | the Projects and Posts on a Topic (built only for Topics something is on)                      |
+| `/about/`         | `pages/about.astro`           | the story, the experience list, publications from paper and thesis Outputs, the CV link        |
+| `/colophon/`      | `pages/[colophon].astro`      | the type, design and authorship, from `src/text/colophon.md` (built and linked once it exists) |
 
 The URLs come from `postUrl`, `projectUrl`, `seriesUrl` and `topicUrl` in `src/lib/content.ts`. The relations and groupings pages show live in `src/lib/projects.ts`, `src/lib/posts.ts` and `src/lib/publications.ts`.
 
 A page leaves out any section that would be empty, and its numbered section headings (`SectionHeading.astro`, numbers from `numberSections` in `src/lib/sections.ts`) count only the ones shown. The top menu leaves out Projects, Writing or About while their pages would be empty (`siteSections` in `src/lib/site.ts`), and the footer leaves out the RSS feed while there are no Posts.
 
-Fabio's own words that aren't Posts live in `src/text/`: `pitch.md` (home), `about-story.md` and `experience.md` (About), and `colophon.md` (Colophon). The CV is `public/cv.pdf`. `src/lib/text.ts` finds them, and each section is hidden until its file exists, so nothing ships with placeholder words.
+Fábio's own words that aren't Posts live in `src/text/`: `pitch.md` (home), `about-story.md` and `experience.md` (About), and `colophon.md` (Colophon). The CV is `public/cv.pdf`. `src/lib/text.ts` finds them, and each section is hidden until its file exists, so nothing ships with placeholder words.
+
+An Output's `url` is a full URL, or a path from the site root to a file in `public/`, like the thesis PDFs in `public/theses/`; `src/content/launch-content.test.ts` checks each such file exists. An Output without a `url` is listed as plain text.
 
 ### Client-side scripts (no UI framework)
 

@@ -1,4 +1,4 @@
-// Fabio's own words that aren't Posts: Markdown files in `src/text/`, and
+// Fábio's own words that aren't Posts: Markdown files in `src/text/`, and
 // the CV at `public/cv.pdf`. A page leaves out a section until its file
 // exists, so nothing ships with placeholder words.
 import { existsSync } from "node:fs";

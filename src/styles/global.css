@@ -71,6 +71,22 @@ html.dark {
   @apply measure;
 }
 
+/* Rendered Markdown: space its blocks apart and style its headings, which
+   Tailwind's reset leaves bare. Same heading style as the Colophon's. */
+.article-body > * + * {
+  margin-top: 1em;
+}
+
+.article-body > :is(h2, h3) {
+  margin-top: 2rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.article-body > h2 {
+  font-size: 1.25rem;
+}
+
 .article-body > table {
   display: block;
   overflow-x: auto;

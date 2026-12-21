@@ -17,11 +17,16 @@ const topics = defineCollection({
 
 /** A finished artifact a Project produced. Outputs have no pages of their own. */
 const output = z.object({
-  type: z.enum(["thesis", "paper", "talk", "poster"]),
+  type: z.enum(["thesis", "paper", "talk", "poster", "dataset"]),
   title: z.string(),
   date: contentDate,
-  /** A DOI, PDF or video, as a full URL: a DOI as `https://doi.org/…`. */
-  url: z.url(),
+  /**
+   * Where to read it: a DOI or video as a full URL (a DOI as
+   * `https://doi.org/…`), or a file in `public/` as a path from the site
+   * root, like `/theses/phd-thesis.pdf`. Left out for a work with no public
+   * copy, which is listed as plain text.
+   */
+  url: z.union([z.url(), z.string().regex(/^\/\S+$/)]).optional(),
 });
 
 const projects = defineCollection({

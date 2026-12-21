@@ -26,7 +26,7 @@ const project = (
     stack: string[];
     endDate: string;
     links: Record<string, string>;
-    outputs: { type: string; title: string; date: Date; url: string }[];
+    outputs: { type: string; title: string; date: Date; url?: string }[];
   }> = {},
 ) => ({
   id,
@@ -100,6 +100,11 @@ export const fullContent = () => ({
           title: "A conference talk",
           date: new Date("2024-05-01"),
           url: "https://example.org/talk",
+        },
+        {
+          type: "paper",
+          title: "A paper with no public copy",
+          date: new Date("2023-07-01"),
         },
       ],
     }),

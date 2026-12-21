@@ -27,3 +27,14 @@ it("lists each Output with its type, a link to it and its year", async () => {
     /<time[^>]*datetime="2021-05-01"[^>]*>\s*2021\s*<\/time>/,
   );
 });
+
+it("lists an Output with no URL by its title alone", async () => {
+  const container = await AstroContainer.create();
+  const { url: _url, ...unlinked } = output("unlinked", "2012-07-01");
+  const html = await container.renderToString(OutputList, {
+    props: { outputs: [unlinked] },
+  });
+
+  expect(html).toMatch(/<span[^>]*>unlinked<\/span>/);
+  expect(html).not.toContain("<a");
+});
