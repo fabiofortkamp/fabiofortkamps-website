@@ -77,3 +77,9 @@ export const seriesOf = <S extends { id: string }>(
   series: S[],
   post: Part,
 ): S | undefined => series.find((s) => s.id === post.data.series?.id);
+
+/** What a Topic page lists, in words: it has at least one of the two. */
+export const topicHolds = (projects: number, posts: number) => {
+  if (posts === 0) return "Projects";
+  return projects === 0 ? "Posts" : "Projects and posts";
+};

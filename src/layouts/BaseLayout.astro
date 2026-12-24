@@ -1,5 +1,6 @@
 ---
 import { Font } from "astro:assets";
+import PageMeta from "../components/PageMeta.astro";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import { colophonHasContent, siteSections } from "../lib/site";
@@ -7,9 +8,22 @@ import "../styles/global.css";
 
 interface Props {
   pageTitle: string;
+  /** What the page is about, for search results and link previews. */
+  description: string;
+  /** The browser tab's title, when not the page's title and the name. */
+  documentTitle?: string;
+  type?: "website" | "article";
+  /** False for a page with no address of its own, like the 404 page. */
+  addressed?: boolean;
 }
 
-const { pageTitle } = Astro.props;
+const {
+  pageTitle,
+  description,
+  documentTitle = `${pageTitle} · Fábio Pinto Fortkamp`,
+  type = "website",
+  addressed = true,
+} = Astro.props;
 const sections = await siteSections();
 ---
 
@@ -20,7 +34,12 @@ const sections = await siteSections();
     <link rel="icon" href="/favicon.ico" />
     <meta name="viewport" content="width=device-width" />
     <meta name="generator" content={Astro.generator} />
-    <title>Fábio Pinto Fortkamp's website</title>
+    <PageMeta
+      title={documentTitle}
+      description={description}
+      type={type}
+      addressed={addressed}
+    />
     <Font
       cssVariable="--font-plex-sans"
       preload={[{ weight: 400, style: "normal" }]}
@@ -47,9 +66,11 @@ const sections = await siteSections();
   <body
     class="mx-auto w-full max-w-[64rem] px-5 pb-16 text-body leading-relaxed antialiased sm:px-8"
   >
+    <a href="#main-content" class="skip-link">skip to content</a>
     <Header sections={sections} />
     <main>
       <h1
+        id="main-content"
         class="mt-14 mb-6 text-[clamp(2.3rem,7vw,3.4rem)] leading-[1.05] font-semibold tracking-[-0.03em]"
       >
         {pageTitle}

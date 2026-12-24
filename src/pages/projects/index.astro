@@ -9,7 +9,10 @@ const { projects } = await loadContent();
 const groups = byStatus(projects);
 ---
 
-<BaseLayout pageTitle="Projects">
+<BaseLayout
+  pageTitle="Projects"
+  description="Projects by Fábio Pinto Fortkamp, grouped by status."
+>
   {
     groups.map(({ status, projects }, i) => (
       <section aria-labelledby={status}>

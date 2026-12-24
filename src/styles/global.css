@@ -62,6 +62,19 @@ html.dark {
   }
 }
 
+/* The first stop for the keyboard: out of sight until it has focus. */
+.skip-link {
+  position: absolute;
+  left: -100vw;
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+}
+.skip-link:focus {
+  position: static;
+  display: inline-block;
+  margin-top: 0.5rem;
+}
+
 /* Running text stays at a comfortable measure inside the 64rem frame. */
 @utility measure {
   max-width: 44rem;
@@ -90,6 +103,14 @@ html.dark {
 .article-body > table {
   display: block;
   overflow-x: auto;
+}
+
+/* Code blocks carry both themes' colours inline, light first (see
+   astro.config.mjs): use the dark ones in the dark theme. */
+html.dark .astro-code,
+html.dark .astro-code span {
+  color: var(--shiki-dark) !important;
+  background-color: var(--shiki-dark-bg) !important;
 }
 
 /* Links inside running text keep an underline, so they don't rely on
