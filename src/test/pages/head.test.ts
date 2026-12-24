@@ -153,3 +153,27 @@ describe("the <head> of the 404 page", () => {
     expect(meta(html, "og:url")).toBeUndefined();
   });
 });
+
+describe("a Topic page's description", () => {
+  it.each([
+    ["projects", "Projects"],
+    ["posts", "Posts"],
+  ] as const)(
+    "names only the %s when that's all there is",
+    async (kind, noun) => {
+      const content = fullContent();
+      // Unlink the Posts and Series from Projects, so either can be left out.
+      for (const entry of [...content.posts, ...content.series]) {
+        entry.data.projects = [];
+      }
+      if (kind === "projects") content.posts = [];
+      else content.projects = [];
+      useContent(content);
+      const html = await renderPage(topicPage, "/topics/web/", { slug: "web" });
+
+      expect(meta(html, "description")).toBe(
+        `${noun} by Fábio Pinto Fortkamp on the topic of Web development.`,
+      );
+    },
+  );
+});
