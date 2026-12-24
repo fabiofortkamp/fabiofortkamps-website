@@ -30,7 +30,10 @@ const section = numberSections({
 });
 ---
 
-<BaseLayout pageTitle={topic.data.title}>
+<BaseLayout
+  pageTitle={topic.data.title}
+  description={`Projects and posts by Fábio Pinto Fortkamp on the topic of ${topic.data.title}.`}
+>
   {
     section.projects && (
       <section aria-labelledby="projects">

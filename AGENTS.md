@@ -48,6 +48,16 @@ CI (`.github/workflows/ci.yml`) runs `npm run check`, `npm test` and `npm run bu
 
 Every page uses `BaseLayout.astro`, which provides the `<html>` shell, imports `global.css`, renders `Header` and `Footer`, and exposes a `<slot />` for page-specific content. The `pageTitle` prop drives the `<h1>` on every page.
 
+### Search, sharing and accessibility
+
+`BaseLayout.astro` requires a `description` on every page and passes it, with the title, to `PageMeta.astro`, which writes the `<title>`, description, canonical URL and Open Graph tags. A description is factual, third person, and taken from the entry it describes where there is one. The `<title>` is "<page title> · Fábio Pinto Fortkamp" unless a page passes `documentTitle`.
+
+Every absolute address comes from `site` in `astro.config.mjs`: canonical and Open Graph URLs, the sitemap (`@astrojs/sitemap`), the sitemap link in `src/pages/robots.txt.ts` and the RSS feed. Changing the domain means changing `site` only. The 404 page passes `addressed={false}`, so it has no canonical URL.
+
+The default share image is `src/assets/share.png` (1200×630, the name and "personal website and blog" in the light theme), imported so that it goes through `astro:assets`. Keep other images in `src/` the same way, and give every image alt text.
+
+The layout's first link skips to the page's `<h1>` (`#main-content`).
+
 ### Content collections
 
 Content lives in Astro content collections, defined with their schemas in `src/content.config.ts` (the vocabulary is in `GLOSSARY.md`):
@@ -92,6 +102,8 @@ The site has no UI framework integration. The only browser code is plain `<scrip
 ### Styling: colour and type tokens
 
 The site's look, and why it was chosen, is in `docs/adr/0002-data-sheet-look-in-a-wide-frame.md`. Colours are tokens defined once in `global.css`: `:root` holds the light theme and `html.dark` the dark one. Tailwind exposes them through `@theme inline` as `bg-page`, `bg-surface`, `text-ink`, `text-muted`, `text-accent`, `text-ok` and `border-rule`; scoped `<style>` blocks use `var(--ink)` and the like. Use the tokens, never raw colours, so both themes keep working without dark-mode overrides.
+
+Markdown code blocks are highlighted with GitHub's high-contrast themes, light and dark (`markdown.shikiConfig` in `astro.config.mjs`), because the default theme's comments fail AA; `global.css` switches to the dark colours under `html.dark`.
 
 `src/styles/palette.test.ts` reads `global.css` (through `theme-colors.ts`) and checks that every text colour (`ink`, `muted`, `accent`, `ok`) reaches WCAG AA on both backgrounds (`page`, `surface`) in both themes. If you add a text or background token, add it to that test.
 
