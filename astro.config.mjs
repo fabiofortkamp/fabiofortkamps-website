@@ -5,7 +5,7 @@ import tailwindcss from "@tailwindcss/vite";
 
 // https://astro.build/config
 export default defineConfig({
-  site: "https://fabiofortkamp-website.netlify.app/",
+  site: "https://www.fabiofortkamp.com",
   vite: {
     plugins: [tailwindcss()],
   },

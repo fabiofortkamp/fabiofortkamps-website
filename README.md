@@ -58,4 +58,5 @@ npx prettier --write .
 - `AGENTS.md`: code structure, design rules and notes for coding agents
 - `GLOSSARY.md`: the site's domain terms
 - `docs/adr/`: architecture decision records
+- `docs/switch-over-guide.md`: moving fabiofortkamp.com to Netlify
 - The [v1 launch milestone](https://github.com/fabiofortkamp/fabiofortkamps-website/milestone/1): the launch plan and its issues
