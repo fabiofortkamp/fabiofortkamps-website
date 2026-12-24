@@ -2,7 +2,7 @@ I'm Fábio, an engineer: mechanical by training, software by craft. For two
 years I built a wellbore simulator for oil & gas engineers: I shipped a new version
 every month and fixed whatever they reported. Then I moved to Denmark as a
 postdoc at DTU, where I built [packgen](/projects/packgen/), an open-source
-pipeline that uses Blender's physics engine to pack magnetic particles for
+tool that uses Blender's physics engine to pack magnetic particles for
 simulation, and [stlextractor](/projects/stlextractor/), a MATLAB package that
 splits each packing into its individual particles. Now I'm building [Nereid](/projects/nereid/), a local-first task
 manager in TypeScript, as a personal project.
