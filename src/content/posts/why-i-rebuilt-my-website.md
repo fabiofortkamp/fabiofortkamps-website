@@ -25,6 +25,10 @@ After my teaching position, I got my first job professionally developing softwar
 
 What I did do, however, was learn *a lot* about programming and the broader picture of software engineering as craftsmanship. That discipline stays with me today.
 
+The biggest lesson was about testing as a safety net. As I explored a large, unfamiliar codebase, I started tinkering with some parts, and the only way to ensure nothing would break was with tests. For each function, I tried to create a test that would pass if my mental model of the function was correct; I'd tweak and then see what happened.
+
+I also emphasized physics-based testing. The simulator I developed exported JSON files, and my tests read the results and checked that they made physical sense. Now I could try optimizing the performance of one part, or simplifying the interface of another, with the certainty that the First Law of Thermodynamics wasn't being broken!
+
 ## Why build it myself
 
 Simply because I _want_ to build a website myself. I want to learn and practise web development. But I want to do it right, the nerdy way I usually do things, with a [data model](/projects/website/) designed for it (take a look around this website, with [Posts](/writing/), [Projects](/projects/), [Series](/series/building-this-website/)…) and a proper web framework, [Astro](https://astro.build).
