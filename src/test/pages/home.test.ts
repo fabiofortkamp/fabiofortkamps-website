@@ -25,6 +25,15 @@ describe("the home page", () => {
     expect(html).toContain("Building this website · part 2");
   });
 
+  it("styles the pitch as running Markdown", async () => {
+    const html = await renderPage(home, "/");
+    const pitch = [...html.matchAll(/class="([^"]*)"/g)]
+      .map(([, names]) => names.split(/\s+/))
+      .find((names) => names.includes("pitch"));
+
+    expect(pitch).toContain("article-body");
+  });
+
   it("lists the Projects that aren't featured in a table", async () => {
     const html = await renderPage(home, "/");
     const table = html.slice(html.indexOf("<table"), html.indexOf("</table>"));
