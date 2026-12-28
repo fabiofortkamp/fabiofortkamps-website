@@ -19,9 +19,9 @@ And this site now has a point: to show my work as a software engineer. I've lear
 
 First of all, it did not make sense to keep a blog about programming on WordPress.com, where I had to write everything through a web app. Code samples were subpar there: it is clearly optimized for prose or photography. Moreover, it only had a notion of posts and pages, with lots of clicking to organize things.
 
-## Why build a website
+## My history with the web
 
-This is not my first experience building something like that. In addition to the WordPress blog I mentioned above, during a teaching position I held temporarily in Brazil, I got the urge to finally explore the R and R Markdown ecosystem, and built a website full of R Markdown documents for my class notes, complete with code samples the students could copy and paste. Unfortunately, that site is no longer live. I do remember, though, that I was permanently frustrated with using ready-made templates from the R Markdown community, without fully understanding what was going on. With five courses to teach, there wasn't much time to dive deeper.
+This is not my first experience building a website. There was the WordPress blog I mentioned above. Later, during a teaching position I held temporarily in Brazil, I got the urge to finally explore the R and R Markdown ecosystem, and built a website full of R Markdown documents for my class notes, complete with code samples the students could copy and paste. Unfortunately, that site is no longer live. I do remember, though, that I was permanently frustrated with using ready-made templates from the R Markdown community, without fully understanding what was going on. With five courses to teach, there wasn't much time to dive deeper.
 
 After my teaching position, I got my first job professionally developing software that was used by real clients. My biggest project was a CLI simulation tool that was hooked up to a web app by another team, so again, I never got my hands dirty with programming for the web.
 
