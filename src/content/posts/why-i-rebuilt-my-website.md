@@ -17,6 +17,14 @@ Now I'm feeling the urge to write again. And in 2026, almost 2027, my life is ve
 
 And this site now has a point: to show my work as a software engineer. I've learned a lot in the past years, developing software used by engineers designing oil wells and, in my recent research, software to simulate [packings of magnetic nanoparticles](/projects/dtu-postdoc/). I have some thoughts on building that kind of software, and they will appear here.
 
+## Why build a website
+
+This is not my first experience building something like that. In addition to the WordPress blog I mentioned above, during a teaching position I held temporarily in Brazil, I got the urge to finally explore the R and R Markdown ecosystem, and built a website full of R Markdown documents for my class notes, complete with code samples the students could copy and paste. Unfortunately, that site is no longer live. I do remember, though, that I was permanently frustrated with using ready-made templates from the R Markdown community, without fully understanding what was going on. With five courses to teach, there wasn't much time to dive deeper.
+
+After my teaching position, I got my first job professionally developing software that was used by real clients. My biggest project was a CLI simulation tool that was hooked up to a web app by another team, so again, I never got my hands dirty with programming for the web.
+
+What I did do, however, was learn *a lot* about programming and the broader picture of software engineering as craftsmanship. That discipline stays with me today.
+
 ## Why build it myself
 
 Simply because I _want_ to build a website myself. I want to learn and practise web development. But I want to do it right, the nerdy way I usually do things, with a [data model](/projects/website/) designed for it (take a look around this website, with [Posts](/writing/), [Projects](/projects/), [Series](/series/building-this-website/)…) and a proper web framework, [Astro](https://astro.build).
