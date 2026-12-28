@@ -25,7 +25,7 @@ This is not my first experience building a website. There was the WordPress blog
 
 After my teaching position, I got a job developing software used by real clients. My biggest project was a CLI simulation tool that was hooked up to a web app by another team, so again, I never got my hands dirty with programming for the web.
 
-What I did do, however, was learn *a lot* about programming and the broader picture of software engineering as craftsmanship. That discipline stays with me today.
+What I did do, however, was learn *a lot* about programming and the broader picture of software engineering as craftsmanship.
 
 The biggest lesson was about testing as a safety net. As I explored a large, unfamiliar codebase, I started tinkering with some parts, and the only way to ensure nothing would break was with tests. For each function, I tried to create a test that would pass if my mental model of the function was correct; I'd tweak and then see what happened.
 
