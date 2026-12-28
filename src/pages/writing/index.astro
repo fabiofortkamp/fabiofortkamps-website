@@ -7,6 +7,6 @@ import { newestFirst } from "../../lib/posts";
 const { posts, series } = await loadContent();
 ---
 
-<BaseLayout pageTitle="Writing">
+<BaseLayout pageTitle="Writing" description="Posts by Fábio Pinto Fortkamp.">
   <PostLog posts={newestFirst(posts)} series={series} />
 </BaseLayout>

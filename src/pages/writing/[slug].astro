@@ -30,10 +30,14 @@ const { post, topics, projects, series, previous, next } = Astro.props;
 const { Content } = await render(post);
 ---
 
-<BaseLayout pageTitle={post.data.title}>
+<BaseLayout
+  pageTitle={post.data.title}
+  description={post.data.description}
+  type="article"
+>
   {
     series && (
-      <p class="mono-label text-muted">
+      <p class="prose mono-label text-muted">
         Part {post.data.position} of{" "}
         <a href={seriesUrl(series.id)}>{series.data.title}</a>
       </p>

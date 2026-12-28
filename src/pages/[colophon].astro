@@ -11,7 +11,10 @@ export const getStaticPaths = colophonPaths;
 const Colophon = siteText("colophon");
 ---
 
-<BaseLayout pageTitle="Colophon">
+<BaseLayout
+  pageTitle="Colophon"
+  description="The decisions that went into making this website."
+>
   {
     Colophon && (
       <div class="prose measure colophon">

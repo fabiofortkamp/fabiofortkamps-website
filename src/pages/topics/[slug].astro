@@ -4,7 +4,7 @@ import PostLog from "../../components/PostLog.astro";
 import ProjectTable from "../../components/ProjectTable.astro";
 import SectionHeading from "../../components/SectionHeading.astro";
 import { loadContent } from "../../lib/content";
-import { newestFirst, postsOnTopic } from "../../lib/posts";
+import { newestFirst, postsOnTopic, topicHolds } from "../../lib/posts";
 import { projectsOnTopic } from "../../lib/projects";
 import { numberSections } from "../../lib/sections";
 
@@ -28,9 +28,13 @@ const section = numberSections({
   projects: projects.length > 0,
   writing: posts.length > 0,
 });
+const held = topicHolds(projects.length, posts.length);
 ---
 
-<BaseLayout pageTitle={topic.data.title}>
+<BaseLayout
+  pageTitle={topic.data.title}
+  description={`${held} by Fábio Pinto Fortkamp on the topic of ${topic.data.title}.`}
+>
   {
     section.projects && (
       <section aria-labelledby="projects">
