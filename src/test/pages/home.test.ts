@@ -25,10 +25,13 @@ describe("the home page", () => {
     expect(html).toContain("Building this website · part 2");
   });
 
-  it("spaces the pitch's paragraphs apart", async () => {
+  it("styles the pitch as running Markdown", async () => {
     const html = await renderPage(home, "/");
+    const pitch = [...html.matchAll(/class="([^"]*)"/g)]
+      .map(([, names]) => names.split(/\s+/))
+      .find((names) => names.includes("pitch"));
 
-    expect(html).toMatch(/class="pitch prose article-body[^"]*"/);
+    expect(pitch).toContain("article-body");
   });
 
   it("lists the Projects that aren't featured in a table", async () => {
