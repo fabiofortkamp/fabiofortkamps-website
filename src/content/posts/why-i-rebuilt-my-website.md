@@ -39,7 +39,7 @@ In fact, testing turned out to be even more important than I thought when buildi
 
 ## Why build it myself
 
-Simply because I _want_ to build a website myself. I want to learn and practise web development. But I want to do it right, the nerdy way I usually do things, with a [data model](/projects/website/) designed for it (take a look around this website, with [Posts](/writing/), [Projects](/projects/), [Series](/series/building-this-website/)…) and a proper web framework, [Astro](https://astro.build).
+Simply because I _want_ to build a website myself. I want to learn and practise web development. But I want to do it right, the nerdy way I usually do things, with a [data model](/projects/website/) designed for it, linking [Posts](/writing/), [Projects](/projects/) and [Series](/series/building-this-website/), and a proper web framework, [Astro](https://astro.build).
 
 All of this is much easier with [AI-assisted engineering](/topics/ai-assisted-engineering/), which is going to be a huge part of this website: both as the tooling I use to build and write it, and as a subject to study and master.
 
