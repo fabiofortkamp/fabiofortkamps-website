@@ -11,7 +11,7 @@ draft: true
 
 How strange it feels to write a blog post again after three years. In another language. On a website I built myself, with the help of [friendly robots](/colophon/#authorship).
 
-For more than ten years, fabiofortkamp.com was a [WordPress](https://wordpress.com) blog. Between 2013 and 2024 I wrote about 340 posts there, mostly in Portuguese (in 2017 I tried writing in English for a while, but at the time I saw no reason to continue), about whatever was on my mind. Although I tried to come up with a "content strategy", there was no _point_ to the blog: it was just a place for me to write. Of course, 2013 was a very different time in the blogosphere, and of course I dreamt of being a full-time blogger. But I didn't have the discipline, the willpower or, quite frankly, the talent to be a famous blogger. So sometime in early 2024, I just stopped.
+For more than ten years, fabiofortkamp.com was a [WordPress](https://wordpress.com) blog. Between 2013 and 2024 I wrote about 340 posts there, mostly in Portuguese, about whatever was on my mind. Although I tried to come up with a "content strategy", there was no _point_ to the blog: it was just a place for me to write. Of course, 2013 was a very different time in the blogosphere, and I dreamt of being a full-time blogger. But I didn't have the discipline, the willpower or, quite frankly, the talent to be a famous blogger. So sometime in early 2024, I just stopped.
 
 Now I'm feeling the urge to write again. And in 2026, almost 2027, my life is very different from 2013: I'm married to the same woman I was dating back then, we have kids, and I've finished my academic training and have a few jobs on my CV. It's very different even from 2024: I now live in Denmark!
 
