@@ -19,11 +19,11 @@ And this site now has a point: to show my work as a software engineer. I've lear
 
 First of all, it did not make sense to keep a blog about programming on WordPress.com, where I had to write everything through a web app. Code samples were subpar there: it is clearly optimized for prose or photography. Moreover, it only had a notion of posts and pages, with lots of clicking to organize things.
 
-## My history with the web
+## My history building things
 
 I started programming, like most people, with programming classes in college. I used programming for some class projects in the final year, and during my internship I wrote VBA code for simulating a refrigeration system inside Excel (perhaps a story for another post).
 
-During my Master's, I wrote code both to process and analyze numerical data (in Python) and to do some simulations of the phenomenon I was studying (in MATLAB). My use of programming as a tool continued well into my PhD, where, in addition to the standard data analysis and visualization in Python that most modern engineering PhDs entail, I wrote Java programs to script COMSOL, a finite element method solver.
+During my Master's, I wrote code both to process and visualize numerical data (in Python) and to simulate the phenomenon I was studying and fit the results to a model (in MATLAB). My use of programming as a tool continued well into my PhD, where, in addition to the standard data analysis and visualization in Python that most modern engineering PhDs entail, I wrote Java programs to script COMSOL, a finite element method solver.
 
 This is not my first experience building a website. There was the WordPress blog I mentioned above. Later, during a teaching position I held temporarily in Brazil, I got the urge to finally explore the R and R Markdown ecosystem, and built a website full of R Markdown documents for my class notes, complete with code samples the students could copy and paste. Unfortunately, that site is no longer live. I do remember, though, that I was constantly frustrated with using ready-made templates from the R Markdown community, without fully understanding what was going on. With five courses to teach, there wasn't much time to dive deeper.
 
