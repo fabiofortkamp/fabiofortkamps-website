@@ -17,15 +17,13 @@ Now I'm feeling the urge to write again. And in 2026, almost 2027, my life is ve
 
 And this site now has a point: to show my work as a software engineer. I've learned a lot in the past few years, developing software used by engineers designing oil wells and, in my recent research, software to simulate [packings of magnetic nanoparticles](/projects/dtu-postdoc/). I have some thoughts on building that kind of software, and they will appear here.
 
-First of all, it did not make sense to keep a blog about programming on WordPress.com, where I had to write everything through a web app. Code samples were subpar there: it is clearly optimized for prose or photography. Moreover, it only had a notion of posts and pages, with lots of clicking to organize things.
-
 ## My history building things
 
 I started programming, like most people, with programming classes in college. I used programming for some class projects in the final year, and during my internship I wrote VBA code for simulating a refrigeration system inside Excel (perhaps a story for another post).
 
 During my Master's, I wrote code both to process and visualize numerical data (in Python) and to simulate the phenomenon I was studying and fit the results to a model (in MATLAB). My use of programming as a tool continued well into my PhD, where, in addition to the standard data analysis and visualization in Python that most modern engineering PhDs entail, I wrote Java programs to script COMSOL, a finite element method solver.
 
-This is not my first experience building a website. There was the WordPress blog I mentioned above. Later, during a teaching position I held temporarily in Brazil, I got the urge to finally explore the R and R Markdown ecosystem, and built a website full of R Markdown documents for my class notes, complete with code samples the students could copy and paste. Unfortunately, that site is no longer live. I do remember, though, that I was constantly frustrated with using ready-made templates from the R Markdown community, without fully understanding what was going on. With five courses to teach, there wasn't much time to dive deeper.
+During a teaching position I held temporarily in Brazil, I got the urge to finally explore the R and R Markdown ecosystem, and built a website full of R Markdown documents for my class notes, complete with code samples the students could copy and paste. Unfortunately, that site is no longer live. I do remember, though, that I was constantly frustrated with using ready-made templates from the R Markdown community, without fully understanding what was going on. With five courses to teach, there wasn't much time to dive deeper.
 
 After my teaching position, I got a job developing software used by real clients. My biggest project was a CLI simulation tool that was hooked up to a web app by another team, so again, I never got my hands dirty with programming for the web.
 
