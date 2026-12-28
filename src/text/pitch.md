@@ -1,6 +1,6 @@
 I'm Fábio, an engineer: mechanical by training, software by craft. For two
 years I built a wellbore simulator for oil & gas engineers: I shipped a new version
-every month and fixed whatever they reported. Then I moved to Denmark as a
+every month, shaped by their feedback and bug reports. Then I moved to Denmark as a
 postdoc at DTU, where I built [packgen](/projects/packgen/), an open-source
 tool that uses Blender's physics engine to pack magnetic particles for
 simulation, and [stlextractor](/projects/stlextractor/), a MATLAB package that
