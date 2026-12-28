@@ -23,7 +23,7 @@ First of all, it did not make sense to keep a blog about programming on WordPres
 
 This is not my first experience building a website. There was the WordPress blog I mentioned above. Later, during a teaching position I held temporarily in Brazil, I got the urge to finally explore the R and R Markdown ecosystem, and built a website full of R Markdown documents for my class notes, complete with code samples the students could copy and paste. Unfortunately, that site is no longer live. I do remember, though, that I was permanently frustrated with using ready-made templates from the R Markdown community, without fully understanding what was going on. With five courses to teach, there wasn't much time to dive deeper.
 
-After my teaching position, I got my first job professionally developing software that was used by real clients. My biggest project was a CLI simulation tool that was hooked up to a web app by another team, so again, I never got my hands dirty with programming for the web.
+After my teaching position, I got a job developing software used by real clients. My biggest project was a CLI simulation tool that was hooked up to a web app by another team, so again, I never got my hands dirty with programming for the web.
 
 What I did do, however, was learn *a lot* about programming and the broader picture of software engineering as craftsmanship. That discipline stays with me today.
 
