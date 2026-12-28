@@ -41,6 +41,6 @@ All of this is much easier with [AI-assisted engineering](/topics/ai-assisted-en
 
 ## What's next
 
-This Post is Part 1 of [_Building this website_](/series/building-this-website/). In the next Parts I want to write about the content model, how prototyping helped me pick the design, and moving fabiofortkamp.com off WordPress. My old posts stay online, at [fabiofortkamp.wordpress.com](https://fabiofortkamp.wordpress.com).
+This Post is Part 1 of [_Building this website_](/series/building-this-website/). In the next Parts I want to write about the data model, how prototyping helped me pick the design, and moving fabiofortkamp.com off WordPress. My old posts stay online, at [fabiofortkamp.wordpress.com](https://fabiofortkamp.wordpress.com).
 
 In the meantime, why don't you take a look around my [projects](/projects/)?
