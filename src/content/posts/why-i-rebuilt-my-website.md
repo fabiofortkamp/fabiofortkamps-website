@@ -29,6 +29,8 @@ The biggest lesson was about testing as a safety net. As I explored a large, unf
 
 I also emphasized physics-based testing. The simulator I developed exported JSON files, and my tests read the results and checked that they made physical sense. Now I could try optimizing the performance of one part, or simplifying the interface of another, with the certainty that the First Law of Thermodynamics wasn't being broken!
 
+In fact, testing turned out to be even more important than I thought when building this website with AI: sometimes I don't check all the code that closely, and focus on understanding what the tests are doing. They are a signal that the intentions for the website are the correct ones.
+
 ## Why build it myself
 
 Simply because I _want_ to build a website myself. I want to learn and practise web development. But I want to do it right, the nerdy way I usually do things, with a [data model](/projects/website/) designed for it (take a look around this website, with [Posts](/writing/), [Projects](/projects/), [Series](/series/building-this-website/)…) and a proper web framework, [Astro](https://astro.build).
