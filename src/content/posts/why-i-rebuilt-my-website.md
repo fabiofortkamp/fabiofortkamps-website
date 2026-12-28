@@ -11,21 +11,21 @@ draft: true
 
 How strange it feels to write a blog post again after three years. In another language. On a website I built myself, with the help of [friendly robots](/colophon/#authorship).
 
-For more than ten years, fabiofortkamp.com was a [WordPress](https://wordpress.com) blog. Between 2013 and 2024 I wrote about 340 posts there, mostly in Portuguese (in 2017 I tried writing in English for a while, but at the time I saw no reason to continue), about whatever I had in my head. Although I tried to come up with a "content strategy", there was no _point_ to the blog: it was just a place for me to write. Of course, 2013 was a very different time in the blogosphere, and of course I dreamt of being a full-time blogger. But I didn't have the discipline, nor the willpower, nor, quite frankly, the talent to be a famous blogger. So sometime in early 2024, I just stopped.
+For more than ten years, fabiofortkamp.com was a [WordPress](https://wordpress.com) blog. Between 2013 and 2024 I wrote about 340 posts there, mostly in Portuguese (in 2017 I tried writing in English for a while, but at the time I saw no reason to continue), about whatever was on my mind. Although I tried to come up with a "content strategy", there was no _point_ to the blog: it was just a place for me to write. Of course, 2013 was a very different time in the blogosphere, and of course I dreamt of being a full-time blogger. But I didn't have the discipline, the willpower or, quite frankly, the talent to be a famous blogger. So sometime in early 2024, I just stopped.
 
 Now I'm feeling the urge to write again. And in 2026, almost 2027, my life is very different from 2013: I'm married to the same woman I was dating back then, we have kids, and I've finished my academic training and have a few jobs on my CV. It's very different even from 2024: I now live in Denmark!
 
-And this site now has a point: to show my work as a software engineer. I've learned a lot in the past years, developing software used by engineers designing oil wells and, in my recent research, software to simulate [packings of magnetic nanoparticles](/projects/dtu-postdoc/). I have some thoughts on building that kind of software, and they will appear here.
+And this site now has a point: to show my work as a software engineer. I've learned a lot in the past few years, developing software used by engineers designing oil wells and, in my recent research, software to simulate [packings of magnetic nanoparticles](/projects/dtu-postdoc/). I have some thoughts on building that kind of software, and they will appear here.
 
 First of all, it did not make sense to keep a blog about programming on WordPress.com, where I had to write everything through a web app. Code samples were subpar there: it is clearly optimized for prose or photography. Moreover, it only had a notion of posts and pages, with lots of clicking to organize things.
 
 ## My history with the web
 
-This is not my first experience building a website. There was the WordPress blog I mentioned above. Later, during a teaching position I held temporarily in Brazil, I got the urge to finally explore the R and R Markdown ecosystem, and built a website full of R Markdown documents for my class notes, complete with code samples the students could copy and paste. Unfortunately, that site is no longer live. I do remember, though, that I was permanently frustrated with using ready-made templates from the R Markdown community, without fully understanding what was going on. With five courses to teach, there wasn't much time to dive deeper.
+This is not my first experience building a website. There was the WordPress blog I mentioned above. Later, during a teaching position I held temporarily in Brazil, I got the urge to finally explore the R and R Markdown ecosystem, and built a website full of R Markdown documents for my class notes, complete with code samples the students could copy and paste. Unfortunately, that site is no longer live. I do remember, though, that I was constantly frustrated with using ready-made templates from the R Markdown community, without fully understanding what was going on. With five courses to teach, there wasn't much time to dive deeper.
 
 After my teaching position, I got a job developing software used by real clients. My biggest project was a CLI simulation tool that was hooked up to a web app by another team, so again, I never got my hands dirty with programming for the web.
 
-What I did do, however, was learn *a lot* about programming and the broader picture of software engineering as craftsmanship.
+What I did do, however, was learn *a lot* about programming and the broader picture of software engineering as a craft.
 
 The biggest lesson was about testing as a safety net. As I explored a large, unfamiliar codebase, I started tinkering with some parts, and the only way to ensure nothing would break was with tests. For each function, I tried to create a test that would pass if my mental model of the function was correct; I'd tweak and then see what happened.
 
