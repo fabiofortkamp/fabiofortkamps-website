@@ -45,6 +45,8 @@ gets less out of its CDN.
   (WordPress.com if the domain uses its nameservers, else Namecheap's
   Advanced DNS). Switching nameservers in step 4 drops them, including any MX
   records for email.
+  On 2026-12-31 there were only WordPress.com's defaults (A, MX, NS and a `*`
+  CNAME), so there was nothing to carry over. Check again before switching.
 
 ## 1. WordPress.com: export the blog
 
