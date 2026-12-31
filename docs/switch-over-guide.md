@@ -166,7 +166,9 @@ use **Provision certificate** under **Domain management → HTTPS**.
 
 ## 6. WordPress.com: remove fabiofortkamp.com
 
-Only after every check in step 5 passes:
+Only after every check in step 5 passes, and at least 48 hours after switching
+nameservers in step 4. Before deleting, check on dnschecker.org that the NS, A
+and MX records of fabiofortkamp.com show the new values everywhere.
 
 1. In the Hosting Dashboard, go to **Domains** and click fabiofortkamp.com.
 2. Under **Danger zone**, choose **Delete**. A connected domain has no
