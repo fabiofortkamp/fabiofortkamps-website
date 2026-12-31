@@ -6,7 +6,7 @@ import tailwindcss from "@tailwindcss/vite";
 
 // https://astro.build/config
 export default defineConfig({
-  site: "https://fabiofortkamp-website.netlify.app/",
+  site: "https://fabiofortkamp.com",
   integrations: [sitemap()],
   // Code blocks in Markdown. The default theme's comments are below WCAG AA;
   // global.css switches to the dark one with the site's theme.
