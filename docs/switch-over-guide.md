@@ -36,6 +36,8 @@ it is here at Namecheap.
   the plan until step 6 is done.
 - The redirects and `site` URL from #9 must be live on Netlify (merged to
   `main` and deployed).
+- WordPress.com forwards one address, `fabio@` (noted on 2026-12-31). Step 4
+  recreates it at Namecheap, so avoid switching while you expect mail there.
 - Note down the domain's current DNS records, wherever they are managed now
   (WordPress.com if the domain uses its nameservers, else Namecheap's
   Advanced DNS). Switching nameservers in step 4 drops them, including any MX
@@ -58,7 +60,9 @@ it is here at Namecheap.
    already own**.
 2. Enter `www.fabiofortkamp.com` and choose an external DNS provider. Netlify
    adds the bare domain `fabiofortkamp.com` as well; if it doesn't, add it
-   as a domain alias.
+   as a domain alias. On 2026-12-31 the form dropped the `www.` and made the
+   bare domain primary: keep both, and do the next point after step 5 finds
+   the certificate issued.
 3. Under **Domain management → Production domains**, open the **Options**
    button next to `www.fabiofortkamp.com` and choose **Set as primary
    domain**. Netlify then redirects the bare domain to `www`.
@@ -128,6 +132,8 @@ first day, then hourly; its status is under **Domain management → HTTPS**.
 Then check each of these (from a terminal, `curl -sI <url>` shows the status
 and the `location` a redirect goes to):
 
+- [ ] If the bare domain is still primary in Netlify, make `www` primary now
+      (step 2, point 3).
 - [ ] `https://www.fabiofortkamp.com/` loads the new site, with a valid
       certificate.
 - [ ] `https://fabiofortkamp.com/` redirects to `https://www.fabiofortkamp.com/`.

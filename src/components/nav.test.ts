@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { isCurrentPage, shortUrl } from "./nav";
+import { isCurrentPage, menuLinks, shortUrl } from "./nav";
 
 describe("isCurrentPage", () => {
   it("matches the same path", () => {
@@ -32,5 +32,21 @@ describe("shortUrl", () => {
     expect(shortUrl("https://github.com/fabiofortkamp")).toBe(
       "github.com/fabiofortkamp",
     );
+  });
+});
+
+describe("menuLinks", () => {
+  const labels = (links: { label: string }[]) => links.map((l) => l.label);
+
+  it("links Home, Projects, Writing and About", () => {
+    expect(
+      labels(menuLinks({ projects: true, writing: true, about: true })),
+    ).toEqual(["home", "projects", "writing", "about"]);
+  });
+
+  it("leaves out the entries whose pages would be empty", () => {
+    expect(
+      labels(menuLinks({ projects: false, writing: true, about: false })),
+    ).toEqual(["home", "writing"]);
   });
 });

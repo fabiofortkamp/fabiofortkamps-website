@@ -1,0 +1,84 @@
+---
+// Projects as a compact table: title, role and span on one row each.
+import type { CollectionEntry } from "astro:content";
+import { projectUrl } from "../lib/content";
+import { yearSpan } from "../lib/projects";
+
+interface Props {
+  projects: CollectionEntry<"projects">[];
+  caption?: string;
+  /** Show each Project's summary under its title. */
+  summaries?: boolean;
+}
+
+const { projects, caption, summaries = false } = Astro.props;
+---
+
+<table class="list">
+  {caption && <caption class="mono-label">{caption}</caption>}
+  <tbody>
+    {
+      projects.map((project) => (
+        <tr>
+          <th scope="row">
+            <a href={projectUrl(project.id)}>{project.data.title}</a>
+            {summaries && <p class="summary">{project.data.summary}</p>}
+          </th>
+          <td class="role">{project.data.role}</td>
+          <td class="span">{yearSpan(project)}</td>
+        </tr>
+      ))
+    }
+  </tbody>
+</table>
+
+<style>
+  .list {
+    width: 100%;
+    margin-top: 1.75rem;
+    border-collapse: collapse;
+    font-size: 0.95rem;
+  }
+  caption {
+    caption-side: top;
+    text-align: left;
+    color: var(--muted);
+    padding-bottom: 0.4rem;
+  }
+  tr {
+    border-top: 1px solid var(--rule);
+  }
+  tr:last-child {
+    border-bottom: 1px solid var(--rule);
+  }
+  th,
+  td {
+    padding: 0.45rem 0.75rem 0.45rem 0;
+    text-align: left;
+    font-weight: 400;
+    vertical-align: baseline;
+  }
+  th a {
+    font-weight: 500;
+  }
+  .summary {
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+  .role {
+    color: var(--muted);
+  }
+  .span {
+    text-align: right;
+    padding-right: 0;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  @media (max-width: 30rem) {
+    .role {
+      display: none;
+    }
+  }
+</style>

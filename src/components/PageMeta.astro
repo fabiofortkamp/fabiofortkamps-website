@@ -1,0 +1,36 @@
+---
+// What search engines and link previews read about a page: its title,
+// description, canonical URL and Open Graph tags. Addresses are built on
+// `site` in astro.config.mjs.
+import shareImage from "../assets/share.png";
+
+interface Props {
+  title: string;
+  description: string;
+  type: "website" | "article";
+  /** Whether the page has an address of its own: the 404 page doesn't. */
+  addressed: boolean;
+}
+
+const { title, description, type, addressed } = Astro.props;
+const site = import.meta.env.SITE;
+const url = addressed ? new URL(Astro.url.pathname, site).href : undefined;
+const image = new URL(shareImage.src, site).href;
+---
+
+<title>{title}</title>
+<meta name="description" content={description} />
+{url && <link rel="canonical" href={url} />}
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:type" content={type} />
+{url && <meta property="og:url" content={url} />}
+<meta property="og:site_name" content="Fábio Pinto Fortkamp" />
+<meta property="og:image" content={image} />
+<meta property="og:image:width" content={String(shareImage.width)} />
+<meta property="og:image:height" content={String(shareImage.height)} />
+<meta
+  property="og:image:alt"
+  content="Fábio Pinto Fortkamp, personal website and blog"
+/>
+<meta name="twitter:card" content="summary_large_image" />

@@ -1,0 +1,26 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import ProjectTable from "../../components/ProjectTable.astro";
+import SectionHeading from "../../components/SectionHeading.astro";
+import { loadContent } from "../../lib/content";
+import { byStatus, statusHeading } from "../../lib/projects";
+
+const { projects } = await loadContent();
+const groups = byStatus(projects);
+---
+
+<BaseLayout
+  pageTitle="Projects"
+  description="Projects by Fábio Pinto Fortkamp, grouped by status."
+>
+  {
+    groups.map(({ status, projects }, i) => (
+      <section aria-labelledby={status}>
+        <SectionHeading index={i + 1} id={status}>
+          {statusHeading(status)}
+        </SectionHeading>
+        <ProjectTable projects={projects} summaries />
+      </section>
+    ))
+  }
+</BaseLayout>

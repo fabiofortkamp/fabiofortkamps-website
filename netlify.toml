@@ -83,8 +83,7 @@
   status = 301
 
 # The old blog's About page has a new home here. Its other pages stay on the
-# old blog. Until the pages step (#5) removes it, the new site's own /blog/
-# page shadows the /blog/ rule.
+# old blog.
 
 [[redirects]]
   from = "/sobre/"

@@ -39,5 +39,11 @@ export const loadContent = () =>
 /** Where a Post is published. */
 export const postUrl = (id: string) => `/writing/${id}/`;
 
-/** Where the Posts on a Topic are listed, until Topic pages replace the tag pages. */
-export const topicUrl = (id: string) => `/tags/${id}/`;
+/** Where a Project is published. */
+export const projectUrl = (id: string) => `/projects/${id}/`;
+
+/** Where a Series' parts are listed. */
+export const seriesUrl = (id: string) => `/series/${id}/`;
+
+/** Where the Projects and Posts on a Topic are listed. */
+export const topicUrl = (id: string) => `/topics/${id}/`;

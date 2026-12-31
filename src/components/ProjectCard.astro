@@ -1,0 +1,73 @@
+---
+// A Featured Project as a card: title, Status light, summary, and its role,
+// span and Stack as a key/value spec.
+import type { CollectionEntry } from "astro:content";
+import StatusLight from "./StatusLight.astro";
+import { projectUrl } from "../lib/content";
+import { yearSpan } from "../lib/projects";
+
+interface Props {
+  project: CollectionEntry<"projects">;
+}
+
+const { project } = Astro.props;
+const { title, summary, role, status, stack } = project.data;
+---
+
+<article class="card">
+  <div class="card-head">
+    <h3><a href={projectUrl(project.id)}>{title}</a></h3>
+    <StatusLight status={status} />
+  </div>
+  <p class="summary">{summary}</p>
+  <dl class="spec card-spec">
+    <dt>role</dt>
+    <dd>{role}</dd>
+    <dt>span</dt>
+    <dd>{yearSpan(project)}</dd>
+    {
+      stack.length > 0 && (
+        <>
+          <dt>stack</dt>
+          <dd>{stack.join(" · ")}</dd>
+        </>
+      )
+    }
+  </dl>
+</article>
+
+<style>
+  .card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    padding: 1rem 1.1rem 1.1rem;
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+  }
+  .card:hover {
+    border-color: var(--accent);
+  }
+  .card-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.5rem;
+  }
+  h3 {
+    font-size: 1.2rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+  .summary {
+    flex: 1;
+    font-size: 0.98rem;
+  }
+  .card-spec {
+    gap: 0.15rem 0.9rem;
+    font-size: 0.78rem;
+    padding-top: 0.6rem;
+    border-top: 1px dashed var(--rule);
+  }
+</style>

@@ -1,6 +1,6 @@
 # Fábio Pinto Fortkamp's website
 
-Source for Fabio's personal website and blog, built with
+Source for Fábio's personal website and blog, built with
 [Astro](https://astro.build) and Tailwind CSS as a static site.
 
 ## Requirements

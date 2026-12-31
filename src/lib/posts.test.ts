@@ -1,5 +1,15 @@
 import { describe, expect, it } from "vitest";
-import { isoDay, newestFirst, onTopic, topicsOf, visiblePosts } from "./posts";
+import {
+  isoDay,
+  newestFirst,
+  postsAboutProject,
+  postsOnTopic,
+  partsOf,
+  seriesNeighbours,
+  seriesOf,
+  topicsOf,
+  visiblePosts,
+} from "./posts";
 
 const post = (
   id: string,
@@ -60,7 +70,7 @@ describe("topicsOf", () => {
   });
 });
 
-describe("onTopic", () => {
+describe("postsOnTopic", () => {
   it("keeps only the Posts on that Topic", () => {
     const posts = [
       post("a", "2024-01-01", { topics: ["astro"] }),
@@ -68,12 +78,90 @@ describe("onTopic", () => {
       post("c", "2024-03-01", { topics: ["python", "astro"] }),
     ];
 
-    expect(ids(onTopic(posts, "astro"))).toEqual(["a", "c"]);
+    expect(ids(postsOnTopic(posts, "astro"))).toEqual(["a", "c"]);
   });
 });
 
 describe("isoDay", () => {
   it("writes a date as year-month-day", () => {
     expect(isoDay(new Date("2025-03-07"))).toBe("2025-03-07");
+  });
+});
+
+describe("postsAboutProject", () => {
+  it("keeps the Posts about that Project", () => {
+    const about = (id: string, projects: string[]) => ({
+      id,
+      data: {
+        projects: projects.map((p) => ({ collection: "projects", id: p })),
+      },
+    });
+    const posts = [
+      about("a", ["nereid"]),
+      about("b", []),
+      about("c", ["website", "nereid"]),
+    ];
+
+    expect(ids(postsAboutProject(posts, "nereid"))).toEqual(["a", "c"]);
+  });
+});
+
+const part = (id: string, series?: string, position?: number) => ({
+  id,
+  data: {
+    series:
+      series === undefined ? undefined : { collection: "series", id: series },
+    position,
+  },
+});
+
+describe("partsOf", () => {
+  it("keeps the Series' Posts, in position order", () => {
+    const posts = [
+      part("third", "build", 3),
+      part("other", "elsewhere", 1),
+      part("first", "build", 1),
+      part("loose"),
+      part("second", "build", 2),
+    ];
+
+    expect(ids(partsOf(posts, "build"))).toEqual(["first", "second", "third"]);
+  });
+});
+
+describe("seriesNeighbours", () => {
+  const posts = [
+    part("one", "s", 1),
+    part("two", "s", 2),
+    part("four", "s", 4),
+  ];
+
+  it("finds the parts before and after a Post, skipping gaps", () => {
+    const { previous, next } = seriesNeighbours(posts, "two");
+    expect(previous?.id).toBe("one");
+    expect(next?.id).toBe("four");
+  });
+
+  it("has no previous part for the first and no next part for the last", () => {
+    expect(seriesNeighbours(posts, "one").previous).toBeUndefined();
+    expect(seriesNeighbours(posts, "four").next).toBeUndefined();
+  });
+
+  it("has neither for a Post outside any Series", () => {
+    expect(seriesNeighbours([...posts, part("loose")], "loose")).toEqual({});
+  });
+});
+
+describe("seriesOf", () => {
+  const series = [{ id: "building-this-site" }, { id: "packing" }];
+
+  it("finds the Series a Post is part of", () => {
+    expect(seriesOf(series, part("a", "packing", 1))).toEqual({
+      id: "packing",
+    });
+  });
+
+  it("is undefined for a Post in no Series", () => {
+    expect(seriesOf(series, part("a"))).toBeUndefined();
   });
 });
