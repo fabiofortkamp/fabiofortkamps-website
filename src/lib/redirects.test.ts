@@ -31,9 +31,10 @@ describe("the netlify.toml redirects", () => {
     "2023",
     "2024",
   ])("sends posts from %s to wordpress.com", (year) => {
-    expect(redirectFor(rules, `/${year}/12/31/post`)?.to).toBe(
-      `${OLD_BLOG}/${year}/12/31/post/`,
-    );
+    expect(redirectFor(rules, `/${year}/12/31/post`)).toEqual({
+      to: `${OLD_BLOG}/${year}/12/31/post/`,
+      status: 301,
+    });
   });
 
   it.each(["/2012/12/31/post/", "/2025/01/01/post/", "/2013/05/", "/2013/"])(
