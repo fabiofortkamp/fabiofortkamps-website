@@ -19,6 +19,8 @@ export const redirectRules = (toml: string): Rule[] => {
   const { redirects = [] } = parse(toml) as { redirects?: Partial<Rule>[] };
   return redirects.map(({ from, to, status = 301, force = false }) => {
     if (!from || !to) throw new Error("A redirect needs both from and to");
+    if (from.includes("*") || from.includes("://"))
+      throw new Error(`Unsupported redirect pattern: ${from}`);
     return { from, to, status, force };
   });
 };

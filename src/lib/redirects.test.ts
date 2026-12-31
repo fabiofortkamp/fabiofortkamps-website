@@ -62,6 +62,14 @@ describe("the netlify.toml redirects", () => {
     expect(rules.filter((rule) => rule.force)).toEqual([]);
   });
 
+  it.each(["/*", "https://example.netlify.app/"])(
+    "rejects a rule from %s, which it can't model",
+    (from) => {
+      const rule = `[[redirects]]\nfrom = "${from}"\nto = "/"`;
+      expect(() => redirectRules(rule)).toThrow("Unsupported redirect pattern");
+    },
+  );
+
   // The pages the new site will have, from the v1 page list.
   it.each([
     "/",
