@@ -43,11 +43,11 @@ describe("the 404 page", () => {
 describe("the RSS feed", () => {
   it("lists the Posts, newest first", async () => {
     const response = await GET({
-      site: new URL("https://www.fabiofortkamp.com"),
+      site: new URL("https://fabiofortkamp.com"),
     } as Parameters<typeof GET>[0]);
     const xml = await response.text();
     const at = (id: string) =>
-      xml.indexOf(`<link>https://www.fabiofortkamp.com/writing/${id}/</link>`);
+      xml.indexOf(`<link>https://fabiofortkamp.com/writing/${id}/</link>`);
 
     expect(at("the-look")).toBeGreaterThan(-1);
     expect(at("the-look")).toBeLessThan(at("why-rebuild"));

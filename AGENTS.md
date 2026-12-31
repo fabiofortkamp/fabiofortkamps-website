@@ -128,7 +128,7 @@ The theme is a `dark` class on `<html>`. An inline script in the `<head>` of `Ba
 
 ### Redirects and the domain
 
-The site lives at `https://www.fabiofortkamp.com` (`site` in `astro.config.mjs`). The old WordPress.com blog stays at `fabiofortkamp.wordpress.com` (`docs/adr/0001-old-blog-stays-on-wordpress-com.md`), and the `[[redirects]]` rules in `netlify.toml` send its old links there: one rule per year for the posts, so no rule can catch one of the new site's paths. `src/lib/redirects.test.ts` reads `netlify.toml` and checks the rules through `src/lib/redirects.ts`, which resolves a path the way Netlify does. `docs/switch-over-guide.md` is the step-by-step guide for moving the domain.
+The site lives at `https://fabiofortkamp.com` (`site` in `astro.config.mjs`). The old WordPress.com blog stays at `fabiofortkamp.wordpress.com` (`docs/adr/0001-old-blog-stays-on-wordpress-com.md`), and the `[[redirects]]` rules in `netlify.toml` send its old links there: one rule per year for the posts, so no rule can catch one of the new site's paths. `src/lib/redirects.test.ts` reads `netlify.toml` and checks the rules through `src/lib/redirects.ts`, which resolves a path the way Netlify does. `docs/switch-over-guide.md` is the step-by-step guide for moving the domain.
 
 ### RSS feed
 

@@ -11,19 +11,22 @@ match, follow the linked page.
 
 ## The setup we are moving to
 
-| Address                                                   | What it does                                |
-| --------------------------------------------------------- | ------------------------------------------- |
-| `www.fabiofortkamp.com`                                   | The site. Netlify's primary domain.         |
-| `fabiofortkamp.com`                                       | Netlify redirects it to `www`.              |
-| `fabiofortkamp-website.netlify.app`                       | Should redirect to `www` (check in step 5). |
-| `fabiofortkamp.wordpress.com`                             | The old blog, now its primary address.      |
-| Old post links, `/now/`, `/academia/`, `/siga/`, `/blog/` | `netlify.toml` sends them to the old blog.  |
-| `/sobre/`                                                 | `netlify.toml` sends it to `/about/`.       |
-| `fabio@fabiofortkamp.com`                                 | Namecheap forwards it to Fabio's inbox.     |
+| Address                                                   | What it does                                          |
+| --------------------------------------------------------- | ----------------------------------------------------- |
+| `fabiofortkamp.com`                                       | The site. Netlify's primary domain.                   |
+| `www.fabiofortkamp.com`                                   | Netlify redirects it to the bare domain.              |
+| `fabiofortkamp-website.netlify.app`                       | Should redirect to the bare domain (check in step 5). |
+| `fabiofortkamp.wordpress.com`                             | The old blog, now its primary address.                |
+| Old post links, `/now/`, `/academia/`, `/siga/`, `/blog/` | `netlify.toml` sends them to the old blog.            |
+| `/sobre/`                                                 | `netlify.toml` sends it to `/about/`.                 |
+| `fabio@fabiofortkamp.com`                                 | Namecheap forwards it to Fabio's inbox.               |
 
-`www` is the primary domain, not the bare domain, because Netlify strongly
-recommends a subdomain as primary when the DNS is hosted outside Netlify, as
-it is here at Namecheap.
+The bare domain is primary. WordPress.com already redirects
+`https://www.fabiofortkamp.com` to it with a 301, which browsers may remember,
+so making `www` primary could send returning visitors round in a loop. Netlify
+also refused to change the primary domain on 2026-12-31. The cost: Netlify
+recommends a `www` primary with external DNS, because a bare primary domain
+gets less out of its CDN.
 
 ## Before you start
 
@@ -54,18 +57,15 @@ it is here at Namecheap.
    "export your media library" guide, linked from the export page.
 4. Keep both somewhere safe, outside WordPress.com.
 
-## 2. Netlify: add the domain, with `www` as primary
+## 2. Netlify: add the domain
 
 1. Open the site, then **Domain management → Add a domain → Add a domain you
    already own**.
-2. Enter `www.fabiofortkamp.com` and choose an external DNS provider. Netlify
-   adds the bare domain `fabiofortkamp.com` as well; if it doesn't, add it
-   as a domain alias. On 2026-12-31 the form dropped the `www.` and made the
-   bare domain primary: keep both, and do the next point after step 5 finds
-   the certificate issued.
-3. Under **Domain management → Production domains**, open the **Options**
-   button next to `www.fabiofortkamp.com` and choose **Set as primary
-   domain**. Netlify then redirects the bare domain to `www`.
+2. Enter `fabiofortkamp.com` and choose an external DNS provider. Netlify adds
+   `www.fabiofortkamp.com` as well; if it doesn't, add it as a domain alias.
+3. Under **Domain management → Production domains**, check that
+   `fabiofortkamp.com` is the primary domain. Netlify then redirects `www` to
+   it.
 4. Leave the **Pending DNS verification** note open: it shows the exact DNS
    values for step 4.
 
@@ -132,17 +132,17 @@ first day, then hourly; its status is under **Domain management → HTTPS**.
 Then check each of these (from a terminal, `curl -sI <url>` shows the status
 and the `location` a redirect goes to):
 
-- [ ] If the bare domain is still primary in Netlify, make `www` primary now
-      (step 2, point 3).
-- [ ] `https://www.fabiofortkamp.com/` loads the new site, with a valid
+- [ ] `https://fabiofortkamp.com/` loads the new site, with a valid
       certificate.
-- [ ] `https://fabiofortkamp.com/` redirects to `https://www.fabiofortkamp.com/`.
-- [ ] An old post, `https://www.fabiofortkamp.com/YYYY/MM/DD/<slug>/`,
+- [ ] `https://www.fabiofortkamp.com/` redirects to
+      `https://fabiofortkamp.com/`, also in a browser that visited the old
+      blog, without looping.
+- [ ] An old post, `https://fabiofortkamp.com/YYYY/MM/DD/<slug>/`,
       redirects with a 301 to the same path on `fabiofortkamp.wordpress.com`,
       and that page loads without redirecting back.
-- [ ] `https://www.fabiofortkamp.com/sobre/` redirects to `/about/`.
+- [ ] `https://fabiofortkamp.com/sobre/` redirects to `/about/`.
 - [ ] `https://fabiofortkamp-website.netlify.app/` redirects to
-      `https://www.fabiofortkamp.com/`. Netlify's docs don't say whether it
+      `https://fabiofortkamp.com/`. Netlify's docs don't say whether it
       does this by itself. If it doesn't, add a domain-level rule at the top
       of the redirects in `netlify.toml`, after checking it against Netlify's
       redirect docs. `src/lib/redirects.ts` doesn't model full-URL or
@@ -151,7 +151,7 @@ and the `location` a redirect goes to):
       ```toml
       [[redirects]]
         from = "https://fabiofortkamp-website.netlify.app/*"
-        to = "https://www.fabiofortkamp.com/:splat"
+        to = "https://fabiofortkamp.com/:splat"
         status = 301
         force = true
       ```
