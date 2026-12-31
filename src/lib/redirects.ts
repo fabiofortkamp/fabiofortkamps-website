@@ -7,14 +7,19 @@
 
 import { parse } from "smol-toml";
 
-export type Rule = { from: string; to: string; status: number };
+export type Rule = {
+  from: string;
+  to: string;
+  status: number;
+  force: boolean;
+};
 
 /** The `[[redirects]]` rules of a netlify.toml, in file order. */
 export const redirectRules = (toml: string): Rule[] => {
   const { redirects = [] } = parse(toml) as { redirects?: Partial<Rule>[] };
-  return redirects.map(({ from, to, status = 301 }) => {
+  return redirects.map(({ from, to, status = 301, force = false }) => {
     if (!from || !to) throw new Error("A redirect needs both from and to");
-    return { from, to, status };
+    return { from, to, status, force };
   });
 };
 

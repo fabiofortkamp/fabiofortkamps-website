@@ -57,6 +57,10 @@ describe("the netlify.toml redirects", () => {
     },
   );
 
+  it("forces no rule, so a page of the new site wins over a redirect", () => {
+    expect(rules.filter((rule) => rule.force)).toEqual([]);
+  });
+
   // The pages the new site will have, from the v1 page list.
   it.each([
     "/",
